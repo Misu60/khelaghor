@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.misu60.khelaghor",
+  "appName": "খেলাঘর",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

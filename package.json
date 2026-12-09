@@ -1,0 +1,20 @@
+{
+  "name": "khelaghor",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Capacitor wrapper to build Android/iOS apps from the web app",
+  "scripts": {
+    "build:www": "node scripts/build-www.js",
+    "android": "npm run build:www && npx cap sync android && npx cap open android",
+    "ios": "npm run build:www && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  },
+  "license": "MIT"
+}

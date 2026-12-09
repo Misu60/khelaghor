@@ -1,0 +1,28 @@
+// পরমাণু গড়ো — প্রোটন, নিউট্রন, ইলেকট্রন যোগ করে মৌল, আয়ন, আইসোটোপ চেনো
+Lab.register({
+  id: 'atom-builder', order: 301, name: 'পরমাণু গড়ো', en: 'Build an atom', zh: '原子结构', cat: 'atom', grades: [7, 8, 9, 10],
+  desc: 'প্রোটন-নিউট্রন-ইলেকট্রন দিয়ে পরমাণু',
+  icon: '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#1c7ed6" stroke-width="2"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#1c7ed6" stroke-width="2" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#1c7ed6" stroke-width="2" transform="rotate(-60 32 32)"/><circle cx="29" cy="31" r="5" fill="#e03131"/><circle cx="35" cy="33" r="5" fill="#868e96"/></svg>',
+  help: '<p><b>কী শিখবে:</b> প্রোটন সংখ্যা ঠিক করে কোন মৌল। প্রোটন + নিউট্রন = ভর সংখ্যা। প্রোটন আর ইলেকট্রনের পার্থক্য = আধান (আয়ন)। একই মৌলের ভিন্ন নিউট্রন সংখ্যা = আইসোটোপ।</p><ul><li>+ / − চেপে কণা যোগ/বাদ দাও (১–২০ নম্বর মৌল পর্যন্ত)।</li><li>ইলেকট্রন শক্তিস্তরে ২, ৮, ৮ নিয়মে বসে।</li><li>“চ্যালেঞ্জ” চাপলে একটা পরমাণু/আয়ন বানাতে বলা হবে।</li></ul>',
+  mount(root, U) {
+    const EL = ['', 'H হাইড্রোজেন', 'He হিলিয়াম', 'Li লিথিয়াম', 'Be বেরিলিয়াম', 'B বোরন', 'C কার্বন', 'N নাইট্রোজেন', 'O অক্সিজেন', 'F ফ্লোরিন', 'Ne নিয়ন', 'Na সোডিয়াম', 'Mg ম্যাগনেসিয়াম', 'Al অ্যালুমিনিয়াম', 'Si সিলিকন', 'P ফসফরাস', 'S সালফার', 'Cl ক্লোরিন', 'Ar আর্গন', 'K পটাশিয়াম', 'Ca ক্যালসিয়াম'];
+    const STABLE = { 1: [0, 1], 2: [1, 2], 3: [3, 4], 4: [5], 5: [5, 6], 6: [6, 7], 7: [7, 8], 8: [8, 9, 10], 9: [10], 10: [10, 11, 12], 11: [12], 12: [12, 13, 14], 13: [14], 14: [14, 15, 16], 15: [16], 16: [16, 17, 18, 20], 17: [18, 20], 18: [18, 20, 22], 19: [20, 22], 20: [20, 22, 23, 24, 26, 28] };
+    let p = 6, n = 6, e = 6, raf, a = 0, ch = null;
+    root.innerHTML = '<div class="col2"><svg class="fig" viewBox="0 0 420 420" id="ab"></svg><div class="box"><div id="abB"></div><div id="abI" style="font-size:17px"></div><div id="abQ"></div></div></div>';
+    const svg = root.querySelector('#ab');
+    const shells = k => { const s = []; [2, 8, 8, 2].forEach(c => { if (k > 0) { s.push(Math.min(c, k)); k -= c; } }); return s; };
+    function ctl() { const B = root.querySelector('#abB'); B.innerHTML = ''; [['প্রোটন', '#e03131', () => p, v => p = v, 1, 20], ['নিউট্রন', '#868e96', () => n, v => n = v, 0, 30], ['ইলেকট্রন', '#1c7ed6', () => e, v => e = v, 0, 20]].forEach(([nm, c, g, s, lo, hi]) => { const r = U.el('div', { class: 'row', style: 'justify-content:space-between' }, `<b style="color:${c}">${nm}</b>`); const w = U.el('span', { class: 'row', style: 'margin:0' }); const v = U.el('b', { style: 'min-width:36px;text-align:center;font-size:22px' }, U.bn(g())); w.append(U.btn('−', () => { if (g() > lo) { s(g() - 1); Snd.play('drop'); v.textContent = U.bn(g()); info(); } }), v, U.btn('+', () => { if (g() < hi) { s(g() + 1); Snd.play('pop'); v.textContent = U.bn(g()); info(); } })); r.append(w); B.append(r); }); }
+    function info() {
+      const [sym, nm] = EL[p].split(' '), q = p - e, A = p + n, st = (STABLE[p] || []).includes(n);
+      root.querySelector('#abI').innerHTML = `<div style="display:flex;align-items:center;gap:12px;margin:8px 0"><div style="font-size:44px;font-weight:800;line-height:1;position:relative;padding-left:26px"><small style="position:absolute;left:0;top:-4px;font-size:15px">${U.bn(A)}</small><small style="position:absolute;left:0;bottom:-2px;font-size:15px">${U.bn(p)}</small>${sym}<sup style="font-size:18px">${q ? (Math.abs(q) > 1 ? U.bn(Math.abs(q)) : '') + (q > 0 ? '+' : '−') : ''}</sup></div><div><b style="font-size:21px">${nm}</b><div class="hint">${q === 0 ? 'নিরপেক্ষ পরমাণু' : q > 0 ? 'ধনাত্মক আয়ন (ক্যাটায়ন) — ইলেকট্রন হারিয়েছে' : 'ঋণাত্মক আয়ন (অ্যানায়ন) — ইলেকট্রন পেয়েছে'}</div></div></div><div class="kv"><span>ভর সংখ্যা A = p + n =</span><b>${U.bn(A)}</b><span>আধান = p − e =</span><b>${q > 0 ? '+' : q < 0 ? '−' : ''}${U.bn(Math.abs(q))}</b><span>শক্তিস্তর বিন্যাস =</span><b>${shells(e).map(U.bn).join(', ') || '০'}</b><span>স্থিতিশীল?</span><b style="color:${st ? 'var(--ok)' : '#e03131'}">${st ? 'হ্যাঁ ✓' : 'না — তেজস্ক্রিয় বা অস্থিতিশীল'}</b></div>`;
+      if (ch && p === ch[0] && n === ch[1] && e === ch[2]) { U.win('ঠিক বানিয়েছ!'); ch = null; root.querySelector('#abQ').innerHTML = ''; }
+    }
+    function draw() { if (!svg.isConnected) return; a += .012; svg.innerHTML = ''; const sh = shells(e);
+      sh.forEach((k, i) => { const R = 80 + i * 45; U.svg('circle', { cx: 210, cy: 210, r: R, fill: 'none', stroke: 'var(--line)', 'stroke-width': 2 }, svg); for (let j = 0; j < k; j++) { const t = a * (1.4 - i * .25) + j * 2 * Math.PI / k; U.svg('circle', { cx: 210 + R * Math.cos(t), cy: 210 + R * Math.sin(t), r: 8, fill: '#1c7ed6', stroke: '#fff', 'stroke-width': 2 }, svg); } });
+      const tot = p + n; let pi = 0, ni = 0; for (let i = 0; i < tot; i++) { const isP = pi < p && (ni >= n || pi * Math.max(n, 1) <= ni * p); isP ? pi++ : ni++; const r = 6 * Math.sqrt(i), th = i * 2.4; U.svg('circle', { cx: 210 + r * Math.cos(th), cy: 210 + r * Math.sin(th), r: 9, fill: isP ? '#e03131' : '#868e96', stroke: 'rgba(0,0,0,.25)' }, svg); }
+      raf = requestAnimationFrame(draw); }
+    root.querySelector('.box').append(U.btn('চ্যালেঞ্জ', () => { const z = U.rand(1, 20), nn = STABLE[z][0], q = [0, 0, 1, -1, 2][U.rand(0, 4)], ee = Math.max(0, z - q); ch = [z, nn, ee]; root.querySelector('#abQ').innerHTML = `<p style="font-size:18px">বানাও: <b>${EL[z].split(' ')[1]}</b>, ভর সংখ্যা ${U.bn(z + nn)}, আধান ${q > 0 ? '+' + U.bn(q) : q < 0 ? '−' + U.bn(-q) : '০'}</p>`; }, 'pri'));
+    ctl(); info(); draw();
+    return () => cancelAnimationFrame(raf);
+  }
+});

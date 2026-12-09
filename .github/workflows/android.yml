@@ -1,0 +1,77 @@
+# অ্যান্ড্রয়েড অ্যাপ (APK + Play Store-এর AAB) বানানো — Capacitor দিয়ে
+# চলে: প্রতিটি নতুন রিলিজের পর release.yml নিজে এটা চালু করে; অথবা Actions ট্যাব থেকে হাতে "Run workflow"।
+# সাইন করা AAB পেতে রিপোজিটরির Settings → Secrets → Actions-এ এগুলো দাও:
+#   ANDROID_KEYSTORE_BASE64  (keystore ফাইল base64 করে)
+#   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+# Secret না দিলে শুধু পরীক্ষার (debug) APK তৈরি হবে — ফোনে ইনস্টল করে দেখা যাবে।
+name: অ্যান্ড্রয়েড অ্যাপ বানানো
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Capacitor প্রজেক্ট তৈরি
+        run: |
+          npm install
+          npm run build:www
+          npx cap add android
+          npx cap sync android
+
+      - name: অ্যাপের ভার্সন ও আধুনিক অ্যান্ড্রয়েড টার্গেট
+        run: |
+          V=$(jq -r .version version.json)
+          IFS=. read -r MA MI PA <<< "$V"
+          CODE=$((MA*10000 + MI*100 + PA))
+          sed -i -E "s/versionCode [0-9]+/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$V\"/" android/app/build.gradle
+          sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/" android/variables.gradle
+          for s in 48:mdpi 72:hdpi 96:xhdpi 144:xxhdpi 192:xxxhdpi; do
+            px=${s%%:*}; dpi=${s##*:}; dir=android/app/src/main/res/mipmap-$dpi
+            mkdir -p $dir; cp icons/icon-$px.png $dir/ic_launcher.png; cp icons/icon-$px.png $dir/ic_launcher_round.png; cp icons/icon-$px.png $dir/ic_launcher_foreground.png
+          done
+
+      - name: পরীক্ষার APK (debug)
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: সাইন করা AAB (Play Store-এর জন্য)
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        working-directory: android
+        run: |
+          echo "$KS" | base64 -d > release.keystore
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file=$PWD/release.keystore \
+            -Pandroid.injected.signing.store.password="$KS_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-builds
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn

@@ -1,0 +1,91 @@
+# অটো ভার্সন ও রিলিজ
+# main-এ নতুন কিছু গেলেই:
+#   ১) version.json-এর ভার্সন নিজে থেকে বাড়ে
+#        কমিট মেসেজ "feat:" বা "নতুন:" দিয়ে শুরু  → মাইনর (1.3.0 → 1.4.0)
+#        কমিট মেসেজে "BREAKING" বা "major:"        → মেজর (1.3.0 → 2.0.0)
+#        অন্য সব (fix:, ঠিক:, docs: …)             → প্যাচ (1.3.0 → 1.3.1)
+#      (version.json-এ নিজে হাতে নতুন নম্বর লিখে দিলে সেটাই ব্যবহার হবে)
+#   ২) CHANGELOG.md-এ নোট যোগ হয়, index.html-এ ভার্সন বসে (ব্রাউজার পুরোনো ফাইল ধরে রাখে না)
+#   ৩) vX.Y.Z ট্যাগ আর GitHub Release (zip সহ) তৈরি হয়
+#   ৪) সব কিছু এক ফাইলে ভরা <নাম>-offline.html বানায় (ফোনে সরাসরি খুললেই চলে)
+#   ৫) GitHub Pages-এর সাইট আপডেট হয়; খোলা অ্যাপে "নতুন ভার্সন এসেছে" বার্তা দেখায়
+name: অটো ভার্সন ও রিলিজ
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: ${{ !contains(github.event.head_commit.message, '[skip release]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: ভার্সন ঠিক করা
+        id: v
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          cur=$(jq -r .version version.json)
+          subject=$(printf '%s' "${MSG:-manual release}" | head -n1)
+          if git rev-parse -q --verify "refs/tags/v$cur" >/dev/null; then
+            IFS=. read -r MA MI PA <<< "$cur"
+            if printf '%s' "$MSG" | grep -qiE 'BREAKING|^major:'; then MA=$((MA+1)); MI=0; PA=0
+            elif printf '%s' "$MSG" | grep -qiE '^(feat|নতুন)'; then MI=$((MI+1)); PA=0
+            else PA=$((PA+1)); fi
+            new="$MA.$MI.$PA"
+          else
+            new="$cur"
+          fi
+          today=$(date -u +%Y-%m-%d)
+          since=$(git describe --tags --abbrev=0 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -n1)
+          notes=$( (git log --format='%s' "$since"..HEAD | grep -v 'skip release' || true) | head -n 10 | jq -R . | jq -s -c .)
+          if [ -z "$notes" ] || [ "$notes" = "[]" ]; then notes=$(jq -n -c --arg s "$subject" '[$s]'); fi
+          if [ "$new" != "$cur" ]; then
+            jq --arg v "$new" --arg d "$today" --argjson n "$notes" '.version=$v | .date=$d | .notes=$n' version.json > v.tmp && mv v.tmp version.json
+            { head -n1 CHANGELOG.md; echo; echo "## v$new — $today"; jq -r '.[] | "- " + .' <<< "$notes"; tail -n +2 CHANGELOG.md; } > c.tmp && mv c.tmp CHANGELOG.md
+          fi
+          sed -i -E "s/(<meta name=\"app-version\" content=\")[^\"]*/\1$new/; s/\?v=[0-9]+\.[0-9]+\.[0-9]+/?v=$new/g" index.html
+          echo "version=$new" >> "$GITHUB_OUTPUT"
+
+      - name: এক-ফাইলের অফলাইন ভার্সন বানানো (ফোনে সরাসরি খোলার জন্য)
+        run: python3 build-offline.py
+
+      - name: পরিবর্তন সেভ ও ট্যাগ
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "রিলিজ v$V [skip release]"
+          git tag "v$V"
+          git push origin HEAD:main
+          git push origin "v$V"
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          name=$(basename "$GITHUB_REPOSITORY")
+          git archive --format=zip --prefix="$name/" -o "$name-v$V.zip" "v$V"
+          jq -r '.notes[] | "- " + .' version.json > notes.md
+          gh release create "v$V" "$name-v$V.zip" "$name-offline.html" --title "v$V" --notes-file notes.md
+
+      - name: অ্যান্ড্রয়েড অ্যাপ বানানো শুরু
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run android.yml --ref main || echo "android.yml নেই বা চালু করা যায়নি"

@@ -1,0 +1,32 @@
+// বাইনারি কার্ড — কম্পিউটার কীভাবে ০ আর ১ দিয়ে গোনে, লেখে আর রং বানায়
+Lab.register({
+  id: 'binary', order: 400, name: 'বাইনারি কার্ড', en: 'Binary numbers', zh: '二进制', cat: 'binary', grades: [4, 5, 6, 7, 8, 9, 10, 11, 12],
+  desc: '০/১ কার্ড উল্টে সংখ্যা, অক্ষর, রং',
+  icon: '<svg viewBox="0 0 64 64"><g font-family="monospace" font-weight="800" font-size="16" text-anchor="middle"><rect x="2" y="16" width="14" height="22" rx="3" fill="#0b7285"/><text x="9" y="32" fill="#fff">1</text><rect x="17" y="16" width="14" height="22" rx="3" fill="#dee2e6"/><text x="24" y="32" fill="#495057">0</text><rect x="32" y="16" width="14" height="22" rx="3" fill="#0b7285"/><text x="39" y="32" fill="#fff">1</text><rect x="47" y="16" width="14" height="22" rx="3" fill="#0b7285"/><text x="54" y="32" fill="#fff">1</text></g><text x="32" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#0b7285" font-family="sans-serif">= 11</text></svg>',
+  help: '<p><b>কী শিখবে:</b> কম্পিউটারের ভেতরে সব কিছু — সংখ্যা, অক্ষর, ছবির রং — শুধু ০ আর ১ (বিট)। প্রতিটি ঘরের মান আগেরটার দ্বিগুণ: ১, ২, ৪, ৮, ১৬…। ৮টা বিট = ১ বাইট।</p><ul><li><b>সংখ্যা:</b> কার্ডে চাপ দিয়ে উল্টাও; চালু কার্ডগুলোর যোগফলই দশমিক সংখ্যা। হেক্স (১৬-ভিত্তিক) আর অক্টালও দেখো।</li><li><b>খেলা:</b> দেওয়া সংখ্যাটা বাইনারিতে বানাও — যত দ্রুত পারো!</li><li><b>অক্ষর (ASCII):</b> ৬৫ = A, ৯৭ = a — কি-বোর্ডের প্রতিটি অক্ষরের একটা সংখ্যা আছে।</li><li><b>রং (RGB):</b> লাল-সবুজ-নীল তিনটা বাইট মিলে স্ক্রিনের প্রতিটি রং — ওয়েবসাইটে লেখা হয় #RRGGBB।</li></ul>',
+  mount(root, U) {
+    let bits = Array(8).fill(0), mode = 'num', target = null, score = 0, t0 = 0, rgb = [255, 128, 0];
+    root.innerHTML = '<div class="row" id="bnM"></div><div id="bnB"></div><div id="bnI" class="box" style="font-size:18px;margin-top:10px"></div>';
+    const val = () => bits.reduce((s, b, i) => s + b * (128 >> i), 0);
+    function cards() {
+      const B = root.querySelector('#bnB'); B.innerHTML = `<div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;perspective:600px">${bits.map((b, i) => `<button data-i="${i}" style="aspect-ratio:3/4;border:0;border-radius:12px;font-weight:800;transition:transform .35s,background .35s;transform:rotateY(${b ? 0 : 180}deg);background:${b ? '#0b7285' : 'var(--line)'};color:${b ? '#fff' : 'var(--mute)'};padding:2px"><div style="font-size:clamp(11px,2.4vw,16px);transform:rotateY(${b ? 0 : 180}deg)">${U.bn(128 >> i)}</div><div style="font-size:clamp(26px,6vw,44px);font-family:monospace;transform:rotateY(${b ? 0 : 180}deg)">${b}</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1px;transform:rotateY(${b ? 0 : 180}deg)">${b ? Array.from({ length: Math.min(128 >> i, 32) }, () => '<i style="width:4px;height:4px;border-radius:50%;background:#99e9f2;display:inline-block"></i>').join('') : ''}</div></button>`).join('')}</div>`;
+      B.firstChild.onclick = e => { const c = e.target.closest('[data-i]'); if (!c) return; const i = +c.dataset.i; bits[i] ^= 1; Snd.play(bits[i] ? 'pop' : 'drop', 1 + (7 - i) / 10); cards(); info(); };
+    }
+    function info() {
+      const v = val(), I = root.querySelector('#bnI'), bin = bits.join('');
+      if (mode === 'rgb') { I.innerHTML = rgbUI(); return; }
+      let h = `<div class="kv"><span>বাইনারি =</span><b style="font-family:monospace;font-size:22px">${bin.slice(0, 4)} ${bin.slice(4)}</b><span>দশমিক =</span><b style="font-size:28px;color:#0b7285">${U.bn(v)}</b><span>হেক্সাডেসিমাল =</span><b style="font-family:monospace">0x${v.toString(16).toUpperCase().padStart(2, '0')}</b><span>অক্টাল =</span><b style="font-family:monospace">${v.toString(8)}</b>${mode === 'ascii' ? `<span>ASCII অক্ষর =</span><b style="font-size:40px;font-family:monospace">${v >= 33 && v < 127 ? U.esc(String.fromCharCode(v)) : v === 32 ? '␠ (ফাঁকা)' : '—'}</b>` : ''}</div><p class="hint">${bits.map((b, i) => b ? U.bn(128 >> i) : '').filter(Boolean).join(' + ') || '০'} = ${U.bn(v)}</p>`;
+      if (mode === 'game') h = `<div style="font-size:22px">বানাও: <b style="font-size:40px;color:#e8590c">${U.bn(target)}</b> <span class="hint">স্কোর ${U.bn(score)}</span></div>` + h;
+      if (mode === 'ascii') h += '<div class="row">' + 'HELLO বাংলা'.split('').map(c => '').join('') + ['A', 'Z', 'a', 'z', '0', '@', '#'].map(c => `<button class="btn sm" data-ch="${c.charCodeAt(0)}" style="font-family:monospace">${U.esc(c)}</button>`).join('') + '</div><p class="hint">বাংলা অক্ষর ASCII-তে ধরে না — তার জন্য ইউনিকোড (যেমন “ক” = U+0995 = ২৪৫৩), যা ১৬ বা তার বেশি বিট নেয়।</p>';
+      I.innerHTML = h;
+      I.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => set(+b.dataset.ch));
+      if (mode === 'game' && v === target) { score++; const sec = ((Date.now() - t0) / 1000).toFixed(1); U.good(U.bn(sec) + ' সেকেন্ডে!'); setTimeout(newT, 700); }
+    }
+    function set(v) { bits = bits.map((_, i) => (v >> (7 - i)) & 1); Snd.play('magic'); cards(); info(); }
+    function newT() { if (!root.querySelector('#bnB')) return; target = U.rand(1, 255); t0 = Date.now(); bits.fill(0); cards(); info(); }
+    function rgbUI() { const hex = '#' + rgb.map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase(); return `<div style="display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:14px;align-items:center"><div id="rgbS"></div><div style="height:150px;border-radius:16px;background:${hex};border:3px solid var(--ink);transition:background .2s"></div></div><div class="kv" style="margin-top:6px"><span>ওয়েবের রং কোড =</span><b style="font-family:monospace;font-size:24px">${hex}</b><span>বাইনারিতে =</span><b style="font-family:monospace;font-size:14px">${rgb.map(x => x.toString(2).padStart(8, '0')).join(' ')}</b><span>মোট রং সম্ভব =</span><b>২৫৬³ = ১,৬৭,৭৭,২১৬</b></div>`; }
+    function rgbMount() { const S = root.querySelector('#rgbS'); if (!S) return; ['লাল R', 'সবুজ G', 'নীল B'].forEach((n, i) => S.append(U.slider(n, 0, 255, rgb[i], 1, v => { rgb[i] = v; const k = root.querySelector('#bnI'); const keep = rgb.slice(); k.innerHTML = rgbUI(); rgbMount(); }))); }
+    root.querySelector('#bnM').append(U.seg([['num', 'সংখ্যা'], ['game', 'খেলা'], ['ascii', 'অক্ষর (ASCII)'], ['rgb', 'রং (RGB)']], 'num', m => { mode = m; root.querySelector('#bnB').style.display = m === 'rgb' ? 'none' : ''; if (m === 'game') { score = 0; newT(); } else { info(); if (m === 'rgb') rgbMount(); } }), U.btn('সব ০', () => { bits.fill(0); cards(); info(); }), U.btn('সব ১ (২৫৫)', () => set(255)));
+    cards(); info();
+  }
+});

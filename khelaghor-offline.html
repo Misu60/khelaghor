@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.4.1">
+<meta name="app-version" content="1.5.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e8590c">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -131,6 +131,19 @@ svg.fig{width:100%;height:auto;display:block;user-select:none;-webkit-user-selec
 .chipNav{flex:none;width:36px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:22px;font-weight:800;margin-top:12px}
 
 .langBtn{font-weight:800;font-size:15px;width:auto;padding:0 12px}
+/* অগ্রগতি ও শিক্ষক মোড */
+.prog{margin:4px 0 14px}.progRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.progCard{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card,#fff);border:2px solid var(--line);border-radius:18px;padding:10px 14px;color:inherit;text-decoration:none;font:inherit;cursor:pointer;transition:transform .15s}
+.progCard:hover{transform:translateY(-2px)}.progCard .pIc{font-size:34px}.progCard small{display:block;color:var(--mute);font-size:13px}.progCard b{display:block;font-size:18px}
+.progCard.daily{border-color:#fab005;background:linear-gradient(135deg,#fff9db,#fff)}
+.progModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:grid;place-items:center;padding:12px;animation:pop .25s}
+.progBox{position:relative;background:var(--bg,#fff);color:var(--ink);border-radius:22px;padding:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+.progX{position:absolute;right:10px;top:10px}.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.heat i{aspect-ratio:1;border-radius:4px;background:#2b8a3e;display:block}
+.pBar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;margin:4px 0;font-size:14px}.pBar div{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pBar i{display:block;height:100%;border-radius:5px;transition:width .6s}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.badges span{text-align:center;font-size:30px;border:2px solid var(--line);border-radius:14px;padding:6px;filter:grayscale(1);opacity:.4}.badges span.on{filter:none;opacity:1;border-color:#fab005}.badges small{display:block;font-size:11px;line-height:1.3}
+#proj.on{background:#fab005}
+body.proj #stage{zoom:1.3}body.proj .help{font-size:1.25em}body.proj .tTitle b{font-size:1.4em}
+@media (max-width:480px){.tTitle small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tTitle b{font-size:16px}}
 
 </style>
 </head>
@@ -348,6 +361,79 @@ window.LAB_EN = {
   'subnet': 'IPv4, CIDR masks, how many devices fit'
 };
 
+/* English “how to use” guides for tools written before bilingual support. */
+window.LAB_HELP_EN = {
+  'ten-frame': 'Tap the boxes to place counters and count them. Ten boxes make a ten — see how 7 + 3 fills the frame. Try the questions to practise making 10.',
+  'number-bonds': 'Split a number into two parts (7 = 3 + 4). Drag or tap to find every pair, then check the challenge.',
+  'abacus': 'Each rod is a place: ones, tens, hundreds, thousands. Tap beads to build the number shown and read it back.',
+  'hundred-chart': 'Tap a number to colour its multiples. Patterns appear! Find primes — numbers with no colour apart from themselves.',
+  'times-match': 'Match each times-table question to its answer card. Go fast for more stars.',
+  'balance': 'Put weights on both sides until the scale balances. Find the unknown weight — that is solving an equation.',
+  'fractions': 'Cut a cake into equal pieces and colour some. The coloured part over all the parts is the fraction. Compare fractions side by side.',
+  'decimal-grid': 'Colour squares in the 10 × 10 grid: 35 squares = 0.35 = 35/100 = 35%.',
+  'geoboard': 'Stretch rubber bands between pegs to make shapes. Count the area and perimeter.',
+  'symmetry': 'Draw on one side of the mirror line and the other side draws itself. Find shapes with more than one line of symmetry.',
+  'circle-area': 'Cut the circle into slices and line them up — they form a rectangle of width πr and height r, so area = πr².',
+  'cube-builder': 'Stack cubes, then look from the front, side and top. Count all the cubes, including hidden ones.',
+  'cube-net': 'Fold a flat net and see whether it closes into a cube. Not every net of six squares works!',
+  'triangle-sides': 'Change three side lengths. A triangle forms only if any two sides together are longer than the third.',
+  'area-perimeter': 'Lay carpet tiles. Shapes with the same area can have different perimeters — find the longest and shortest.',
+  'clock': 'Drag the hands to set the time. The hour hand moves a little as the minutes pass. Answer the time questions.',
+  'thermometer': 'Move the temperature above and below zero to learn negative numbers. How many degrees from −5 to 8?',
+  'water-tank': 'Drop objects into the water and watch the level rise. The rise in volume equals the object’s volume.',
+  'pie-chart': 'Drag the slices to change the percentages. All the slices always add up to 100%.',
+  'bar-chart': 'Roll the die many times and watch the bars grow. With more rolls the bars become more even — that is probability.',
+  'slide-puzzle': 'Slide the tiles into the empty space to put the numbers in order. Try to use fewer moves.',
+  'magic-square': 'Place 1 to 9 so that every row, column and diagonal adds up to 15.',
+  'chicken-rabbit': 'There are heads and legs. Each chicken has 2 legs and each rabbit has 4. Change the numbers until both counts match.',
+  'meeting': 'Two travellers move towards each other. They meet when their distances add up to the total: time = distance ÷ (speed₁ + speed₂).',
+  'sketch': 'A free drawing pad for working out sums and diagrams. Choose a colour and draw.',
+  'pythagoras': 'Watch four copies of the triangle move inside a big square. The empty space is first c², then a² + b², so a² + b² = c².',
+  'triangle-angles': 'Drag the corners. The three angles always add up to 180° — tear them off and line them up to see it. An exterior angle equals the two opposite interior angles.',
+  'circle-theorem': 'Drag the points on the circle. The angle at the centre is always twice the angle at the circumference on the same arc.',
+  'constructions': 'Step through ruler-and-compass constructions: perpendicular bisector, angle bisector, an equilateral triangle, a perpendicular from a point.',
+  'algebra-identity': 'See identities as areas: (a+b)² = a² + 2ab + b², (a−b)², and a² − b² = (a+b)(a−b). Change a and b and watch the pieces move.',
+  'linear-graph': 'Change m and c in y = mx + c. The slope tilts the line and the intercept moves it up or down. Solve simultaneous equations where two lines meet.',
+  'quadratic': 'Change a, b and c in y = ax² + bx + c. Watch the roots, the vertex and the discriminant b² − 4ac.',
+  'unit-circle': 'Turn the angle on the unit circle. Its x and y coordinates are cos and sin, and they trace the sine and cosine waves.',
+  'height-distance': 'Measure a tree’s height from a distance using the angle of elevation: height = distance × tan(angle).',
+  'solids': 'Choose a solid — cube, cuboid, cylinder, cone, sphere, pyramid — change its size and see the volume and surface area formulas.',
+  'derivative': 'Bring the second point closer (h → 0). The secant line turns into the tangent and its slope becomes the derivative.',
+  'integral': 'Fill the area under a curve with rectangles. With more, thinner rectangles the sum approaches the exact integral.',
+  'projectile': 'Set the angle and speed and launch to hit the target. 45° goes furthest on flat ground (without air resistance).',
+  'pendulum': 'Change the string length and mass. Only the length changes the swing time: T = 2π√(L/g).',
+  'force-motion': 'Push the box with a force. With friction it needs more force; F = ma, and the v–t graph shows the acceleration.',
+  'lens': 'Move the object along the axis of a convex lens and see where the image forms — real or virtual, larger or smaller.',
+  'ohm-circuit': 'Change the voltage and resistance: V = IR. Compare series and parallel bulbs and tap the switch.',
+  'wave-sound': 'Change the frequency and amplitude and listen. Higher frequency = higher pitch; bigger amplitude = louder.',
+  'density': 'Drop objects into water. If an object’s density is less than water’s (1 g/cm³) it floats; otherwise it sinks.',
+  'periodic-table': 'Tap any element to see its Bangla and English name, electron configuration and Bohr model. Swipe sideways or use ◀ ▶ on phones, or search by name or symbol.',
+  'atom-builder': 'Add protons, neutrons and electrons. Protons decide the element, neutrons make isotopes, and an electron imbalance makes ions.',
+  'balance-equation': 'Change the coefficients until every atom appears equally on both sides of the equation.',
+  'ph-scale': 'Test liquids with an indicator and see their pH colour. Add acid or base and watch the neutralisation (titration) curve.',
+  'gas-law': 'Heat, compress or add gas and watch the particles. PV = nRT links pressure, volume and temperature.',
+  'states-of-matter': 'Heat ice: it melts, then the water boils. During melting and boiling the temperature stays flat (latent heat).',
+  'binary': 'Flip the 0/1 cards. Each card is worth double the one to its right (1, 2, 4, 8…). Add up the cards that are on. Also try hex, ASCII letters and RGB colours.',
+  'logic-gates': 'Flip the input switches and watch the current flow. Learn AND, OR, NOT, NAND, NOR and XOR, then build a half adder (1 + 1 = 10 in binary).',
+  'electronics-bench': 'Decode the resistor colour code, choose a safe resistor for an LED (too little resistance burns it), and watch a capacitor charge (τ = RC).',
+  'sorting': 'Watch bubble, selection, insertion, merge and quick sort with sound. Count comparisons and swaps — O(n²) versus O(n log n). Then try sorting by hand.',
+  'binary-search': 'Guess the hidden number. The computer tells you higher or lower — halving each time finds it in about log₂ n guesses. Then race linear search against binary search.',
+  'code-robot': 'Build a program from blocks: forward, turn left, turn right and loops. Collect all the stars. If the robot hits a wall, that is a bug — fix it.',
+  'packet-journey': 'Follow a web request step by step: DNS lookup, the TCP handshake, TLS encryption, then the HTTP request and response. Turn on packet loss to see TCP resend.',
+  'subnet': 'Edit an IPv4 address and the /CIDR mask. Blue bits are the network part and orange bits the host part. See how many devices fit, and answer the same-network challenge.',
+  'password': 'Type a sample password (nothing leaves your device) to see its entropy and estimated crack time. Generate a strong passphrase. Use a different password per site, plus 2FA.',
+  'cipher-lab': 'Turn the Caesar wheel, break a secret message with frequency analysis, try Vigenère and XOR, and see SHA-256 change completely when one letter changes.',
+  'phishing-spot': 'Read each message and decide: safe or scam? Then see the red flags. Read domains from the right; real companies never ask for your OTP. All brands are fictional.',
+  'rsa': 'Pick two primes and build a public and private key. Encrypt and decrypt letters, then act as the attacker who must factor n.',
+  'chunking': 'Test your digit span, then see how chunking (grouping digits) helps. The major system turns numbers into words (32 = mon, “mind”).',
+  'feynman': 'Explain a topic in simple words as if to a 10-year-old. The tool highlights hard words and long sentences and gives a checklist to find your gaps.',
+  'forgetting-curve': 'Run time forward and watch memory fade. Tap “revise” to refresh it — each revision makes the curve flatter. Find the fewest revisions that keep 80% after 30 days.',
+  'memory-palace': 'Place each item in a room of the house with a vivid picture, walk the route, then hide them and recall them in order.',
+  'peg-system': 'Learn the number pegs (1 = candle, 2 = duck…), link a new list to them with funny pictures, then answer “what was number 7?”.',
+  'study-timer': 'Use a Pomodoro timer (25 minutes of focus, 5 minutes break), and practise your own flashcards in a 5-box Leitner system that schedules review automatically.',
+  'techniques': 'An encyclopedia of 60+ learning and memory methods from science and world traditions, plus tips and common myths. The detailed text is currently in Bangla.'
+};
+
 </script>
 <script>/* js/core.js */
 /*
@@ -368,7 +454,10 @@ window.LAB_EN = {
     { id: 'tech', bn: 'প্রযুক্তি ও কম্পিউটার', sub: 'বাইনারি, ইলেকট্রনিক্স, প্রোগ্রামিং, নেটওয়ার্ক, সাইবার নিরাপত্তা', en: 'Technology & computers', subEn: 'Binary, electronics, coding, networks, cyber security', c: '#0b7285', icon: '01' },
     { id: 'learn', bn: 'শেখার কৌশল', sub: 'বিশ্বের মনে রাখার ও পড়ার পদ্ধতি', en: 'Learning skills', subEn: 'Memory and study methods of the world', c: '#d6336c', icon: '🧠' },
     { id: 'bio', bn: 'জীববিজ্ঞান ও প্রকৃতি', sub: 'মানবদেহ, খাদ্যশৃঙ্খল, পরিবেশ', en: 'Biology & nature', subEn: 'Human body, food chains, environment', c: '#2f9e44', icon: '🌱' },
-    { id: 'life', bn: 'জীবন ও নৈতিকতা', sub: 'ভালো সিদ্ধান্ত, সততা, টাকার হিসাব', en: 'Life skills & values', subEn: 'Good choices, honesty, money sense', c: '#f08c00', icon: '🤝' }
+    { id: 'life', bn: 'জীবন ও নৈতিকতা', sub: 'ভালো সিদ্ধান্ত, সততা, টাকার হিসাব', en: 'Life skills & values', subEn: 'Good choices, honesty, money sense', c: '#f08c00', icon: '🤝' },
+    { id: 'energy', bn: 'নবায়নযোগ্য শক্তি', sub: 'সৌরবিদ্যুৎ, বায়ুশক্তি, বিদ্যুৎ সাশ্রয়', en: 'Renewable energy', subEn: 'Solar, wind, saving electricity', c: '#f59f00', icon: '☀️' },
+    { id: 'lang', bn: 'ভাষা: বাংলা ও ইংরেজি', sub: 'সন্ধি, ইংরেজি ফোনিক্স', en: 'Languages: Bangla & English', subEn: 'Sandhi, English phonics', c: '#7048e8', icon: 'অ' },
+    { id: 'bd', bn: 'আমার বাংলাদেশ', sub: 'ইতিহাস, ভূগোল, জাতীয় প্রতীক', en: 'My Bangladesh', subEn: 'History, geography, national symbols', c: '#2b8a3e', icon: '🇧🇩' }
   ];
   const CATS = [
     { id: 'number', s: 'math', bn: 'সংখ্যা ও গণনা', en: 'Numbers & counting', c: '#e8590c' },
@@ -403,7 +492,14 @@ window.LAB_EN = {
     { id: 'body', s: 'bio', bn: 'মানবদেহ', en: 'Human body', c: '#e03131' },
     { id: 'nature', s: 'bio', bn: 'প্রকৃতি ও পরিবেশ', en: 'Nature & environment', c: '#2f9e44' },
     { id: 'values', s: 'life', bn: 'নীতি ও নৈতিকতা', en: 'Values & ethics', c: '#f08c00' },
-    { id: 'money', s: 'life', bn: 'টাকা-পয়সা ও জীবনদক্ষতা', en: 'Money & life skills', c: '#2b8a3e' }
+    { id: 'money', s: 'life', bn: 'টাকা-পয়সা ও জীবনদক্ষতা', en: 'Money & life skills', c: '#2b8a3e' },
+    { id: 'safety', s: 'life', bn: 'নিরাপত্তা ও প্রাথমিক চিকিৎসা', en: 'Safety & first aid', c: '#e03131' },
+    { id: 'solar', s: 'energy', bn: 'সৌর ও বায়ুশক্তি', en: 'Solar & wind', c: '#f59f00' },
+    { id: 'saving', s: 'energy', bn: 'বিদ্যুৎ ও সাশ্রয়', en: 'Electricity & saving', c: '#e8590c' },
+    { id: 'bangla', s: 'lang', bn: 'বাংলা ব্যাকরণ', en: 'Bangla grammar', c: '#7048e8' },
+    { id: 'english', s: 'lang', bn: 'ইংরেজি', en: 'English', c: '#1c7ed6' },
+    { id: 'history', s: 'bd', bn: 'ইতিহাস', en: 'History', c: '#2b8a3e' },
+    { id: 'geo', s: 'bd', bn: 'ভূগোল ও প্রতীক', en: 'Geography & symbols', c: '#0ca678' }
   ];
   const BANDS = [[T('সব শ্রেণি', 'All classes'), 0, 99], [T('১–৫', '1–5'), 1, 5], [T('৬–৮', '6–8'), 6, 8], [T('৯–১০', '9–10'), 9, 10], [T('১১–১২', '11–12'), 11, 12], [T('বিশ্ববিদ্যালয়+', 'University+'), 13, 20]];
   const tools = [];
@@ -560,7 +656,7 @@ window.LAB_EN = {
     $('#tool').style.setProperty('--c', c.c);
     $('#tTitle').innerHTML = `<span class="ic sm">${t.icon || ''}</span><span><b>${esc(tName(t))}</b><small>${esc(sj ? nm(sj) + ' › ' : '')}${esc(nm(c))}${t.grades ? T(' · শ্রেণি ', ' · Class ') + (t.grades.length > 4 ? bnD(t.grades[0]) + '–' + bnD(Math.min(12, t.grades[t.grades.length - 1])) + (t.grades.some(g => g > 12) ? '+' : '') : t.grades.map(bnD).join(', ')) : ''}${t.zh ? ' · ' + esc(t.zh) : ''}</small></span>`;
     $('#tFav').textContent = fav.includes(t.id) ? '★' : '☆';
-    $('#help').innerHTML = LANG === 'en' ? (t.helpEn || `<p><b>${esc(tName(t))}:</b> ${esc(tDesc(t))}.</p>` + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '')) : (t.help || '<p>এই টুলের নির্দেশনা এখনো লেখা হয়নি।</p>'); $('#help').hidden = !store.get('helpOpen', true);
+    $('#help').innerHTML = LANG === 'en' ? (t.helpEn || ((window.LAB_HELP_EN || {})[t.id] ? '<p>' + esc(window.LAB_HELP_EN[t.id]) + '</p>' + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '') : '') || `<p><b>${esc(tName(t))}:</b> ${esc(tDesc(t))}.</p>` + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '')) : (t.help || '<p>এই টুলের নির্দেশনা এখনো লেখা হয়নি।</p>'); $('#help').hidden = !store.get('helpOpen', true);
     const st = $('#stage'); st.innerHTML = ''; st.className = 'stage';
     try { cleanup = t.mount(st, U) || null; } catch (err) { console.error(err); st.innerHTML = '<p class="empty">' + T('দুঃখিত, এই টুলটা চালু করা যায়নি। (', 'Sorry, this tool could not start. (') + esc(err.message) + ')</p>'; }
     Snd.play('whoosh');
@@ -2353,6 +2449,9 @@ Lab.register({
 
 
 
+
+
+
 <!-- tech -->
 <script>/* tools/tech/binary-search.js */
 // বাইনারি সার্চ — অর্ধেক অর্ধেক করে খোঁজা: ১০০০-এর মধ্যে ১০ বারে!
@@ -2688,6 +2787,66 @@ Lab.register({
 });
 
 </script>
+<script>/* tools/tech/multimeter.js */
+// মাল্টিমিটার মেকানিক — মেপে মেপে নষ্ট যন্ত্রের সমস্যা খুঁজে বের করো
+Lab.register({
+  id: 'multimeter', order: 425, name: 'মাল্টিমিটার মেকানিক', en: 'Multimeter mechanic', zh: '万用表维修', cat: 'electronics', grades: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  desc: 'কি-বোর্ড, মাউস, চার্জার — মেপে দোষ খোঁজো', descEn: 'Keyboard, mouse, charger — measure and find the fault',
+  icon: '<svg viewBox="0 0 64 64"><rect x="14" y="4" width="36" height="56" rx="6" fill="#fab005" stroke="#1d2340" stroke-width="2"/><rect x="19" y="9" width="26" height="12" rx="2" fill="#d3f9d8"/><text x="32" y="19" text-anchor="middle" font-family="monospace" font-size="9" font-weight="800">5.00</text><circle cx="32" cy="36" r="9" fill="#343a40"/><path d="M32 36l5-6" stroke="#fff" stroke-width="2"/><circle cx="24" cy="52" r="3" fill="#e03131"/><circle cx="40" cy="52" r="3" fill="#1d2340"/></svg>',
+  help: '<p><b>কী শিখবে:</b> মেরামতের প্রথম নিয়ম — আন্দাজ নয়, মেপে দেখো। মাল্টিমিটারের তিনটা মোড:</p><ul><li><b>V⎓ (ডিসি ভোল্টেজ):</b> ব্যাটারি/চার্জার কত ভোল্ট দিচ্ছে। চালু অবস্থায় মাপো।</li><li><b>Ω (রোধ):</b> রেজিস্টর ঠিক আছে কিনা। <u>যন্ত্র বন্ধ</u> রেখে মাপো।</li><li><b>🔊 কন্টিনিউটি:</b> তার/সুইচ/ফিউজ জোড়া আছে কিনা — জোড়া থাকলে “বিপ” শব্দ হয়।</li></ul><p>খেলা: মোড বাছো → লাল প্রোব একটা বিন্দুতে, কালো প্রোব আরেকটায় চাপো → রিডিং দেখে দোষ বাছো।</p><p>⚠️ বাড়ির ২২০V লাইনে কখনো নিজে মাপবে না — এটা শুধু প্রশিক্ষিত বড়দের কাজ।</p>',
+  helpEn: '<p>The first rule of repair: don’t guess — measure. Three modes: <b>V⎓</b> (DC voltage, measured with power on), <b>Ω</b> (resistance, measured with power <u>off</u>) and <b>🔊 continuity</b> (is the wire/switch/fuse connected? It beeps if yes). Pick a mode, tap a point for the red probe and another for the black probe, read the display and choose the fault. ⚠️ Never measure 220 V mains yourself — that is only for trained adults.</p>',
+  mount(root, U) {
+    const t = U.t;
+    const S = [
+      { e: '⌨️', n: ['কি-বোর্ডের “A” কাজ করে না', 'Keyboard key “A” doesn’t work'], d: ['বাকি সব কি কাজ করে। কি-সুইচের দুই পিন (১, ২) মাপো — কি চেপে আর ছেড়ে।', 'All other keys work. Test the two switch pins (1, 2) with the key pressed and released.'], pts: { p1: [120, 120, '১'], p2: [220, 120, '২'], gnd: [380, 200, 'GND'] }, press: true,
+        read: (m, a, b, pr) => m === 'c' && [a, b].sort().join() === 'p1,p2' ? null : m === 'r' && [a, b].sort().join() === 'p1,p2' ? '∞' : m === 'v' ? '0.00' : null,
+        o: [['সুইচ নষ্ট — চাপলেও জোড়া লাগে না', 'Switch is broken — no contact even when pressed'], ['USB তার ছেঁড়া', 'USB cable is broken'], ['সফটওয়্যারের সমস্যা', 'Software problem']], a: 0, x: ['চাপলে কন্টিনিউটিতে বিপ হওয়ার কথা — হয়নি। সুইচ বদলালে বা পরিষ্কার করলে ঠিক হবে। তার ছেঁড়া হলে সব কি একসাথে বন্ধ থাকত।', 'Pressing should make it beep — it didn’t. Replace or clean the switch. A broken cable would stop all keys.'] },
+      { e: '🖱️', n: ['মাউস মাঝে মাঝে বন্ধ হয়ে যায়', 'Mouse keeps disconnecting'], d: ['USB প্লাগের ৪টা পিন আর মাউসের বোর্ডের ৪টা তার — কোনটা ছেঁড়া?', 'Four USB plug pins and four wires on the mouse board — which one is broken?'], pts: { u1: [90, 70, 'VCC'], u2: [90, 120, 'D−'], u3: [90, 170, 'D+'], u4: [90, 220, 'GND'], m1: [400, 70, 'লাল', 'red'], m2: [400, 120, 'সাদা', 'white'], m3: [400, 170, 'সবুজ', 'green'], m4: [400, 220, 'কালো', 'black'] },
+        read: (m, a, b) => { const k = [a, b].sort().join(); const ok = { 'm1,u1': 1, 'm2,u2': 1, 'm4,u4': 1 }; if (m === 'c') return ok[k] ? 'beep' : null; if (m === 'r') return ok[k] ? '0.3' : '∞'; return '0.00'; },
+        o: [['সবুজ (D+) তার ছেঁড়া', 'Green (D+) wire is broken'], ['লাল (VCC) তার ছেঁড়া', 'Red (VCC) wire is broken'], ['মাউসের সেন্সর নষ্ট', 'Mouse sensor is dead']], a: 0, x: ['VCC–লাল, D−–সাদা, GND–কালো জোড়া, কিন্তু D+–সবুজে বিপ নেই। ডেটার একটা তার ছেঁড়া থাকলে মাউস চালু হয় কিন্তু ঠিকমতো যোগাযোগ করতে পারে না।', 'VCC–red, D−–white and GND–black beep, but D+–green does not. With a broken data wire the mouse powers up but can’t talk properly.'] },
+      { e: '🔌', n: ['চার্জারে ফোন চার্জ হয় না', 'Phone won’t charge from charger'], d: ['চার্জার প্লাগে লাগানো। আউটপুটের + আর − মাপো।', 'The charger is plugged in. Measure its + and − output.'], pts: { plus: [200, 110, '+'], minus: [300, 110, '−'] },
+        read: (m, a, b) => { const k = [a, b].sort().join(); if (m === 'v' && k === 'minus,plus') return a === 'plus' ? '0.02' : '-0.02'; return m === 'c' ? null : m === 'r' ? '∞' : '0.00'; },
+        o: [['চার্জার নষ্ট — আউটপুটে ভোল্টেজ নেই', 'Charger is dead — no output voltage'], ['ফোনের ব্যাটারি নষ্ট', 'Phone battery is dead'], ['সব ঠিক আছে', 'Everything is fine']], a: 0, x: ['ভালো USB চার্জারে প্রায় ৫ ভোল্ট থাকার কথা, এখানে প্রায় ০। তাই দোষ চার্জারে। অন্য চার্জারে ফোন চার্জ হয় কিনা দেখে নিশ্চিত হও।', 'A good USB charger should give about 5 V; this one gives ~0, so the charger is faulty. Confirm by trying another charger.'] },
+      { e: '🔋', n: ['রিমোট কাজ করে না', 'TV remote doesn’t work'], d: ['রিমোটের দুটো AA ব্যাটারি (ক, খ) আলাদা করে মাপো।', 'Measure the remote’s two AA batteries (A, B) separately.'], pts: { a1: [150, 90, 'ক+', 'A+'], a2: [150, 210, 'ক−', 'A−'], b1: [330, 90, 'খ+', 'B+'], b2: [330, 210, 'খ−', 'B−'] },
+        read: (m, a, b) => { const k = [a, b].sort().join(); if (m === 'v') { if (k === 'a1,a2') return a === 'a1' ? '1.52' : '-1.52'; if (k === 'b1,b2') return a === 'b1' ? '0.91' : '-0.91'; return '—'; } return m === 'c' ? null : '—'; },
+        o: [['খ ব্যাটারি দুর্বল — বদলাও', 'Battery B is weak — replace it'], ['দুটোই ভালো', 'Both are fine'], ['ক ব্যাটারি নষ্ট', 'Battery A is dead']], a: 0, x: ['নতুন AA ব্যাটারি ≈ ১.৫–১.৬V; ১.২V-এর নিচে নামলে বেশিরভাগ যন্ত্র ঠিকমতো চলে না। খ = ০.৯১V, তাই দুর্বল। দুটো একসাথে বদলানো ভালো।', 'A fresh AA cell is ≈1.5–1.6 V; below ~1.2 V most devices struggle. B = 0.91 V, so it is weak. Replace both together.'] },
+      { e: '🟫', n: ['বোর্ডের একটা রেজিস্টর পোড়া দেখাচ্ছে', 'A resistor on the board looks burnt'], d: ['রঙের দাগ: লাল-লাল-বাদামি = ২২০Ω। যন্ত্র বন্ধ করে দুই প্রান্ত (R১, R২) মাপো।', 'Colour bands red-red-brown = 220 Ω. Power off and measure its two ends (R1, R2).'], pts: { r1: [170, 150, 'R১', 'R1'], r2: [310, 150, 'R২', 'R2'] },
+        read: (m, a, b) => { const k = [a, b].sort().join(); if (k !== 'r1,r2') return '—'; return m === 'r' ? '∞' : m === 'c' ? null : '0.00'; },
+        o: [['রেজিস্টর ভেতরে ছিঁড়ে গেছে (ওপেন) — বদলাতে হবে', 'Resistor is open inside — replace it'], ['রেজিস্টর ঠিক আছে (২২০Ω)', 'Resistor is fine (220 Ω)'], ['শর্ট সার্কিট', 'Short circuit']], a: 0, x: ['ঠিক থাকলে প্রায় ২২০Ω দেখাত। ∞ (OL) মানে ভেতরে সংযোগ নেই — পুড়ে খুলে গেছে। কেন পুড়ল (বেশি কারেন্ট) সেটাও খুঁজতে হবে।', 'A good one would read about 220 Ω. ∞ (OL) means it is open — burnt through. Also find out why (too much current).'] },
+      { e: '🧯', n: ['এক্সটেনশন বোর্ডে কারেন্ট আসে না', 'Power strip is dead'], d: ['প্লাগ খুলে নিয়ে ভেতরের ফিউজের দুই মাথা (F১, F২) কন্টিনিউটিতে মাপো।', 'Unplug it, then test the two ends of the fuse (F1, F2) for continuity.'], pts: { f1: [170, 150, 'F১', 'F1'], f2: [310, 150, 'F২', 'F2'] },
+        read: (m, a, b) => { const k = [a, b].sort().join(); if (k !== 'f1,f2') return '—'; return m === 'c' ? null : m === 'r' ? '∞' : '0.00'; },
+        o: [['ফিউজ কেটে গেছে', 'The fuse has blown'], ['ফিউজ ঠিক আছে', 'The fuse is fine'], ['সুইচ নষ্ট', 'The switch is broken']], a: 0, x: ['ভালো ফিউজে বিপ হয় (প্রায় ০Ω)। বিপ নেই = কাটা। একই রেটিংয়ের ফিউজ লাগাও — কখনো তার দিয়ে জোড়া দিয়ো না, আগুন লাগতে পারে। (প্লাগ খোলা অবস্থায়ই সব করবে।)', 'A good fuse beeps (≈0 Ω). No beep = blown. Replace it with the same rating — never bridge it with wire; that can start a fire. (Always work unplugged.)'] }
+    ];
+    let k = 0, mode = 'c', red = null, blk = null, pressed = false, solved = 0;
+    root.innerHTML = '<div class="row" id="mmS"></div><div class="box" id="mmD" style="font-size:17px"></div><div class="col2"><svg class="fig" viewBox="0 0 480 280" id="mmB"></svg><div><svg viewBox="0 0 200 250" id="mmM" style="width:min(220px,100%);display:block;margin:auto"></svg><div class="row" id="mmK" style="justify-content:center"></div></div></div><div id="mmA"></div>';
+    const B = root.querySelector('#mmB'), M = root.querySelector('#mmM'), L = (p, i) => t(p[2], p[3] || p[2]);
+    function reading() { const s = S[k]; if (!red || !blk) return ['- - - -', '']; const r = s.read(mode, red, blk, pressed); if (mode === 'c') return r === 'beep' || (s.press && pressed && false) ? ['000.3', 'beep'] : ['OL', '']; if (r == null || r === '∞') return ['OL', '']; return [r + (mode === 'v' ? ' V' : ' Ω'), '']; }
+    function drawBoard() { const s = S[k]; B.innerHTML = ''; U.svg('rect', { x: 10, y: 10, width: 460, height: 260, rx: 16, fill: '#2b8a3e', opacity: .85 }, B);
+      for (let i = 0; i < 10; i++) U.svg('path', { d: `M${30 + i * 45} 20v240`, stroke: '#51cf66', 'stroke-width': 1, opacity: .4 }, B);
+      const big = U.svg('text', { x: 240, y: 260, 'text-anchor': 'middle', 'font-size': 60, opacity: .25 }, B); big.textContent = s.e;
+      Object.entries(s.pts).forEach(([id, p]) => { const g = U.svg('g', { 'data-p': id, style: 'cursor:pointer' }, B); const on = id === red ? '#e03131' : id === blk ? '#1d2340' : '#ffd43b';
+        U.svg('circle', { cx: p[0], cy: p[1], r: 18, fill: '#f1f3f5', stroke: on, 'stroke-width': id === red || id === blk ? 6 : 3 }, g); const tx = U.svg('text', { x: p[0], y: p[1] + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800 }, g); tx.textContent = L(p); });
+      if (s.press) { const g = U.svg('g', { 'data-press': 1, style: 'cursor:pointer' }, B); U.svg('rect', { x: 140, y: 170, width: 60, height: 50, rx: 8, fill: pressed ? '#adb5bd' : '#f8f9fa', stroke: '#1d2340', 'stroke-width': 2 }, g); const tx = U.svg('text', { x: 170, y: 202, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800 }, g); tx.textContent = 'A'; const h = U.svg('text', { x: 230, y: 200, 'font-size': 13, fill: '#fff' }, B); h.textContent = pressed ? t('← চেপে ধরা আছে', '← held down') : t('← চাপো', '← press'); } }
+    function drawMeter() { const [v, beep] = reading(); M.innerHTML = ''; U.svg('rect', { x: 10, y: 4, width: 180, height: 240, rx: 18, fill: '#fab005', stroke: '#1d2340', 'stroke-width': 3 }, M);
+      U.svg('rect', { x: 25, y: 18, width: 150, height: 52, rx: 6, fill: beep ? '#b2f2bb' : '#d3f9d8', stroke: '#1d2340' }, M); const tx = U.svg('text', { x: 100, y: 56, 'text-anchor': 'middle', 'font-family': 'monospace', 'font-size': 30, 'font-weight': 800 }, M); tx.textContent = v;
+      if (beep) { const b = U.svg('text', { x: 160, y: 34, 'font-size': 16 }, M); b.textContent = '🔊'; }
+      U.svg('circle', { cx: 100, cy: 145, r: 42, fill: '#343a40' }, M); const ang = { v: -50, r: 0, c: 50 }[mode]; U.svg('line', { x1: 100, y1: 145, x2: 100 + 36 * Math.sin(ang * Math.PI / 180), y2: 145 - 36 * Math.cos(ang * Math.PI / 180), stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', style: 'transition:all .3s' }, M);
+      [['v', 'V⎓', -50], ['r', 'Ω', 0], ['c', '🔊', 50]].forEach(([m, l, a]) => { const x = U.svg('text', { x: 100 + 58 * Math.sin(a * Math.PI / 180), y: 150 - 58 * Math.cos(a * Math.PI / 180), 'text-anchor': 'middle', 'font-weight': 800, 'font-size': 15, fill: m === mode ? '#e03131' : '#1d2340' }, M); x.textContent = l; });
+      U.svg('circle', { cx: 70, cy: 222, r: 9, fill: '#e03131' }, M); U.svg('circle', { cx: 130, cy: 222, r: 9, fill: '#1d2340' }, M); }
+    function redraw() { drawBoard(); drawMeter(); }
+    B.addEventListener('pointerdown', e => { const pr = e.target.closest('[data-press]'); if (pr) { pressed = !pressed; Snd.play('click'); redraw(); return; } const g = e.target.closest('[data-p]'); if (!g) return; const id = g.dataset.p;
+      if (!red || (red && blk)) { red = id; blk = null; Snd.play('pop', 1.2); } else if (id !== red) { blk = id; const [, beep] = reading(); Snd.play(beep ? 'good' : 'tick', beep ? 1.6 : .8); } redraw(); });
+    function scen() { const s = S[k]; red = blk = null; pressed = false; root.querySelector('#mmD').innerHTML = `<b style="font-size:20px">${s.e} ${U.esc(t(s.n[0], s.n[1]))}</b><p>${U.esc(t(s.d[0], s.d[1]))}</p><p class="hint">${t('১) মোড বাছো ২) লাল প্রোব একটা বিন্দুতে ৩) কালো প্রোব আরেকটায়', '1) Pick a mode 2) red probe on one point 3) black probe on another')}</p>`;
+      const A = root.querySelector('#mmA'); A.innerHTML = `<p style="font-size:18px"><b>${t('দোষটা কী?', 'What is the fault?')}</b></p><div class="row" id="mmO"></div><div id="mmX"></div>`;
+      U.shuffle(s.o.map((_, i) => i)).forEach(i => A.querySelector('#mmO').append(U.btn(t(s.o[i][0], s.o[i][1]), () => { const X = A.querySelector('#mmX'); if (i === s.a) { solved++; U.good(t('ঠিক ধরেছো, মেকানিক!', 'Well diagnosed, mechanic!')); } else U.bad(t('আরেকবার মেপে দেখো', 'Measure again')); X.innerHTML = `<div class="box" style="background:${i === s.a ? '#ebfbee' : '#fff9db'}">${U.esc(t(s.x[0], s.x[1]))}</div>`; if (i === s.a) X.append(U.btn(k < S.length - 1 ? t('পরের যন্ত্র ▶', 'Next device ▶') : t('আবার শুরু', 'Start again'), () => { k = (k + 1) % S.length; if (!k && solved >= S.length) U.win(t('সব যন্ত্র সারানো শেষ! 🛠️', 'All devices fixed! 🛠️')); tabs(); scen(); }, 'pri')); })));
+      redraw(); }
+    function tabs() { const T = root.querySelector('#mmS'); T.innerHTML = ''; S.forEach((s, i) => T.append(U.btn(s.e, () => { k = i; tabs(); scen(); }, i === k ? 'pri sm' : 'sm'))); }
+    root.querySelector('#mmK').append(U.seg([['v', 'V⎓ ' + t('ভোল্ট', 'Volts')], ['r', 'Ω ' + t('রোধ', 'Ohms')], ['c', '🔊 ' + t('কন্টিনিউটি', 'Continuity')]], mode, m => { mode = m; Snd.play('click'); drawMeter(); }));
+    tabs(); scen();
+  }
+});
+
+</script>
 <script>/* tools/tech/packet-journey.js */
 // প্যাকেটের যাত্রা — ব্রাউজারে ঠিকানা লিখলে কী ঘটে: DNS → TCP → HTTPS → উত্তর
 Lab.register({
@@ -2804,6 +2963,71 @@ Lab.register({
         C.querySelector('#phW').append(U.btn('পরের বার্তা ▶', () => { i++; show(); }, 'pri')); };
       C.querySelector('#phA').append(U.btn('✅ নিরাপদ', () => ans(0)), U.btn('🎣 ফাঁদ!', () => ans(1), 'pri')); Snd.play('whoosh'); }
     show();
+  }
+});
+
+</script>
+<script>/* tools/tech/python-first.js */
+// পাইথনের প্রথম পাঠ — নিজে কোড লেখো, চালাও, ফলাফল দেখো (ছোট্ট পাইথন-ধাঁচের ইন্টারপ্রেটার, সব ব্রাউজারেই চলে)
+Lab.register({
+  id: 'python-first', order: 455, name: 'পাইথনের প্রথম পাঠ', en: 'First steps in Python', zh: 'Python入门', cat: 'coding', grades: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  desc: 'print, চলক, লুপ, শর্ত — লিখে চালাও', descEn: 'print, variables, loops, conditions — write and run',
+  icon: '<svg viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="44" rx="8" fill="#1d2340"/><text x="12" y="30" font-family="monospace" font-size="11" fill="#ffd43b">&gt;&gt;&gt;</text><text x="12" y="45" font-family="monospace" font-size="10" fill="#8ce99a">print()</text></svg>',
+  help: '<p><b>কী শিখবে:</b> পাইথন পৃথিবীর সবচেয়ে জনপ্রিয় প্রোগ্রামিং ভাষাগুলোর একটা — সহজ, ইংরেজির মতো পড়া যায়। এখানে ৮টা পাঠে মূল ধারণাগুলো:</p><ol><li>print — লেখা দেখানো</li><li>চলক (variable) আর অঙ্ক</li><li>স্ট্রিং জোড়া</li><li>for লুপ ও range</li><li>if / elif / else</li><li>while লুপ</li><li>লিস্ট</li><li>ফাংশন (def)</li></ol><p>কোড বদলাও, ▶ চালাও চাপো। প্রতিটি পাঠের শেষে একটা চ্যালেঞ্জ — ঠিক আউটপুট মিললে তারকা!</p><p class="hint">এটা পাইথনের একটা ছোট অংশ (কম্পিউটারে আসল পাইথন ইনস্টল না করেই শেখার জন্য)। পরে python.org থেকে আসল পাইথন নামিয়ে একই কোড চালাতে পারবে। ইনডেন্ট (লাইনের শুরুর ফাঁকা) পাইথনে খুব জরুরি — ৪টা স্পেস দাও।</p>',
+  helpEn: '<p>Python is one of the world’s most popular programming languages — simple and readable. 8 lessons: print, variables & maths, strings, for loops & range, if/elif/else, while loops, lists and functions (def). Edit the code and press ▶ Run. Each lesson ends with a challenge — match the expected output to earn a star. This is a small subset of Python that runs in the browser; later you can run the same code in real Python from python.org. Indentation matters: use 4 spaces.</p>',
+  mount(root, U) {
+    const t = U.t;
+    const L = [
+      [t('১. print — লেখা দেখাও', '1. print — show text'), t('কম্পিউটারকে কিছু দেখাতে বলো print() দিয়ে। লেখা থাকবে উদ্ধৃতিচিহ্নের ("") ভেতরে।', 'Use print() to show something. Text goes inside quotes ("").'), 'print("Hello, Bangladesh!")\nprint("আমি কোড লিখছি")\nprint(2 + 3)', t('চ্যালেঞ্জ: দুই লাইনে তোমার নাম আর বয়স প্রিন্ট করো।', 'Challenge: print your name and your age on two lines.'), o => o.length >= 2],
+      [t('২. চলক ও অঙ্ক', '2. Variables & maths'), t('চলক হলো নাম দেওয়া বাক্স। = দিয়ে মান রাখো। + − * / ** (ঘাত) % (ভাগশেষ)।', 'A variable is a named box. Use = to store a value. Operators: + − * / ** (power) % (remainder).'), 'apple = 12\nprice = 15\ntotal = apple * price\nprint("মোট দাম:", total)\nprint("৭ ভাগ ২-এর ভাগশেষ:", 7 % 2)\nprint("২ এর ১০ ঘাত:", 2 ** 10)', t('চ্যালেঞ্জ: আয়তের দৈর্ঘ্য ৮, প্রস্থ ৫ — ক্ষেত্রফল ৪০ প্রিন্ট করো।', 'Challenge: a rectangle is 8 by 5 — print its area 40.'), o => o.some(l => /\b40\b/.test(l))],
+      [t('৩. স্ট্রিং (লেখা)', '3. Strings'), t('লেখাকে + দিয়ে জোড়া যায়, * দিয়ে বারবার। len() দেয় দৈর্ঘ্য।', 'Join text with +, repeat it with *. len() gives the length.'), 'name = "Rafi"\ngreet = "Hello, " + name + "!"\nprint(greet)\nprint("ha" * 3)\nprint(len(name))', t('চ্যালেঞ্জ: "*" দিয়ে ১০টা তারার একটা লাইন প্রিন্ট করো।', 'Challenge: print a line of 10 stars using "*".'), o => o.some(l => l.trim() === '**********')],
+      [t('৪. for লুপ', '4. for loops'), t('একই কাজ বারবার: for i in range(1, 6) মানে i = ১,২,৩,৪,৫। লুপের ভেতরের লাইন ৪ স্পেস ভেতরে।', 'Repeat work: for i in range(1, 6) gives i = 1,2,3,4,5. The loop body is indented 4 spaces.'), 'for i in range(1, 6):\n    print(i, "x 7 =", i * 7)', t('চ্যালেঞ্জ: ৯-এর নামতা ১ থেকে ১০ পর্যন্ত (শেষ লাইনে ৯০)।', 'Challenge: the 9 times table from 1 to 10 (last line ends in 90).'), o => o.length >= 10 && /\b90\b/.test(o[o.length - 1])],
+      [t('৫. if / else', '5. if / else'), t('শর্ত সত্য হলে এক কাজ, না হলে আরেক। তুলনা: == (সমান), != , <, >, <=, >=', 'Do one thing if a condition is true, otherwise another. Compare with ==, !=, <, >, <=, >=.'), 'marks = 78\nif marks >= 80:\n    print("A+")\nelif marks >= 70:\n    print("A")\nelse:\n    print("আরও চেষ্টা করো")', t('চ্যালেঞ্জ: ১ থেকে ১০ পর্যন্ত শুধু জোড় সংখ্যা প্রিন্ট করো (২ ৪ ৬ ৮ ১০)।', 'Challenge: print only the even numbers from 1 to 10.'), o => o.join(' ').split(/\s+/).filter(Boolean).join(',') === '2,4,6,8,10'],
+      [t('৬. while লুপ', '6. while loops'), t('শর্ত যতক্ষণ সত্য, ততক্ষণ ঘুরবে। শর্ত বদলানো ভুলে গেলে চিরকাল ঘুরবে!', 'Repeats while the condition is true. Forget to change it and it loops forever!'), 'savings = 0\nweek = 0\nwhile savings < 100:\n    savings = savings + 15\n    week = week + 1\nprint("সপ্তাহ:", week, "জমা:", savings)', t('চ্যালেঞ্জ: ১ থেকে শুরু করে দ্বিগুণ করতে থাকো, ১০০০ পার হলে থামো — শেষ সংখ্যা ১০২৪।', 'Challenge: start at 1 and keep doubling until it passes 1000 — print 1024.'), o => o.some(l => /\b1024\b/.test(l))],
+      [t('৭. লিস্ট', '7. Lists'), t('অনেক জিনিস একসাথে: [ ] এর ভেতরে। append() দিয়ে যোগ, for দিয়ে প্রতিটা দেখা।', 'Many items together in [ ]. Add with append(), visit each with for.'), 'fruits = ["আম", "কাঁঠাল", "লিচু"]\nfruits.append("কলা")\nfor f in fruits:\n    print("আমি খাই", f)\nprint("মোট:", len(fruits))\nprint("সবচেয়ে বড়:", max([4, 9, 2]))', t('চ্যালেঞ্জ: [3, 8, 5, 10] লিস্টের যোগফল ২৬ প্রিন্ট করো (sum বা লুপ দিয়ে)।', 'Challenge: print the sum of [3, 8, 5, 10], which is 26.'), o => o.some(l => /\b26\b/.test(l))],
+      [t('৮. ফাংশন', '8. Functions'), t('বারবার লাগে এমন কাজের নাম দাও: def নাম(ইনপুট): … return ফলাফল', 'Name a reusable job: def name(inputs): … return result'), 'def area(r):\n    return 3.14 * r * r\n\nfor r in range(1, 4):\n    print("ব্যাসার্ধ", r, "ক্ষেত্রফল", area(r))', t('চ্যালেঞ্জ: def square(n) বানাও, square(12) প্রিন্ট করলে ১৪৪ আসবে।', 'Challenge: write def square(n) so that print(square(12)) shows 144.'), o => o.some(l => /\b144\b/.test(l))]
+    ];
+    let li = 0, stars = U.store.get('pyStars', []);
+    root.innerHTML = `<div class="row" id="pyL"></div><div class="box" id="pyI" style="font-size:17px"></div><textarea id="pyC" spellcheck="false" autocapitalize="off" autocomplete="off" style="width:100%;min-height:190px;font-family:monospace;font-size:16px;line-height:1.5;padding:12px;border-radius:12px;border:2px solid var(--line);background:#1d2340;color:#e9ecef;tab-size:4"></textarea><div class="row"><span id="pyB"></span></div><pre id="pyO" style="background:#000;color:#8ce99a;border-radius:12px;padding:12px;min-height:80px;font-size:15px;white-space:pre-wrap;overflow:auto"></pre><div id="pyX"></div>`;
+    const C = root.querySelector('#pyC'), O = root.querySelector('#pyO');
+    C.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const s = C.selectionStart; C.value = C.value.slice(0, s) + '    ' + C.value.slice(C.selectionEnd); C.selectionStart = C.selectionEnd = s + 4; } if (e.key === 'Enter') { const s = C.selectionStart, line = C.value.slice(0, s).split('\n').pop(), ind = line.match(/^ */)[0] + (/:\s*$/.test(line) ? '    ' : ''); e.preventDefault(); C.value = C.value.slice(0, s) + '\n' + ind + C.value.slice(C.selectionEnd); C.selectionStart = C.selectionEnd = s + 1 + ind.length; } });
+    // ---- ছোট্ট পাইথন → জাভাস্ক্রিপ্ট অনুবাদক ----
+    function expr(e) { const S = []; e = e.replace(/"([^"\\]*(?:\\.[^"\\]*)*)"|'([^'\\]*(?:\\.[^'\\]*)*)'/g, m => { S.push(m); return '\u0000' + (S.length - 1) + '\u0000'; });
+      if (/[;`{}$]|=>|\bnew\b|\bfunction\b|\bwindow\b|\bdocument\b|\beval\b|\bimport\b|\bconstructor\b|\bglobalThis\b|\bself\b|\bfetch\b|\blocation\b|\bparent\b|\btop\b|\blocalStorage\b|__/.test(e)) throw new Error(t('এই চিহ্ন/শব্দ এখানে চলে না', 'This symbol/word is not supported here'));
+      e = e.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false').replace(/\bNone\b/g, 'null').replace(/\band\b/g, '&&').replace(/\bor\b/g, '||').replace(/\bnot\b/g, '!').replace(/(\w+|\))\s*\/\/\s*(\w+)/g, 'Math.floor($1/$2)').replace(/\.append\(/g, '.push(');
+      e = e.replace(/(\u0000\d+\u0000)\s*\*\s*(\w+|\([^()]*\))/g, '$1.repeat($2)');
+      return e.replace(/\u0000(\d+)\u0000/g, (_, i) => S[i]); }
+    function compile(src) { const lines = src.replace(/\t/g, '    ').split('\n'), out = [], stack = [0], names = new Set(); let opened = false;
+      lines.forEach((raw, n) => { const code = raw.replace(/#.*$/, ''); if (!code.trim()) return; const ind = code.match(/^ */)[0].length, s = code.trim();
+        if (ind > stack[stack.length - 1]) { if (!opened) throw new Error(t(`লাইন ${n + 1}: অপ্রত্যাশিত ইনডেন্ট`, `Line ${n + 1}: unexpected indent`)); stack.push(ind); }
+        while (ind < stack[stack.length - 1]) { stack.pop(); out.push('}'); }
+        if (ind !== stack[stack.length - 1]) throw new Error(t(`লাইন ${n + 1}: ইনডেন্ট মিলছে না`, `Line ${n + 1}: indentation does not match`));
+        let m; const before = out.length;
+        if ((m = s.match(/^for\s+(\w+)\s+in\s+(.+):$/))) { names.add(m[1]); out.push(`for (${m[1]} of __it(${expr(m[2])})) { __tick();`); }
+        else if ((m = s.match(/^while\s+(.+):$/))) out.push(`while (${expr(m[1])}) { __tick();`);
+        else if ((m = s.match(/^if\s+(.+):$/))) out.push(`if (${expr(m[1])}) {`);
+        else if ((m = s.match(/^elif\s+(.+):$/))) { if (out[out.length - 1] !== '}') throw new Error(t(`লাইন ${n + 1}: elif-এর আগে if লাগবে`, `Line ${n + 1}: elif needs an if`)); out[out.length - 1] = `} else if (${expr(m[1])}) {`; }
+        else if (/^else\s*:$/.test(s)) { if (out[out.length - 1] !== '}') throw new Error(t(`লাইন ${n + 1}: else-এর আগে if লাগবে`, `Line ${n + 1}: else needs an if`)); out[out.length - 1] = '} else {'; }
+        else if ((m = s.match(/^def\s+(\w+)\s*\(([^)]*)\)\s*:$/))) { names.add(m[1]); out.push(`${m[1]} = function(${m[2]}) { let ${'__x'};`); }
+        else if ((m = s.match(/^return\b(.*)$/))) out.push(`return ${expr(m[1] || 'None')};`);
+        else if ((m = s.match(/^(\w+)\s*([+\-*/%]?)=\s*(.+)$/)) && !/^(\w+)\s*==/.test(s)) { names.add(m[1]); out.push(m[2] ? `${m[1]} = ${m[1]} ${m[2]} (${expr(m[3])});` : `${m[1]} = ${expr(m[3])};`); }
+        else if (/^(break|continue|pass)$/.test(s)) out.push(s === 'pass' ? ';' : s + ';');
+        else out.push(expr(s) + ';');
+        opened = /:$/.test(s); });
+      while (stack.length > 1) { stack.pop(); out.push('}'); }
+      return 'let ' + ['__dummy'].concat([...names]).join(',') + ';\n' + out.join('\n'); }
+    function run() { const out = []; let ticks = 0, buf = '';
+      const fmt = v => v === true ? 'True' : v === false ? 'False' : v == null ? 'None' : Array.isArray(v) ? '[' + v.map(x => typeof x === 'string' ? "'" + x + "'" : fmt(x)).join(', ') + ']' : typeof v === 'number' && !Number.isInteger(v) ? String(Math.round(v * 1e10) / 1e10) : String(v);
+      const env = { print: (...a) => { out.push(a.map(fmt).join(' ')); }, range: (a, b, c) => { if (b === undefined) { b = a; a = 0; } c = c || 1; const r = []; for (let i = a; c > 0 ? i < b : i > b; i += c) { r.push(i); if (r.length > 1e5) break; } return r; }, len: x => x.length, str: x => fmt(x), int: x => Math.trunc(+x), float: x => +x, abs: Math.abs, max: (...a) => Math.max(...(a.length === 1 ? a[0] : a)), min: (...a) => Math.min(...(a.length === 1 ? a[0] : a)), sum: a => a.reduce((s, x) => s + x, 0), round: (x, d) => d ? Math.round(x * 10 ** d) / 10 ** d : Math.round(x), __it: x => typeof x === 'string' ? [...x] : x, __tick: () => { if (++ticks > 200000) throw new Error(t('লুপ থামছে না! শর্তটা দেখো (অসীম লুপ)', 'The loop never stops! Check the condition (infinite loop)')); } };
+      O.textContent = ''; O.style.color = '#8ce99a';
+      try { const js = compile(C.value); const f = new Function(...Object.keys(env), '"use strict";\n' + js.replace(/(\d)\s*\*\*\s*/g, '$1 ** ')); f(...Object.values(env)); }
+      catch (e) { out.push('❌ ' + (e instanceof SyntaxError ? t('লেখায় ভুল (সিনট্যাক্স) — উদ্ধৃতিচিহ্ন, বন্ধনী আর : দেখো', 'Syntax error — check quotes, brackets and :') : e.message)); O.style.color = '#ff8787'; Snd.play('bad'); }
+      let i = 0; const show = () => { if (!O.isConnected) return; if (i < out.length) { O.textContent += out[i++] + '\n'; Snd.play('tick', 1.3); setTimeout(show, 90); } else check(out); }; show(); }
+    function check(out) { const X = root.querySelector('#pyX'); if (out.some(l => l.startsWith('❌'))) { X.innerHTML = ''; return; } if (L[li][4](out)) { if (!stars.includes(li)) { stars.push(li); U.store.set('pyStars', stars); tabs(); } X.innerHTML = `<p style="font-size:18px">⭐ ${t('চ্যালেঞ্জ পূর্ণ!', 'Challenge complete!')}</p>`; U.win(); } else { X.innerHTML = `<p class="hint">${t('কোড চলেছে ✅ এবার চ্যালেঞ্জটা পূরণ করো।', 'The code ran ✅ Now complete the challenge.')}</p>`; Snd.play('good'); } }
+    function tabs() { const T = root.querySelector('#pyL'); T.innerHTML = ''; L.forEach((l, i) => T.append(U.btn((stars.includes(i) ? '⭐' : '') + U.bn(i + 1), () => { li = i; lesson(); }, i === li ? 'pri sm' : 'sm'))); }
+    function lesson() { const l = L[li]; root.querySelector('#pyI').innerHTML = `<b style="font-size:20px">${U.esc(l[0])}</b><p>${U.esc(l[1])}</p><p>🎯 ${U.esc(l[3])}</p>`; C.value = l[2]; O.textContent = ''; root.querySelector('#pyX').innerHTML = ''; tabs(); Snd.play('whoosh'); }
+    root.querySelector('#pyB').append(U.btn('▶ ' + t('চালাও', 'Run'), run, 'pri'), U.btn('↺ ' + t('আগের কোড', 'Reset code'), () => { C.value = L[li][2]; }), U.btn(t('পরের পাঠ ▶', 'Next lesson ▶'), () => { li = (li + 1) % L.length; lesson(); }));
+    lesson();
   }
 });
 
@@ -3511,7 +3735,358 @@ Lab.register({
 });
 
 </script>
+<script>/* tools/life/safety.js */
+// নিরাপদ থাকি — প্রাথমিক চিকিৎসা, দুর্যোগে করণীয়, সড়ক নিরাপত্তা
+Lab.register({
+  id: 'safety', order: 720, name: 'নিরাপদ থাকি', en: 'Stay safe', zh: '安全知识', cat: 'safety', grades: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  desc: 'প্রাথমিক চিকিৎসা, ঘূর্ণিঝড়-বন্যা-ভূমিকম্প, রাস্তা পার', descEn: 'First aid, cyclone-flood-earthquake, road safety',
+  icon: '<svg viewBox="0 0 64 64"><path d="M32 4l24 10v16c0 16-11 26-24 30C19 56 8 46 8 30V14z" fill="#ffe3e3" stroke="#e03131" stroke-width="3"/><path d="M26 22h12v8h8v12h-8v8H26v-8h-8V30h8z" fill="#e03131"/></svg>',
+  help: '<p><b>কী শিখবে:</b> বিপদের সময় কী করতে হয় — আর কী কখনো করতে নেই। প্রতিটি পরিস্থিতিতে উত্তর বাছো, তারপর সঠিক পদক্ষেপ আর কারণ পড়ো।</p><ul><li>🩹 <b>প্রাথমিক চিকিৎসা</b> — পোড়া, কাটা, নাক দিয়ে রক্ত, সাপের কামড়, বিদ্যুৎস্পৃষ্ট, পানিতে ডোবা।</li><li>🌀 <b>দুর্যোগ</b> — ঘূর্ণিঝড়, বন্যা, ভূমিকম্প, আগুন, বজ্রপাত।</li><li>🚸 <b>সড়ক</b> — রাস্তা পার, হেলমেট, ফুটওভার ব্রিজ।</li></ul><p><b>জরুরি ফোন (বাংলাদেশ): ৯৯৯</b> — পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স (ফ্রি)।</p><p class="hint">এটা সচেতনতার জন্য, ডাক্তারের বিকল্প নয়। গুরুতর হলে সাথে সাথে বড়দের ডাকো আর হাসপাতালে যাও।</p>',
+  helpEn: '<p>Learn what to do in an emergency — and what never to do. Pick an answer in each situation, then read the right steps and why. 🩹 First aid (burns, cuts, nosebleeds, snake bites, electric shock, drowning), 🌀 disasters (cyclone, flood, earthquake, fire, lightning), 🚸 road safety. <b>Emergency number in Bangladesh: 999</b> (police, fire, ambulance — free). This is for awareness and does not replace a doctor; in a serious case call adults and go to hospital at once.</p>',
+  mount(root, U) {
+    const t = U.t;
+    // [ইমোজি, প্রশ্ন bn, en, [[উত্তর bn, en, ঠিক?]], ব্যাখ্যা bn, en]
+    const D = {
+      aid: [
+        ['🔥', 'গরম পানিতে হাত পুড়ে গেছে। প্রথমে কী করবে?', 'You burned your hand with hot water. What first?', [['অন্তত ২০ মিনিট ঠান্ডা (বরফ নয়) চলমান পানির নিচে রাখব', 'Hold it under cool (not ice) running water for at least 20 minutes', 1], ['টুথপেস্ট বা ডিম লাগাব', 'Put toothpaste or egg on it', 0], ['বরফ ঘষব', 'Rub ice on it', 0]], 'ঠান্ডা চলমান পানি তাপ বের করে দেয় আর ক্ষতি কমায়। টুথপেস্ট, ডিম, তেল লাগালে ইনফেকশন হতে পারে; বরফে চামড়ার আরও ক্ষতি হয়। ফোসকা ফাটাবে না। বড় পোড়া হলে হাসপাতালে।', 'Cool running water removes heat and limits damage. Toothpaste, egg or oil can cause infection; ice harms the skin further. Don’t pop blisters. Large burns need hospital.'],
+        ['🩸', 'ছুরিতে আঙুল কেটে রক্ত পড়ছে।', 'You cut your finger with a knife and it’s bleeding.', [['পরিষ্কার কাপড় দিয়ে চেপে ধরব, হাত উঁচু রাখব', 'Press with a clean cloth and raise the hand', 1], ['মাটি/ছাই লাগাব', 'Put soil or ash on it', 0], ['ধুয়ে খোলা রেখে দৌড়াব', 'Wash it and run around', 0]], 'সরাসরি চাপ দিলে রক্ত বন্ধ হয়। পরে পরিষ্কার পানিতে ধুয়ে ব্যান্ডেজ। মাটি/ছাইয়ে টিটেনাসের ঝুঁকি। ১০ মিনিট চাপেও না থামলে বা গভীর হলে ডাক্তার।', 'Direct pressure stops bleeding. Then rinse with clean water and bandage. Soil or ash risks tetanus. If it doesn’t stop after 10 minutes of pressure or is deep, see a doctor.'],
+        ['👃', 'হঠাৎ নাক দিয়ে রক্ত পড়ছে।', 'Your nose suddenly starts bleeding.', [['সামনে ঝুঁকে নাকের নরম অংশ ১০ মিনিট চেপে ধরব', 'Lean forward and pinch the soft part of the nose for 10 minutes', 1], ['মাথা পেছনে হেলিয়ে শুয়ে পড়ব', 'Tilt the head back and lie down', 0]], 'মাথা পেছনে হেলালে রক্ত গলায় যায়, বমি হতে পারে। সামনে ঝুঁকে চেপে ধরাই ঠিক। ২০ মিনিটেও না থামলে ডাক্তার।', 'Tilting back sends blood down the throat and can cause vomiting. Lean forward and pinch. If it continues after 20 minutes, see a doctor.'],
+        ['🐍', 'মাঠে কাউকে সাপে কামড়েছে।', 'Someone has been bitten by a snake in a field.', [['শান্ত রেখে নড়াচড়া কম, দ্রুত হাসপাতালে নেব', 'Keep them calm and still, and rush to hospital', 1], ['কেটে মুখ দিয়ে বিষ চুষে নেব', 'Cut the bite and suck out the venom', 0], ['ওঝার কাছে নেব', 'Take them to a traditional healer (ojha)', 0]], 'সাপের কামড়ের একমাত্র চিকিৎসা হাসপাতালের অ্যান্টিভেনম — সরকারি হাসপাতালে পাওয়া যায়। কাটা, চোষা, শক্ত বাঁধন বা ওঝার কাছে সময় নষ্ট করলে জীবনের ঝুঁকি বাড়ে। আক্রান্ত অঙ্গ নাড়াবে না।', 'The only treatment is antivenom at a hospital (available at government hospitals). Cutting, sucking, tight tourniquets or wasting time with healers increases the risk of death. Keep the limb still.'],
+        ['⚡', 'একজন বিদ্যুতের তার ধরে আটকে আছে।', 'Someone is stuck holding a live electric wire.', [['আগে মেইন সুইচ বন্ধ করব, বা শুকনো কাঠ দিয়ে সরাব', 'Switch off the mains first, or push them away with dry wood', 1], ['হাত দিয়ে টেনে ছাড়াব', 'Pull them away with my hands', 0]], 'খালি হাতে ধরলে তুমিও বিদ্যুৎস্পৃষ্ট হবে। আগে বিদ্যুৎ বন্ধ, না পারলে শুকনো কাঠ/প্লাস্টিক দিয়ে। তারপর ৯৯৯।', 'Touching them would electrocute you too. Cut the power first, or use dry wood/plastic. Then call 999.'],
+        ['🌊', 'পুকুরে একটা বাচ্চা ডুবে যাচ্ছে, তুমি ভালো সাঁতার জানো না।', 'A child is drowning in a pond and you can’t swim well.', [['চিৎকার করে বড়দের ডাকব, বাঁশ/দড়ি/খালি বোতল ছুড়ে দেব', 'Shout for adults and throw a bamboo pole, rope or empty bottle', 1], ['নিজে লাফ দেব', 'Jump in myself', 0]], 'বাংলাদেশে শিশুমৃত্যুর একটা বড় কারণ পানিতে ডোবা। যে সাঁতার জানে না সে লাফ দিলে দুজনই ডুবতে পারে। “ডাকো, ছুড়ে দাও, এগিয়ে দাও — লাফ দিয়ো না।” সবার সাঁতার শেখা জরুরি।', 'Drowning is a leading cause of child deaths in Bangladesh. A weak swimmer jumping in can mean two drownings. “Shout, throw, reach — don’t go.” Everyone should learn to swim.']
+      ],
+      disaster: [
+        ['🌀', 'রেডিওতে ঘূর্ণিঝড়ের বিপদ সংকেত ঘোষণা হলো।', 'The radio announces a cyclone danger signal.', [['প্রয়োজনীয় জিনিস নিয়ে পরিবারসহ আশ্রয়কেন্দ্রে যাব', 'Go to the cyclone shelter with family and essentials', 1], ['বাড়ির জিনিস পাহারায় থেকে যাব', 'Stay to guard the house', 0]], 'বিপদ সংকেত মানে দ্রুত আশ্রয়কেন্দ্রে যাওয়া। শুকনো খাবার, পানি, ওষুধ, জরুরি কাগজ পলিথিনে নাও। ঝড় থামলেও ঘোষণা না আসা পর্যন্ত ফিরবে না।', 'A danger signal means go to the shelter quickly. Take dry food, water, medicine and documents in plastic. Don’t return until officials say it’s safe.'],
+        ['🌊', 'বন্যার পানি বাড়ছে।', 'Flood water is rising.', [['উঁচু জায়গায় যাব, বিদ্যুৎ বন্ধ করব, ফোটানো পানি খাব', 'Move to high ground, switch off power, drink boiled water', 1], ['পানিতে খেলতে নামব', 'Go and play in the water', 0]], 'বন্যার পানিতে সাপ, খোলা তার আর রোগজীবাণু থাকে। খাওয়ার পানি ফুটিয়ে বা ট্যাবলেট দিয়ে নিরাপদ করো; ডায়রিয়া হলে খাবার স্যালাইন।', 'Flood water hides snakes, live wires and germs. Boil or treat drinking water; use oral saline for diarrhoea.'],
+        ['🏚️', 'ক্লাসে থাকা অবস্থায় হঠাৎ ভূমিকম্প।', 'An earthquake hits while you’re in class.', [['বসে পড়ো, টেবিলের নিচে মাথা ঢাকো, শক্ত করে ধরো', 'Drop, cover your head under a desk, hold on', 1], ['সিঁড়ি দিয়ে দৌড়ে নামব', 'Run down the stairs', 0], ['জানালার পাশে দাঁড়াব', 'Stand by the window', 0]], '“Drop, Cover, Hold On” — কাঁপুনি থামা পর্যন্ত। দৌড়ালে পড়ে যাওয়া বা ভিড়ে আহত হওয়ার ঝুঁকি; কাচ থেকে দূরে থাকো। থামার পর শান্তভাবে খোলা মাঠে যাও, লিফট নয়।', '“Drop, Cover, Hold On” until the shaking stops. Running risks falls and crushes; stay away from glass. Afterwards walk calmly to open ground — never use a lift.'],
+        ['🔥', 'রান্নাঘরে কড়াইয়ের তেলে আগুন ধরেছে।', 'Oil in a frying pan catches fire.', [['চুলা বন্ধ করে ঢাকনা/ভেজা মোটা কাপড় দিয়ে ঢেকে দেব', 'Turn off the stove and cover with a lid or damp thick cloth', 1], ['পানি ঢেলে দেব', 'Throw water on it', 0]], 'তেলের আগুনে পানি দিলে বিস্ফোরণের মতো ছড়িয়ে পড়ে! অক্সিজেন বন্ধ করলেই নেভে। বড় আগুনে বের হয়ে ৯৯৯ (ফায়ার সার্ভিস)।', 'Water on an oil fire makes it explode outwards! Cutting off oxygen puts it out. For a big fire, get out and call 999.'],
+        ['🌩️', 'খোলা মাঠে খেলার সময় বজ্রপাত শুরু হলো।', 'Lightning starts while you’re playing in an open field.', [['দ্রুত পাকা দালানে যাব; না পেলে নিচু হয়ে বসব, গাছের নিচে নয়', 'Get into a solid building; if none, crouch low — not under a tree', 1], ['বড় গাছের নিচে দাঁড়াব', 'Stand under a big tree', 0]], 'বাংলাদেশে বজ্রপাতে প্রতি বছর অনেক মানুষ মারা যায়। উঁচু গাছ, খোলা মাঠ, পানি আর ধাতু থেকে দূরে থাকো। বজ্রপাত থামার ৩০ মিনিট পর বের হও।', 'Lightning kills many people in Bangladesh every year. Avoid tall trees, open fields, water and metal. Wait 30 minutes after the last thunder.']
+      ],
+      road: [
+        ['🚶', 'রাস্তা পার হবে, কাছে জেব্রা ক্রসিং আছে।', 'You need to cross; a zebra crossing is nearby.', [['জেব্রা ক্রসিংয়ে গিয়ে ডানে-বামে-আবার ডানে দেখে পার হব', 'Use the zebra crossing; look right, left, right again', 1], ['যেখানে আছি সেখান দিয়েই দৌড়ে পার হব', 'Run across right here', 0]], 'বাংলাদেশে গাড়ি চলে রাস্তার বাঁ দিক দিয়ে, তাই কাছের লেনের গাড়ি আসে ডান দিক থেকে — আগে ডানে দেখো। দৌড়াবে না, হেঁটে পার হও।', 'In Bangladesh traffic drives on the left, so the nearest lane comes from the right — look right first. Walk, don’t run.'],
+        ['🌉', 'পাশে ফুটওভার ব্রিজ, কিন্তু সিঁড়ি উঠতে কষ্ট।', 'There is a footbridge, but climbing is tiring.', [['ব্রিজ দিয়েই পার হব', 'Use the footbridge anyway', 1], ['ডিভাইডার টপকে যাব', 'Climb over the divider', 0]], 'দ্রুত গতির রাস্তায় ডিভাইডার টপকানো খুব বিপজ্জনক — চালক তোমাকে আশা করে না। একটু কষ্ট, কিন্তু জীবন বাঁচে।', 'Climbing a divider on a fast road is very dangerous — drivers don’t expect you. A little effort saves a life.'],
+        ['🛵', 'বাবার মোটরসাইকেলের পেছনে বসবে।', 'You’ll ride on the back of Dad’s motorbike.', [['মানসম্মত হেলমেট পরব, ফিতা লাগাব', 'Wear a proper helmet and fasten the strap', 1], ['কাছেই তো, হেলমেট লাগবে না', 'It’s close by, no helmet needed', 0]], 'বেশিরভাগ দুর্ঘটনা কাছের রাস্তায়ই হয়। হেলমেট মাথার গুরুতর আঘাতের ঝুঁকি অনেক কমায় — আর আইনেও বাধ্যতামূলক।', 'Most crashes happen close to home. A helmet greatly reduces the risk of serious head injury — and the law requires it.'],
+        ['📱', 'হাঁটতে হাঁটতে বন্ধুর মেসেজ এলো।', 'A friend texts you while you’re walking near traffic.', [['ফুটপাতে থেমে তারপর দেখব', 'Stop on the footpath, then read it', 1], ['হাঁটতে হাঁটতে উত্তর দেব', 'Reply while walking', 0]], 'ফোনে চোখ থাকলে গাড়ি দেখা বা হর্ন শোনা কঠিন। রাস্তায় চোখ আর কান খোলা রাখো।', 'With eyes on the phone you won’t see cars or hear horns. Keep your eyes and ears on the road.']
+      ]
+    };
+    let mode = 'aid', k = 0, score = 0;
+    root.innerHTML = '<div class="row" id="sfM"></div><div class="box" style="background:#fff5f5;border-color:#ffa8a8;font-size:17px">🚨 ' + t('জরুরি ফোন: <b style="font-size:22px">৯৯৯</b> (পুলিশ · ফায়ার সার্ভিস · অ্যাম্বুলেন্স, ফ্রি)', 'Emergency: <b style="font-size:22px">999</b> (police · fire · ambulance, free)') + '</div><div id="sfB"></div>';
+    function q() { const L = D[mode], B = root.querySelector('#sfB'); if (k >= L.length) { B.innerHTML = `<div class="box" style="text-align:center;font-size:22px">${t('স্কোর', 'Score')}: ${U.bn(score)}/${U.bn(L.length)} ${score === L.length ? '🏅' : ''}</div>`; B.append(U.btn(t('আবার', 'Again'), () => { k = 0; score = 0; q(); }, 'pri')); if (score === L.length) U.win(t('নিরাপত্তা চ্যাম্পিয়ন!', 'Safety champion!')); return; }
+      const s = L[k]; B.innerHTML = `<div class="box" style="text-align:center;animation:pop .35s"><div class="hint">${U.bn(k + 1)}/${U.bn(L.length)}</div><div style="font-size:56px">${s[0]}</div><p style="font-size:20px">${U.esc(t(s[1], s[2]))}</p><div id="sfO" style="display:grid;gap:8px"></div><div id="sfX"></div></div>`;
+      U.shuffle(s[3].map((_, i) => i)).forEach(i => { const o = s[3][i]; const b = U.btn(t(o[0], o[1]), () => { B.querySelectorAll('#sfO button').forEach(x => x.disabled = true); b.style.outline = '3px solid ' + (o[2] ? '#2b8a3e' : '#e03131'); if (o[2]) { score++; U.good(); } else U.bad(t('এটা বিপজ্জনক!', 'That’s dangerous!'));
+        const X = B.querySelector('#sfX'); X.innerHTML = `<div class="box" style="text-align:left;margin-top:10px;background:${o[2] ? '#ebfbee' : '#fff9db'}">${o[2] ? '✅' : '⚠️'} <b>${t('সঠিক:', 'Right way:')}</b> ${U.esc(t(s[3].find(x => x[2])[0], s[3].find(x => x[2])[1]))}<p>${U.esc(t(s[4], s[5]))}</p></div>`; X.append(U.btn(t('পরেরটা ▶', 'Next ▶'), () => { k++; q(); }, 'pri')); U.say(t(s[4], s[5]), U.lang === 'en' ? 'en-US' : undefined); }); b.style.fontSize = '17px'; B.querySelector('#sfO').append(b); }); }
+    root.querySelector('#sfM').append(U.seg([['aid', t('🩹 প্রাথমিক চিকিৎসা', '🩹 First aid')], ['disaster', t('🌀 দুর্যোগ', '🌀 Disasters')], ['road', t('🚸 সড়ক', '🚸 Road')]], mode, m => { mode = m; k = 0; score = 0; Snd.play('whoosh'); q(); }));
+    q();
+  }
+});
+
+</script>
+
+<!-- energy -->
+<script>/* tools/energy/electricity-bill.js */
+// বিদ্যুৎ বিলের হিসাব — কোন যন্ত্র কত ইউনিট খায়, কীভাবে সাশ্রয় করবে
+Lab.register({
+  id: 'electricity-bill', order: 920, name: 'বিদ্যুৎ বিলের গোয়েন্দা', en: 'Electricity bill detective', zh: '电费侦探', cat: 'saving', grades: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+  desc: 'কোন যন্ত্র কত ইউনিট খায়? বিল কমাও', descEn: 'Which appliance uses the most units? Cut the bill',
+  icon: '<svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="6" fill="#fff4e6" stroke="#e8590c" stroke-width="3"/><path d="M34 14l-10 18h8l-4 16 12-20h-8z" fill="#fab005" stroke="#e8590c" stroke-width="2"/></svg>',
+  help: '<p><b>কী শিখবে:</b> বিদ্যুৎ বিল হিসাব হয় <b>ইউনিটে</b> — ১ ইউনিট = ১ কিলোওয়াট-ঘণ্টা (kWh)।</p><p class="formula">ইউনিট = ওয়াট × ঘণ্টা ÷ ১০০০</p><ul><li>প্রতিটি যন্ত্রের সংখ্যা আর দিনে কত ঘণ্টা চলে বসাও — মাসের ইউনিট আর আনুমানিক বিল দেখাবে।</li><li>বার চার্টে দেখো কোন যন্ত্র সবচেয়ে বেশি খায় — সাধারণত এসি, ফ্রিজ, ইস্ত্রি, পানির পাম্প।</li><li>“সাশ্রয়ের চ্যালেঞ্জ”: বিল ৩০% কমাও — পুরোনো বাল্বকে LED, কম সময় এসি, ফ্যান কম গতিতে।</li><li>প্রতি ইউনিটের দাম এলাকা ও ব্যবহারের ধাপ অনুযায়ী বদলায় — নিজের বিলের কাগজ দেখে দাম বসাও।</li></ul>',
+  helpEn: '<p>Bills are counted in <b>units</b>: 1 unit = 1 kilowatt-hour (kWh) = watts × hours ÷ 1000. Set how many of each appliance you have and how many hours a day they run to see monthly units and an estimated bill. The bar chart shows which appliance uses the most — usually the AC, fridge, iron or water pump. Take the savings challenge: cut the bill by 30% (LED bulbs, less AC, fans on lower speed). The price per unit varies — check your own bill and set it.</p>',
+  mount(root, U) {
+    const t = U.t;
+    // [ইমোজি, বাংলা, English, ওয়াট, সংখ্যা, ঘণ্টা/দিন]
+    let A = [['💡', 'পুরোনো বাল্ব (১০০W)', 'Old bulb (100 W)', 100, 2, 5], ['🔆', 'LED বাতি', 'LED bulb', 12, 4, 6], ['🌀', 'সিলিং ফ্যান', 'Ceiling fan', 75, 3, 10], ['❄️', 'এসি (১.৫ টন)', 'AC (1.5 ton)', 1500, 1, 4], ['🧊', 'ফ্রিজ', 'Fridge', 150, 1, 12], ['📺', 'টিভি', 'TV', 80, 1, 4], ['💻', 'ল্যাপটপ', 'Laptop', 60, 1, 5], ['📱', 'ফোন চার্জার', 'Phone charger', 10, 3, 3], ['👕', 'ইস্ত্রি', 'Iron', 1000, 1, .3], ['🚿', 'পানির পাম্প', 'Water pump', 750, 1, 1], ['🍚', 'রাইস কুকার', 'Rice cooker', 700, 1, .7], ['📡', 'ওয়াইফাই রাউটার', 'Wi-Fi router', 10, 1, 24]];
+    let price = 8, goal = null;
+    root.innerHTML = `<div class="row"><label class="row" style="gap:6px">${t('প্রতি ইউনিটের দাম (টাকা):', 'Price per unit (taka):')} <input id="ebP" type="number" min="1" max="50" step=".5" value="${price}" style="width:80px;font-size:18px;padding:6px;border-radius:10px;border:2px solid var(--line)"></label></div><div id="ebT"></div><svg class="fig" viewBox="0 0 600 220" id="ebC"></svg><div class="box" id="ebO" style="font-size:18px"></div><div class="row" id="ebB"></div>`;
+    root.querySelector('#ebP').oninput = e => { price = Math.max(0, +e.target.value || 0); calc(); };
+    const units = a => a[3] * a[4] * a[5] * 30 / 1000;
+    function table() { root.querySelector('#ebT').innerHTML = `<div style="display:grid;gap:6px">${A.map((a, i) => `<div style="display:grid;grid-template-columns:28px minmax(0,1fr) 92px 100px;gap:6px;align-items:center"><span style="font-size:22px">${a[0]}</span><span style="font-size:15px">${U.esc(t(a[1], a[2]))}<br><small class="hint">${U.bn(a[3])} W</small></span><label style="font-size:12px">${t('সংখ্যা', 'Qty')}<input data-i="${i}" data-k="4" type="number" min="0" max="20" value="${a[4]}" style="width:100%;font-size:16px;padding:4px;border-radius:8px;border:1px solid var(--line)"></label><label style="font-size:12px">${t('ঘণ্টা/দিন', 'Hours/day')}<input data-i="${i}" data-k="5" type="number" min="0" max="24" step=".1" value="${a[5]}" style="width:100%;font-size:16px;padding:4px;border-radius:8px;border:1px solid var(--line)"></label></div>`).join('')}</div>`;
+      root.querySelectorAll('#ebT input').forEach(inp => inp.oninput = () => { A[+inp.dataset.i][+inp.dataset.k] = Math.max(0, +inp.value || 0); calc(); }); }
+    function calc() { const us = A.map(units), tot = us.reduce((a, b) => a + b, 0), bill = tot * price; const s = root.querySelector('#ebC'); s.innerHTML = '';
+      const order = A.map((a, i) => i).sort((x, y) => us[y] - us[x]), mx = Math.max(1, ...us), w = 600 / A.length;
+      order.forEach((i, k) => { const h = us[i] / mx * 160; U.svg('rect', { x: k * w + 6, y: 190 - h, width: w - 12, height: h, rx: 5, fill: k === 0 ? '#e03131' : k < 3 ? '#f08c00' : '#fab005', style: 'transition:all .4s' }, s); const e = U.svg('text', { x: k * w + w / 2, y: 212, 'text-anchor': 'middle', 'font-size': 20 }, s); e.textContent = A[i][0]; const v = U.svg('text', { x: k * w + w / 2, y: 184 - h, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700 }, s); v.textContent = U.bn(Math.round(us[i])); });
+      const top = A[order[0]];
+      root.querySelector('#ebO').innerHTML = `<div class="kv"><span>${t('মাসে মোট', 'Monthly total')}</span><b style="font-size:24px">${U.bn(Math.round(tot))} ${t('ইউনিট', 'units')}</b><span>${t('আনুমানিক বিল*', 'Estimated bill*')}</span><b style="font-size:24px;color:#e8590c">৳${U.bn(Math.round(bill).toLocaleString('en-IN'))}</b><span>${t('সবচেয়ে বেশি খায়', 'Biggest user')}</span><b>${top[0]} ${U.esc(t(top[1], top[2]))} (${U.num(us[order[0]] / tot * 100, 0)}%)</b></div>${goal ? `<p style="font-size:20px">🎯 ${t('লক্ষ্য', 'Goal')}: ${U.bn(Math.round(goal))} ${t('ইউনিট', 'units')} — ${tot <= goal ? '✅ ' + t('পেরেছো!', 'Done!') : t('আরও ', 'still ') + U.bn(Math.round(tot - goal)) + t(' ইউনিট কমাতে হবে', ' units to cut')}</p>` : ''}<p class="hint">${t('* ভ্যাট, ডিমান্ড চার্জ আর ধাপভিত্তিক দাম ধরা হয়নি — আসল বিল কিছুটা আলাদা হবে।', '* VAT, demand charge and tiered pricing are ignored — your real bill will differ a little.')}</p>`;
+      if (goal && tot <= goal && !calc.won) { calc.won = true; U.win(t('বিদ্যুৎ সাশ্রয়ী পরিবার! 🌍', 'Energy-saving family! 🌍')); } }
+    root.querySelector('#ebB').append(U.btn(t('🎯 সাশ্রয়ের চ্যালেঞ্জ: ৩০% কমাও', '🎯 Savings challenge: cut 30%'), () => { goal = A.map(units).reduce((a, b) => a + b, 0) * .7; calc.won = false; Snd.play('magic'); calc(); }, 'pri'), U.btn(t('💡→🔆 সব বাল্ব LED করো', '💡→🔆 Switch bulbs to LED'), () => { const b = A[0]; A[1][4] += b[4]; b[4] = 0; table(); calc(); U.good(t('একটা ১০০W বাল্বের সমান আলো দেয় প্রায় ১২–১৫W LED!', 'A 12–15 W LED gives about as much light as a 100 W bulb!')); }), U.btn(t('❄️ এসি ২৬°C-এ রাখো', '❄️ Set AC to 26°C'), () => { A[3][3] = Math.round(A[3][3] * .85); table(); calc(); U.toast(t('এসির তাপমাত্রা প্রতি ১°C বাড়ালে মোটামুটি কয়েক শতাংশ বিদ্যুৎ বাঁচে।', 'Each 1°C warmer setting saves a few percent of AC energy.')); }));
+    table(); calc();
+  }
+});
+
+</script>
+<script>/* tools/energy/solar-panel.js */
+// সৌর প্যানেল — সূর্যের পথ, প্যানেলের কোণ আর দিনে কত বিদ্যুৎ
+Lab.register({
+  id: 'solar-panel', order: 900, name: 'সৌর প্যানেলের কোণ', en: 'Solar panel angle', zh: '太阳能板倾角', cat: 'solar', grades: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  desc: 'সূর্যের পথ দেখো, প্যানেল ঘোরাও, বেশি বিদ্যুৎ নাও', descEn: 'Follow the sun, tilt the panel, harvest the most energy',
+  icon: '<svg viewBox="0 0 64 64"><circle cx="48" cy="14" r="9" fill="#fab005"/><path d="M8 52l26-14 8 10-26 14z" fill="#1c7ed6" stroke="#1d2340" stroke-width="2"/><path d="M20 46l8 10M14 49l8 10" stroke="#a5d8ff" stroke-width="1.5"/><path d="M40 22L28 40" stroke="#fab005" stroke-width="2" stroke-dasharray="3 3"/></svg>',
+  help: '<p><b>কী শিখবে:</b> সৌর প্যানেল সবচেয়ে বেশি বিদ্যুৎ দেয় যখন সূর্যের আলো লম্বভাবে (৯০°) পড়ে। সূর্যের উচ্চতা দিনের সময় আর ঋতুর সাথে বদলায়।</p><ul><li><b>মাস আর সময়</b> বদলে দেখো সূর্য আকাশে কোথায় থাকে — শীতে নিচু, গ্রীষ্মে উঁচু।</li><li><b>প্যানেলের কোণ</b> ঘুরিয়ে দিনের মোট বিদ্যুৎ (kWh) সবচেয়ে বেশি করো।</li><li>সাধারণ নিয়ম: সারা বছরের জন্য প্যানেল দক্ষিণমুখী রাখো আর কোণ রাখো প্রায় অক্ষাংশের সমান (ঢাকা ≈ ২৪°)।</li><li>হিসাবটা সহজ মডেল — মেঘ, ধুলা, তাপমাত্রা ধরা হয়নি।</li></ul>',
+  helpEn: '<p>A solar panel produces the most power when sunlight hits it at 90°. The sun’s height changes with the hour and the season. Change the month and time to see the sun’s path (low in winter, high in summer), then tilt the panel to maximise the day’s energy (kWh). Rule of thumb: face the panel south (north of the equator) and tilt it by about your latitude (Dhaka ≈ 24°). This is a simple clear-sky model — clouds, dust and heat are ignored.</p>',
+  mount(root, U) {
+    const t = U.t, R = Math.PI / 180;
+    const PLACES = [[t('ঢাকা', 'Dhaka'), 23.8], [t('কক্সবাজার', 'Cox’s Bazar'), 21.4], [t('রংপুর', 'Rangpur'), 25.7], [t('বেইজিং', 'Beijing'), 39.9], [t('বিষুবরেখা', 'Equator'), 0]];
+    let lat = 23.8, month = 3, hour = 12, tilt = 24, watts = 300, raf, anim = false;
+    root.innerHTML = '<div class="row" id="spP"></div><svg class="fig" viewBox="0 0 600 300" id="sp"></svg><div id="spS"></div><div class="row" id="spB"></div><div class="box" id="spO" style="font-size:17px"></div>';
+    const svg = root.querySelector('#sp');
+    const decl = m => 23.44 * Math.sin(2 * Math.PI * (284 + (m * 30.4 + 15)) / 365);
+    function sun(h, m) { const d = decl(m) * R, p = lat * R, H = (h - 12) * 15 * R; const sa = Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.cos(H); const al = Math.asin(Math.max(-1, Math.min(1, sa)));
+      let ca = (Math.sin(d) - Math.sin(al) * Math.sin(p)) / (Math.cos(al) * Math.cos(p) || 1e-9); ca = Math.max(-1, Math.min(1, ca)); let A = Math.acos(ca); if (H > 0) A = 2 * Math.PI - A; return [al, A]; }
+    function power(h, m, b) { const [al, A] = sun(h, m); if (al <= 0) return 0; const s = [Math.cos(al) * Math.sin(A), Math.cos(al) * Math.cos(A), Math.sin(al)], n = [0, -Math.sin(b * R), Math.cos(b * R)];
+      const c = Math.max(0, s[0] * n[0] + s[1] * n[1] + s[2] * n[2]), am = 1 / Math.max(.05, Math.sin(al)), irr = 1.1 * Math.pow(.7, Math.pow(am, .678)); return watts * c * irr; }
+    const day = (m, b) => { let e = 0; for (let h = 4; h <= 20; h += .25) e += power(h, m, b) * .25; return e / 1000; };
+    function best(m) { let bb = 0, be = 0; for (let b = 0; b <= 70; b++) { const e = m == null ? [...Array(12).keys()].reduce((s, k) => s + day(k, b), 0) : day(m, b); if (e > be) { be = e; bb = b; } } return bb; }
+    function draw() { svg.innerHTML = ''; const cx = 300, gy = 250, Rr = 210;
+      U.svg('rect', { x: 0, y: 0, width: 600, height: gy, fill: '#e7f5ff' }, svg); U.svg('rect', { x: 0, y: gy, width: 600, height: 50, fill: '#b2f2bb' }, svg);
+      const pts = []; for (let h = 4; h <= 20; h += .25) { const [al, A] = sun(h, month); if (al > 0) pts.push([cx + Rr * Math.cos(al) * Math.sin(A - Math.PI) * -1, gy - Rr * Math.sin(al)]); }
+      if (pts.length > 1) U.svg('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#fab005', 'stroke-width': 3, 'stroke-dasharray': '6 6' }, svg);
+      const [al, A] = sun(hour, month), up = al > 0, sx = cx - Rr * Math.cos(al) * Math.sin(A - Math.PI), sy = gy - Rr * Math.sin(al);
+      ['E', 'S', 'W'].forEach((d, i) => { const tx = U.svg('text', { x: [40, 300, 560][i], y: 268, 'text-anchor': 'middle', 'font-weight': 800, fill: '#2b8a3e' }, svg); tx.textContent = t(['পূর্ব', 'দক্ষিণ', 'পশ্চিম'][i], ['East', 'South', 'West'][i]); });
+      const P = power(hour, month, tilt), b = tilt * R;
+      if (up) { U.svg('circle', { cx: sx, cy: sy, r: 22, fill: '#fcc419', stroke: '#f08c00', 'stroke-width': 3 }, svg); }
+      else { const mn = U.svg('text', { x: 540, y: 50, 'font-size': 34 }, svg); mn.textContent = '🌙'; }
+      // পাশ থেকে দেখা: প্যানেল দক্ষিণমুখী, সূর্যের রশ্মি উচ্চতা-কোণে
+      const ix = 470, iy = 160; U.svg('rect', { x: ix - 70, y: iy - 85, width: 190, height: 120, rx: 12, fill: '#fff', stroke: 'var(--line)', 'stroke-width': 2 }, svg);
+      const it = U.svg('text', { x: ix + 25, y: iy - 66, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--mute)' }, svg); it.textContent = t('পাশ থেকে (দক্ষিণ →)', 'Side view (south →)');
+      U.svg('line', { x1: ix - 60, y1: iy + 20, x2: ix + 110, y2: iy + 20, stroke: '#2b8a3e', 'stroke-width': 3 }, svg);
+      U.svg('line', { x1: ix, y1: iy + 20, x2: ix, y2: iy, stroke: '#495057', 'stroke-width': 4 }, svg);
+      U.svg('line', { x1: ix - 40 * Math.cos(b), y1: iy - 40 * Math.sin(b), x2: ix + 40 * Math.cos(b), y2: iy + 40 * Math.sin(b), stroke: '#1c7ed6', 'stroke-width': 9, 'stroke-linecap': 'round' }, svg);
+      if (up) { const ra = al; for (let k = -1; k <= 1; k++) U.svg('line', { x1: ix + 100 * Math.cos(ra) + k * 10 * Math.sin(ra), y1: iy - 100 * Math.sin(ra) + k * 10 * Math.cos(ra), x2: ix + k * 10 * Math.sin(ra), y2: iy + k * 10 * Math.cos(ra), stroke: '#fab005', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg); }
+      const tx = U.svg('text', { x: 300, y: 285, 'text-anchor': 'middle', 'font-weight': 800, 'font-size': 18 }, svg); tx.textContent = '⚡ ' + U.bn(Math.round(P)) + ' W';
+      const e = day(month, tilt), bm = best(month);
+      root.querySelector('#spO').innerHTML = `<div class="kv"><span>${t('সূর্যের উচ্চতা', 'Sun height')}</span><b>${up ? U.num(al / R, 0) + '°' : t('অস্ত গেছে', 'below horizon')}</b><span>${t('এখন বিদ্যুৎ', 'Power now')}</span><b style="color:#f08c00">${U.bn(Math.round(P))} W / ${U.bn(watts)} W</b><span>${t('আজ মোট', 'Today total')}</span><b style="font-size:22px">${U.num(e, 2)} kWh</b><span>${t('এই মাসের সেরা কোণ', 'Best tilt this month')}</span><b>${U.bn(bm)}° (${U.num(day(month, bm), 2)} kWh)</b></div><p class="hint">${t(`১ kWh = ১ ইউনিট বিদ্যুৎ — একটা ১০ W LED বাতি ১০০ ঘণ্টা জ্বলে। এই প্যানেল মাসে প্রায় ${U.bn(Math.round(e * 30))} ইউনিট দেবে।`, `1 kWh = 1 unit — runs a 10 W LED bulb for 100 hours. This panel gives about ${Math.round(e * 30)} units a month.`)}</p>`; }
+    const M = t(['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'], ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
+    root.querySelector('#spP').append(U.seg(PLACES.map(p => [String(p[1]), p[0]]), String(lat), v => { lat = +v; draw(); }));
+    const S = root.querySelector('#spS'); let hs;
+    S.append(U.slider(t('মাস', 'Month'), 0, 11, month, 1, v => { month = v; Snd.play('tick'); draw(); }, v => M[v]), hs = U.slider(t('সময়', 'Time'), 4, 20, hour, .25, v => { hour = v; draw(); }, v => U.bn(Math.floor(v)) + ':' + U.bn(String(Math.round(v % 1 * 60)).padStart(2, '0'))), U.slider(t('প্যানেলের কোণ', 'Panel tilt'), 0, 90, tilt, 1, v => { tilt = v; Snd.play('tick', .8 + v / 90); draw(); }, v => U.bn(v) + '°'), U.slider(t('প্যানেলের ক্ষমতা', 'Panel rating'), 50, 1000, watts, 50, v => { watts = v; draw(); }, v => U.bn(v) + ' W'));
+    root.querySelector('#spB').append(U.btn(t('▶ পুরো দিন চালাও', '▶ Play the whole day'), () => { anim = !anim; if (anim) { hour = 4; loop(); } }, 'pri'), U.btn(t('🎯 সারা বছরের সেরা কোণ', '🎯 Best all-year tilt'), () => { const b = best(null); tilt = b; S.children[2].set(b); draw(); U.good(t(`সারা বছরের জন্য সেরা ≈ ${U.bn(b)}° (অক্ষাংশ ${U.bn(Math.round(lat))}°)`, `Best all-year ≈ ${b}° (latitude ${Math.round(lat)}°)`)); }));
+    function loop() { if (!svg.isConnected || !anim) return; hour += .05; if (hour > 20) { anim = false; hour = 12; Snd.play('win'); } hs.set(hour); draw(); raf = requestAnimationFrame(loop); }
+    draw();
+    return () => cancelAnimationFrame(raf);
+  }
+});
+
+</script>
+<script>/* tools/energy/wind-turbine.js */
+// বায়ু টারবাইন — বাতাসের গতি দ্বিগুণ হলে বিদ্যুৎ ৮ গুণ!
+Lab.register({
+  id: 'wind-turbine', order: 910, name: 'বায়ু টারবাইন', en: 'Wind turbine', zh: '风力发电机', cat: 'solar', grades: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  desc: 'P = ½ρAv³ — পাখা বড় করো, বাতাস বাড়াও', descEn: 'P = ½ρAv³ — bigger blades, stronger wind',
+  icon: '<svg viewBox="0 0 64 64"><path d="M32 30v30" stroke="#868e96" stroke-width="4"/><g fill="#1c7ed6"><path d="M32 30L30 6l4 0z"/><path d="M32 30l21 12-2 3z"/><path d="M32 30L11 42l-2-3z"/></g><circle cx="32" cy="30" r="4" fill="#1d2340"/></svg>',
+  help: '<p><b>কী শিখবে:</b> বাতাসের গতিশক্তি থেকে বিদ্যুৎ: <b>P = ½ × ρ × A × v³ × Cp</b></p><ul><li>ρ = বাতাসের ঘনত্ব (≈১.২ kg/m³), A = পাখা ঘোরার বৃত্তের ক্ষেত্রফল (πr²), v = বাতাসের বেগ, Cp = দক্ষতা।</li><li><b>v³:</b> বাতাস দ্বিগুণ হলে বিদ্যুৎ ৮ গুণ! তাই উপকূল আর সমুদ্রে (অফশোর) টারবাইন বসানো হয়।</li><li><b>r²:</b> পাখা দ্বিগুণ লম্বা হলে বিদ্যুৎ ৪ গুণ।</li><li><b>বেটজের সীমা:</b> কোনো টারবাইন বাতাসের শক্তির ৫৯.৩%-এর বেশি নিতে পারে না।</li><li>খুব জোরে ঝড় হলে (প্রায় ২৫ m/s) টারবাইন নিরাপত্তার জন্য বন্ধ হয়ে যায়।</li></ul>',
+  helpEn: '<p>Wind power: <b>P = ½ ρ A v³ Cp</b> (ρ ≈ 1.2 kg/m³ air density, A = πr² swept area, v = wind speed, Cp = efficiency). Double the wind → 8× the power (v³), which is why turbines go on coasts and offshore. Double the blade length → 4× the power (r²). No turbine can capture more than 59.3% of the wind’s energy (Betz limit). Above about 25 m/s turbines shut down for safety.</p>',
+  mount(root, U) {
+    const t = U.t; let r = 40, v = 8, cp = .40, ang = 0, raf, last = performance.now(), parts = [];
+    root.innerHTML = '<div class="col2"><svg class="fig" viewBox="0 0 400 360" id="wt"></svg><div><div id="wtS"></div><div class="box" id="wtO" style="font-size:17px"></div></div></div><div class="row" id="wtB"></div>';
+    const svg = root.querySelector('#wt');
+    const P = () => { const vv = v > 25 ? 0 : v < 3 ? 0 : v; return .5 * 1.2 * Math.PI * r * r * Math.pow(Math.min(vv, 12), 3) * cp; };
+    for (let i = 0; i < 26; i++) parts.push([Math.random() * 400, Math.random() * 300]);
+    function loop(now) { if (!svg.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const on = v >= 3 && v <= 25, tsr = 7, rpm = on ? tsr * Math.min(v, 12) / r : 0; ang += rpm * dt * 180 / Math.PI;
+      parts.forEach(p => { p[0] += v * 18 * dt; if (p[0] > 400) { p[0] = 0; p[1] = Math.random() * 300; } });
+      svg.innerHTML = ''; U.svg('rect', { x: 0, y: 0, width: 400, height: 360, fill: '#e7f5ff' }, svg); U.svg('rect', { x: 0, y: 320, width: 400, height: 40, fill: v > 15 ? '#74c0fc' : '#b2f2bb' }, svg);
+      parts.forEach(([x, y]) => U.svg('line', { x1: x, y1: y, x2: x - 6 - v * 1.5, y2: y, stroke: '#74c0fc', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: .7 }, svg));
+      const hx = 220, hy = 130, L = 40 + r * 1.6; U.svg('path', { d: `M${hx - 5} ${hy}L${hx - 9} 330h18L${hx + 5} ${hy}z`, fill: '#dee2e6', stroke: '#868e96' }, svg);
+      const g = U.svg('g', { transform: `translate(${hx} ${hy}) rotate(${ang})` }, svg);
+      for (let k = 0; k < 3; k++) U.svg('path', { d: `M0 0 L${-6} ${-L * .2} Q0 ${-L} 4 ${-L} L6 ${-L * .2} Z`, fill: '#f8f9fa', stroke: '#495057', 'stroke-width': 1.5, transform: `rotate(${k * 120})` }, g);
+      U.svg('circle', { cx: hx, cy: hy, r: 8, fill: '#495057' }, svg);
+      if (!on) { const tx = U.svg('text', { x: 200, y: 30, 'text-anchor': 'middle', 'font-weight': 800, fill: '#e03131' }, svg); tx.textContent = v > 25 ? t('⚠️ ঝড়! নিরাপত্তার জন্য বন্ধ', '⚠️ Storm! Shut down for safety') : t('বাতাস খুব কম — ঘুরছে না', 'Too little wind — not turning'); }
+      raf = requestAnimationFrame(loop); }
+    function out() { const p = P(), homes = p / 1000 / 0.5; root.querySelector('#wtO').innerHTML = `<div class="kv"><span>${t('ক্ষেত্রফল A = πr²', 'Area A = πr²')}</span><b>${U.bn(Math.round(Math.PI * r * r).toLocaleString('en-IN'))} m²</b><span>${t('বিদ্যুৎ', 'Power')}</span><b style="font-size:24px;color:#1c7ed6">${p >= 1e6 ? U.num(p / 1e6, 2) + ' MW' : U.num(p / 1000, 1) + ' kW'}</b><span>${t('কত বাড়ি চলবে*', 'Homes powered*')}</span><b>≈ ${U.bn(Math.round(homes).toLocaleString('en-IN'))} 🏠</b></div><p class="formula">P = ½ × ১.২ × ${U.bn(Math.round(Math.PI * r * r))} × ${U.bn(Math.min(v, 12))}³ × ${U.num(cp, 2)}</p><p class="hint">${t('* একটা বাড়িতে গড়ে ০.৫ kW ধরে। ১২ m/s-এর বেশি বাতাসে টারবাইন তার সর্বোচ্চ (রেটেড) ক্ষমতায় থাকে।', '* Assuming 0.5 kW per home. Above 12 m/s the turbine stays at its rated maximum.')}</p>`; }
+    const S = root.querySelector('#wtS');
+    S.append(U.slider(t('বাতাসের বেগ v', 'Wind speed v'), 0, 30, v, .5, x => { v = x; Snd.play('whoosh', .6 + x / 30); out(); }, x => U.num(x, 1) + ' m/s'), U.slider(t('পাখার দৈর্ঘ্য r', 'Blade length r'), 5, 110, r, 1, x => { r = x; out(); }, x => U.bn(x) + ' m'), U.slider(t('দক্ষতা Cp', 'Efficiency Cp'), .1, .593, cp, .01, x => { cp = x; out(); }, x => U.num(x * 100, 0) + '%'));
+    root.querySelector('#wtB').append(U.btn(t('🧪 পরীক্ষা: বাতাস দ্বিগুণ', '🧪 Test: double the wind'), () => { const a = Math.min(v, 6); const p1 = .5 * 1.2 * Math.PI * r * r * a ** 3 * cp, p2 = .5 * 1.2 * Math.PI * r * r * (2 * a) ** 3 * cp; U.toast(t(`${U.bn(a)} → ${U.bn(2 * a)} m/s: বিদ্যুৎ ${U.num(p2 / p1, 0)} গুণ!`, `${a} → ${2 * a} m/s: power ×${Math.round(p2 / p1)}!`)); Snd.play('magic'); }, 'pri'), U.btn(t('🌊 উপকূলের উদাহরণ (৬ m/s)', '🌊 Coastal example (6 m/s)'), () => { v = 6; S.children[0].set(6); out(); }));
+    out(); raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }
+});
+
+</script>
+
+<!-- lang -->
+<script>/* tools/lang/phonics.js */
+// ইংরেজি ফোনিক্স — অক্ষরের শব্দ, শব্দ বানাও, ছন্দ-পরিবার
+Lab.register({
+  id: 'phonics', order: 970, name: 'ইংরেজি ফোনিক্স', en: 'English phonics', zh: '英语自然拼读', cat: 'english', grades: [1, 2, 3, 4, 5],
+  desc: 'A for apple — শোনো, অক্ষর সাজিয়ে শব্দ বানাও', descEn: 'A for apple — listen and build words',
+  icon: '<svg viewBox="0 0 64 64"><rect x="4" y="14" width="18" height="22" rx="4" fill="#74c0fc"/><rect x="24" y="14" width="18" height="22" rx="4" fill="#ffa94d"/><rect x="44" y="14" width="18" height="22" rx="4" fill="#8ce99a"/><g font-family="sans-serif" font-weight="800" font-size="15" text-anchor="middle"><text x="13" y="31">c</text><text x="33" y="31">a</text><text x="53" y="31">t</text></g><text x="32" y="56" text-anchor="middle" font-size="16">🐱</text></svg>',
+  help: '<p><b>কী শিখবে:</b> ইংরেজি পড়ার মূল কৌশল — প্রতিটি অক্ষরের একটা <b>শব্দ (sound)</b> আছে, সেগুলো জুড়ে শব্দ পড়া যায় (c-a-t → cat)।</p><ul><li><b>🔤 ABC:</b> অক্ষরে চাপো — নাম, ছবি আর উদাহরণ শব্দ শোনো।</li><li><b>🧩 শব্দ বানাও:</b> ছবি দেখে এলোমেলো অক্ষর সাজাও।</li><li><b>🎵 ছন্দ-পরিবার:</b> -at, -an, -ig… একই শেষ, শুধু প্রথম অক্ষর বদলায় — cat, hat, bat!</li></ul><p class="hint">উচ্চারণ শুনতে ফোনে ইংরেজি ভয়েস (Text-to-speech) চালু থাকতে হবে।</p>',
+  helpEn: '<p>The key to reading English: each letter has a <b>sound</b>, and sounds blend into words (c-a-t → cat). 🔤 ABC: tap a letter to hear it with a picture word. 🧩 Build words: arrange the shuffled letters for the picture. 🎵 Word families: -at, -an, -ig… same ending, new first letter — cat, hat, bat! Needs an English text-to-speech voice on your device.</p>',
+  mount(root, U) {
+    const t = U.t, say = w => U.say(w, 'en-US');
+    const ABC = { a: ['🍎', 'apple'], b: ['⚽', 'ball'], c: ['🐱', 'cat'], d: ['🐶', 'dog'], e: ['🥚', 'egg'], f: ['🐟', 'fish'], g: ['🐐', 'goat'], h: ['🎩', 'hat'], i: ['🦎', 'iguana'], j: ['🧃', 'juice'], k: ['🪁', 'kite'], l: ['🦁', 'lion'], m: ['🌙', 'moon'], n: ['🪺', 'nest'], o: ['🐙', 'octopus'], p: ['🐼', 'panda'], q: ['👑', 'queen'], r: ['🌈', 'rainbow'], s: ['☀️', 'sun'], t: ['🐯', 'tiger'], u: ['☂️', 'umbrella'], v: ['🎻', 'violin'], w: ['🍉', 'watermelon'], x: ['🦊', 'fox'], y: ['🪀', 'yo-yo'], z: ['🦓', 'zebra'] };
+    const WORDS = [['🐱', 'cat', 'বিড়াল'], ['🐶', 'dog', 'কুকুর'], ['🐷', 'pig', 'শূকর'], ['🎩', 'hat', 'টুপি'], ['☀️', 'sun', 'সূর্য'], ['🚌', 'bus', 'বাস'], ['🛏️', 'bed', 'বিছানা'], ['🐟', 'fish', 'মাছ'], ['🦆', 'duck', 'হাঁস'], ['🐸', 'frog', 'ব্যাঙ'], ['⭐', 'star', 'তারা'], ['🍎', 'apple', 'আপেল'], ['📚', 'book', 'বই'], ['🌳', 'tree', 'গাছ'], ['🥛', 'milk', 'দুধ'], ['🐄', 'cow', 'গরু']];
+    const FAM = { at: ['cat', 'hat', 'bat', 'mat', 'rat', 'sat'], an: ['can', 'fan', 'man', 'pan', 'van', 'ran'], ig: ['big', 'dig', 'pig', 'wig', 'fig'], op: ['hop', 'mop', 'top', 'pop', 'shop'], ug: ['bug', 'hug', 'jug', 'mug', 'rug'], en: ['hen', 'pen', 'ten', 'men'] };
+    let mode = 'abc', wi = 0, built = [], fam = 'at', score = 0;
+    root.innerHTML = '<div class="row" id="phM"></div><div id="phB"></div>';
+    function abc() { const B = root.querySelector('#phB'); B.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px">${Object.keys(ABC).map(l => `<button data-l="${l}" style="aspect-ratio:1;border:0;border-radius:14px;background:hsl(${(l.charCodeAt(0) - 97) * 14},80%,85%);font:800 28px system-ui;cursor:pointer">${l.toUpperCase()}${l}</button>`).join('')}</div><div class="box" id="phI" style="text-align:center;margin-top:10px;min-height:130px"></div>`;
+      B.firstChild.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; const l = b.dataset.l, [em, w] = ABC[l]; const i = w.indexOf(l); B.querySelector('#phI').innerHTML = `<div style="font-size:64px;animation:pop .4s">${em}</div><div style="font-size:34px;font-weight:800">${l.toUpperCase()} ${t('দিয়ে', 'is for')} <span>${w.slice(0, i)}<span style="color:#e8590c">${w.slice(i, i + 1)}</span>${w.slice(i + 1)}</span></div>`; Snd.play('pop'); say(`${l.toUpperCase()}. ${l.toUpperCase()} is for ${w}.`); }; }
+    function build() { const B = root.querySelector('#phB'), w = WORDS[wi % WORDS.length], letters = U.shuffle(w[1].split('').map((c, i) => ({ c, i }))); built = [];
+      const draw = () => { B.innerHTML = `<div class="box" style="text-align:center"><div style="font-size:72px">${w[0]}</div><div class="hint">${t(w[2], 'What is it?')}</div><div style="display:flex;gap:6px;justify-content:center;margin:12px 0">${w[1].split('').map((_, i) => `<span style="width:52px;height:60px;border-radius:12px;border:3px dashed ${built[i] ? '#2b8a3e' : 'var(--line)'};display:grid;place-items:center;font:800 32px system-ui;background:${built[i] ? '#ebfbee' : ''}">${built[i] ? built[i].c : ''}</span>`).join('')}</div><div id="phL" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"></div><div class="row" style="justify-content:center;margin-top:10px" id="phC"></div><p class="hint">${t('স্কোর', 'Score')}: ${U.bn(score)}</p></div>`;
+        letters.forEach(L => { if (built.includes(L)) return; const b = U.el('button', { style: 'width:56px;height:60px;border:0;border-radius:12px;background:#74c0fc;font:800 30px system-ui;cursor:pointer' }, L.c); b.onclick = () => { const need = w[1][built.length]; if (L.c === need) { built.push(L); Snd.play('pop', 1 + built.length * .1); say(L.c); if (built.length === w[1].length) { score++; setTimeout(() => { say(w[1].split('').join('... ') + '... ' + w[1] + '!'); U.good(w[1].toUpperCase() + '!'); }, 300); } draw(); } else { Snd.play('bad'); b.style.animation = 'shake .3s'; } }; B.querySelector('#phL').append(b); });
+        B.querySelector('#phC').append(U.btn('🔊 ' + t('শোনো', 'Listen'), () => say(w[1])), U.btn(t('পরের শব্দ ▶', 'Next word ▶'), () => { wi++; build(); }, built.length === w[1].length ? 'pri' : '')); };
+      draw(); }
+    function family() { const B = root.querySelector('#phB'); B.innerHTML = `<div class="row" id="phF"></div><div class="box" style="text-align:center"><div style="font-size:44px;font-weight:800">_<span style="color:#7048e8">${fam}</span></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:10px">${FAM[fam].map(w => `<button data-w="${w}" style="border:0;border-radius:14px;background:#f3f0ff;padding:12px;font:800 26px system-ui;cursor:pointer"><span style="color:#e8590c">${w.slice(0, w.length - fam.length)}</span><span style="color:#7048e8">${fam}</span></button>`).join('')}</div><p class="hint">${t('প্রথম অক্ষরটা বদলালেই নতুন শব্দ! জোরে জোরে পড়ো।', 'Change the first letter and you get a new word! Read them aloud.')}</p></div>`;
+      Object.keys(FAM).forEach(f => B.querySelector('#phF').append(U.btn('-' + f, () => { fam = f; Snd.play('click'); family(); }, f === fam ? 'pri sm' : 'sm')));
+      B.querySelector('.box').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; say(b.dataset.w); Snd.play('pop'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = 'pop .35s'; }; }
+    root.querySelector('#phM').append(U.seg([['abc', '🔤 ABC'], ['build', t('🧩 শব্দ বানাও', '🧩 Build words')], ['family', t('🎵 ছন্দ-পরিবার', '🎵 Word families')]], mode, m => { mode = m; Snd.play('whoosh'); ({ abc, build, family })[m](); }));
+    abc();
+  }
+});
+
+</script>
+<script>/* tools/lang/sandhi.js */
+// সন্ধি জোড়া লাগাও — স্বরসন্ধি, ব্যঞ্জনসন্ধি, বিসর্গসন্ধি
+Lab.register({
+  id: 'sandhi', order: 960, name: 'সন্ধির কারখানা', en: 'Bangla sandhi factory', zh: '孟加拉语连音', cat: 'bangla', grades: [5, 6, 7, 8, 9, 10],
+  desc: 'দুই শব্দ জোড়া লাগাও, নিয়ম দেখো', descEn: 'Join two Bangla words and see the rule',
+  icon: '<svg viewBox="0 0 64 64"><rect x="2" y="20" width="24" height="24" rx="6" fill="#d0bfff"/><rect x="38" y="20" width="24" height="24" rx="6" fill="#d0bfff"/><text x="14" y="38" text-anchor="middle" font-size="14" font-weight="800">অ</text><text x="50" y="38" text-anchor="middle" font-size="14" font-weight="800">আ</text><text x="32" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#7048e8">+</text></svg>',
+  help: '<p><b>কী শিখবে:</b> পাশাপাশি দুটো ধ্বনি মিলে যখন বদলে যায়, তাকে <b>সন্ধি</b> বলে। যেমন বিদ্যা + আলয় = বিদ্যালয় (আ + আ = আ)।</p><ul><li><b>স্বরসন্ধি:</b> স্বর + স্বর</li><li><b>ব্যঞ্জনসন্ধি:</b> ব্যঞ্জন + স্বর বা ব্যঞ্জন</li><li><b>বিসর্গসন্ধি:</b> বিসর্গ (ঃ) + স্বর বা ব্যঞ্জন</li></ul><p><b>খেলা:</b> দুই অংশ দেখে সঠিক জোড়া শব্দ বাছো — অ্যানিমেশনে দেখবে কোন ধ্বনি মিলে কী হলো। <b>উল্টো খেলা:</b> জোড়া শব্দ দেখে ভাঙো (সন্ধিবিচ্ছেদ)।</p>',
+  helpEn: '<p><b>Sandhi</b> is when two sounds meet and change as words join, e.g. বিদ্যা + আলয় = বিদ্যালয় (ā + ā = ā). Types: vowel sandhi (vowel + vowel), consonant sandhi, and visarga sandhi (ঃ + sound). Pick the correct joined word and watch the animation of which sounds merge; in reverse mode, split a word into its parts.</p>',
+  mount(root, U) {
+    const t = U.t;
+    // [প্রথম, দ্বিতীয়, ফল, নিয়ম, ধরন, ভুল বিকল্প]
+    const W = [
+      ['বিদ্যা', 'আলয়', 'বিদ্যালয়', 'আ + আ = আ', 'স্বর', ['বিদ্যাআলয়', 'বিদ্যেলয়']], ['হিম', 'আলয়', 'হিমালয়', 'অ + আ = আ', 'স্বর', ['হিমআলয়', 'হিমেলয়']], ['রবি', 'ইন্দ্র', 'রবীন্দ্র', 'ই + ই = ঈ', 'স্বর', ['রবিন্দ্র', 'রবেন্দ্র']],
+      ['নর', 'ইন্দ্র', 'নরেন্দ্র', 'অ + ই = এ', 'স্বর', ['নরিন্দ্র', 'নরৈন্দ্র']], ['মহা', 'ঈশ', 'মহেশ', 'আ + ঈ = এ', 'স্বর', ['মহাঈশ', 'মহীশ']], ['সূর্য', 'উদয়', 'সূর্যোদয়', 'অ + উ = ও', 'স্বর', ['সূর্যুদয়', 'সূর্যাদয়']],
+      ['মহা', 'উৎসব', 'মহোৎসব', 'আ + উ = ও', 'স্বর', ['মহাউৎসব', 'মহুৎসব']], ['যথা', 'ইষ্ট', 'যথেষ্ট', 'আ + ই = এ', 'স্বর', ['যথিষ্ট', 'যথাইষ্ট']], ['এক', 'এক', 'একৈক', 'অ + এ = ঐ', 'স্বর', ['একেক', 'একাক']],
+      ['বন', 'ঔষধি', 'বনৌষধি', 'অ + ঔ = ঔ', 'স্বর', ['বনোষধি', 'বনাষধি']], ['ইতি', 'আদি', 'ইত্যাদি', 'ই + আ = য-ফলা + আ', 'স্বর', ['ইতাদি', 'ইতিআদি']], ['সু', 'আগত', 'স্বাগত', 'উ + আ = ব-ফলা + আ', 'স্বর', ['সুআগত', 'সাগত']],
+      ['অনু', 'এষণ', 'অন্বেষণ', 'উ + এ = ব-ফলা + এ', 'স্বর', ['অনেষণ', 'অনুষণ']], ['নৌ', 'ইক', 'নাবিক', 'ঔ + ই = আবি', 'স্বর', ['নৌইক', 'নৈক']],
+      ['দিক', 'অন্ত', 'দিগন্ত', 'ক + অ = গ (ক্ → গ্)', 'ব্যঞ্জন', ['দিকন্ত', 'দিঘন্ত']], ['উৎ', 'লাস', 'উল্লাস', 'ৎ + ল = ল্ল', 'ব্যঞ্জন', ['উৎলাস', 'উচ্ছাস']], ['বাক', 'দান', 'বাগ্দান', 'ক + দ = গ্দ', 'ব্যঞ্জন', ['বাকদান', 'বাগান']], ['সম্', 'চয়', 'সঞ্চয়', 'ম্ + চ = ঞ্চ', 'ব্যঞ্জন', ['সমচয়', 'সংচয়']],
+      ['মনঃ', 'যোগ', 'মনোযোগ', 'অঃ + য = ও', 'বিসর্গ', ['মনযোগ', 'মনঃযোগ']], ['নিঃ', 'রোগ', 'নীরোগ', 'ইঃ + র = ঈ (র আগে বিসর্গ লোপ, আগের স্বর দীর্ঘ)', 'বিসর্গ', ['নিরোগ', 'নির্রোগ']], ['দুঃ', 'গতি', 'দুর্গতি', 'উঃ + গ = র্গ', 'বিসর্গ', ['দুগতি', 'দুঃগতি']], ['নিঃ', 'আশা', 'নিরাশা', 'ইঃ + আ = রা', 'বিসর্গ', ['নিআশা', 'নীশা']]
+    ];
+    let mode = 'join', order = U.shuffle(W.map((_, i) => i)), k = 0, score = 0;
+    root.innerHTML = '<div class="row" id="snM"></div><div id="snB"></div>';
+    function play() { const B = root.querySelector('#snB'); if (k >= order.length) { B.innerHTML = `<div class="box" style="text-align:center;font-size:24px">${U.bn(score)}/${U.bn(order.length)}</div>`; B.append(U.btn(t('আবার', 'Again'), () => { order = U.shuffle(W.map((_, i) => i)); k = score = 0; play(); }, 'pri')); if (score >= order.length - 2) U.win(); return; }
+      const w = W[order[k]], join = mode === 'join';
+      const opts = join ? U.shuffle([w[2]].concat(w[5])) : U.shuffle([w[0] + ' + ' + w[1]].concat(W.filter(x => x !== w).slice(0, 40).sort(() => Math.random() - .5).slice(0, 2).map(x => x[0] + ' + ' + w[1])));
+      B.innerHTML = `<div class="box" style="text-align:center"><div class="hint">${U.bn(k + 1)}/${U.bn(order.length)} · ${w[4]}${t('সন্ধি', ' sandhi')}</div><div id="snV" style="font-size:40px;font-weight:800;margin:14px 0">${join ? `<span class="sa">${w[0]}</span> <span style="color:#7048e8">+</span> <span class="sb">${w[1]}</span> = ?` : `${w[2]} = ? + ?`}</div><div class="row" style="justify-content:center" id="snO"></div><div id="snX"></div></div>`;
+      opts.forEach(o => B.querySelector('#snO').append(U.btn(o, () => { const ok = join ? o === w[2] : o === w[0] + ' + ' + w[1]; B.querySelectorAll('#snO button').forEach(x => x.disabled = true);
+        if (ok) { score++; U.good(); } else U.bad(t('সঠিক: ', 'Answer: ') + (join ? w[2] : w[0] + ' + ' + w[1]));
+        const V = B.querySelector('#snV'); V.innerHTML = `<span style="display:inline-block;animation:pop .5s">${w[0]}</span> <span style="color:#7048e8">+</span> <span style="display:inline-block;animation:pop .5s .15s both">${w[1]}</span> <span style="color:#7048e8">→</span> <span style="display:inline-block;color:#2b8a3e;animation:pop .6s .4s both">${w[2]}</span>`;
+        B.querySelector('#snX').innerHTML = `<p class="formula" style="font-size:22px">${w[3]}</p>`; B.querySelector('#snX').append(U.btn(t('পরেরটা ▶', 'Next ▶'), () => { k++; play(); }, 'pri')); Snd.play('magic'); }))); }
+    root.querySelector('#snM').append(U.seg([['join', t('🔗 জোড়া লাগাও', '🔗 Join')], ['split', t('✂️ ভাঙো (সন্ধিবিচ্ছেদ)', '✂️ Split')]], mode, m => { mode = m; order = U.shuffle(W.map((_, i) => i)); k = score = 0; Snd.play('whoosh'); play(); }));
+    play();
+  }
+});
+
+</script>
+
+<!-- bd -->
+<script>/* tools/bd/my-bangladesh.js */
+// আমার বাংলাদেশ — ইতিহাসের সময়রেখা, আট বিভাগ, জাতীয় প্রতীক ও ঐতিহ্য
+Lab.register({
+  id: 'my-bangladesh', order: 950, name: 'আমার বাংলাদেশ', en: 'My Bangladesh', zh: '我的孟加拉国', cat: 'history', grades: [2, 3, 4, 5, 6, 7, 8, 9, 10],
+  desc: 'সময়রেখা সাজাও, বিভাগ চেনো, জাতীয় প্রতীকের কুইজ', descEn: 'Order the timeline, learn the divisions, symbols quiz',
+  icon: '<svg viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="4" fill="#2b8a3e"/><circle cx="28" cy="32" r="12" fill="#e03131"/></svg>',
+  help: '<p><b>কী শিখবে:</b> আমাদের দেশের ইতিহাসের গুরুত্বপূর্ণ ঘটনা, ভূগোল আর জাতীয় প্রতীক।</p><ul><li>📜 <b>সময়রেখা:</b> এলোমেলো ঘটনাগুলো সাল অনুযায়ী সাজাও — ১৯৪৭ থেকে আজ পর্যন্ত।</li><li>🗺️ <b>আট বিভাগ:</b> প্রতিটি বিভাগের বিশেষ জায়গা আর পরিচয়।</li><li>🌸 <b>প্রতীক ও ঐতিহ্য কুইজ:</b> জাতীয় ফুল, পাখি, পশু, বিশ্ব ঐতিহ্য…</li></ul>',
+  helpEn: '<p>Key events of Bangladesh’s history, its geography and national symbols. 📜 <b>Timeline:</b> put the shuffled events in order, from 1947 to today. 🗺️ <b>Eight divisions:</b> famous places and features of each. 🌸 <b>Symbols & heritage quiz:</b> national flower, bird, animal, World Heritage Sites and more.</p>',
+  mount(root, U) {
+    const t = U.t;
+    const EV = [
+      [1947, '১৪ আগস্ট', 'ভারত ভাগ — পূর্ব বাংলা পাকিস্তানের অংশ হলো', 'Partition of India — East Bengal becomes part of Pakistan'],
+      [1952, '২১ ফেব্রুয়ারি', 'ভাষা আন্দোলন — বাংলাকে রাষ্ট্রভাষা করার দাবিতে শহিদ হলেন সালাম, বরকত, রফিক, জব্বারসহ অনেকে', 'Language Movement — Salam, Barkat, Rafiq, Jabbar and others are killed demanding Bangla as a state language'],
+      [1966, '', 'ছয় দফা দাবি — পূর্ব পাকিস্তানের স্বায়ত্তশাসনের দাবি', 'Six-Point demand for East Pakistan’s autonomy'],
+      [1969, '', 'গণঅভ্যুত্থান', 'Mass uprising'],
+      [1970, 'ডিসেম্বর', 'সাধারণ নির্বাচন', 'General election'],
+      [1971, '৭ মার্চ', 'রেসকোর্স ময়দানে (আজকের সোহরাওয়ার্দী উদ্যান) শেখ মুজিবুর রহমানের ঐতিহাসিক ভাষণ', 'Sheikh Mujibur Rahman’s historic speech at the Race Course (now Suhrawardy Udyan)'],
+      [1971, '২৬ মার্চ', 'স্বাধীনতা দিবস — মুক্তিযুদ্ধ শুরু', 'Independence Day — the Liberation War begins'],
+      [1971, '১৬ ডিসেম্বর', 'বিজয় দিবস — নয় মাসের মুক্তিযুদ্ধ শেষে স্বাধীন বাংলাদেশ', 'Victory Day — independent Bangladesh after a nine-month war'],
+      [1972, '৪ নভেম্বর', 'সংবিধান গৃহীত হলো', 'The Constitution is adopted'],
+      [1974, 'সেপ্টেম্বর', 'জাতিসংঘের সদস্যপদ লাভ', 'Bangladesh joins the United Nations'],
+      [1999, '১৭ নভেম্বর', 'ইউনেস্কো ২১ ফেব্রুয়ারিকে “আন্তর্জাতিক মাতৃভাষা দিবস” ঘোষণা করল', 'UNESCO declares 21 February International Mother Language Day'],
+      [2022, '২৫ জুন', 'পদ্মা সেতু চালু', 'Padma Bridge opens']
+    ];
+    const DIV = [['ঢাকা', 'Dhaka', 'রাজধানী, লালবাগ কেল্লা, আহসান মঞ্জিল, পদ্মা সেতু (মাওয়া)', 'Capital city, Lalbagh Fort, Ahsan Manzil, Padma Bridge (Mawa)'], ['চট্টগ্রাম', 'Chattogram', 'প্রধান সমুদ্রবন্দর, কক্সবাজার — দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত, সেন্ট মার্টিন প্রবাল দ্বীপ, পার্বত্য চট্টগ্রাম', 'Main seaport, Cox’s Bazar — longest natural sea beach, St Martin’s coral island, Chittagong Hill Tracts'], ['রাজশাহী', 'Rajshahi', 'আম আর রেশম, পাহাড়পুর বৌদ্ধবিহার (বিশ্ব ঐতিহ্য), মহাস্থানগড়', 'Mangoes and silk, Paharpur Buddhist Vihara (World Heritage), Mahasthangarh'], ['খুলনা', 'Khulna', 'সুন্দরবন — পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন, বাগেরহাটের ষাট গম্বুজ মসজিদ (বিশ্ব ঐতিহ্য), মোংলা বন্দর', 'The Sundarbans — world’s largest mangrove forest, Sixty Dome Mosque in Bagerhat (World Heritage), Mongla port'], ['বরিশাল', 'Barishal', 'নদী-খালের দেশ, কুয়াকাটা সমুদ্রসৈকত (সূর্যোদয় ও সূর্যাস্ত দুটোই দেখা যায়), ভাসমান পেয়ারা বাজার', 'Land of rivers, Kuakata beach (see both sunrise and sunset), floating guava markets'], ['সিলেট', 'Sylhet', 'চা-বাগান, জাফলং, রাতারগুল জলাবন, হাকালুকি হাওর', 'Tea gardens, Jaflong, Ratargul swamp forest, Hakaluki haor'], ['রংপুর', 'Rangpur', 'তিস্তা নদী, তাজহাট জমিদারবাড়ি, বেগম রোকেয়ার জন্মস্থান (পায়রাবন্দ)', 'Teesta river, Tajhat Palace, birthplace of Begum Rokeya (Pairaband)'], ['ময়মনসিংহ', 'Mymensingh', 'ব্রহ্মপুত্র নদ, বাংলাদেশ কৃষি বিশ্ববিদ্যালয়, শশী লজ', 'Brahmaputra river, Bangladesh Agricultural University, Shoshi Lodge']];
+    const Q = [['জাতীয় ফুল', 'National flower', 'শাপলা', 'Water lily (shapla)', ['গোলাপ|Rose', 'শিমুল|Silk cotton', 'জবা|Hibiscus']], ['জাতীয় পাখি', 'National bird', 'দোয়েল', 'Magpie robin (doel)', ['কাক|Crow', 'ময়না|Myna', 'শালিক|Starling']], ['জাতীয় পশু', 'National animal', 'রয়েল বেঙ্গল টাইগার', 'Royal Bengal tiger', ['হাতি|Elephant', 'হরিণ|Deer', 'সিংহ|Lion']], ['জাতীয় মাছ', 'National fish', 'ইলিশ', 'Hilsa (ilish)', ['রুই|Rohu', 'পাঙাশ|Pangas', 'চিংড়ি|Prawn']], ['জাতীয় ফল', 'National fruit', 'কাঁঠাল', 'Jackfruit', ['আম|Mango', 'লিচু|Lychee', 'কলা|Banana']], ['জাতীয় গাছ', 'National tree', 'আমগাছ', 'Mango tree', ['বটগাছ|Banyan', 'তালগাছ|Palm', 'নিমগাছ|Neem']], ['জাতীয় খেলা', 'National game', 'কাবাডি (হা-ডু-ডু)', 'Kabaddi (ha-du-du)', ['ক্রিকেট|Cricket', 'ফুটবল|Football', 'হকি|Hockey']], ['জাতীয় সংগীত “আমার সোনার বাংলা”-র রচয়িতা', 'Who wrote the national anthem “Amar Shonar Bangla”?', 'রবীন্দ্রনাথ ঠাকুর', 'Rabindranath Tagore', ['কাজী নজরুল ইসলাম|Kazi Nazrul Islam', 'জসীমউদ্‌দীন|Jasimuddin', 'জীবনানন্দ দাশ|Jibanananda Das']], ['জাতীয় কবি', 'National poet', 'কাজী নজরুল ইসলাম', 'Kazi Nazrul Islam', ['রবীন্দ্রনাথ ঠাকুর|Rabindranath Tagore', 'মাইকেল মধুসূদন দত্ত|Michael Madhusudan Dutt', 'সুকান্ত ভট্টাচার্য|Sukanta Bhattacharya']], ['বিভাগ কয়টি?', 'How many divisions?', '৮টি', '8', ['৬টি|6', '৭টি|7', '১০টি|10']], ['জেলা কয়টি?', 'How many districts?', '৬৪টি', '64', ['৫৪টি|54', '৬৮টি|68', '৭৪টি|74']], ['পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন', 'World’s largest mangrove forest', 'সুন্দরবন', 'The Sundarbans', ['লাউয়াছড়া|Lawachara', 'ভাওয়াল|Bhawal', 'রাতারগুল|Ratargul']], ['বাংলাদেশের প্রবাল দ্বীপ', 'Bangladesh’s coral island', 'সেন্ট মার্টিন', 'St Martin’s Island', ['ভোলা|Bhola', 'মহেশখালী|Maheshkhali', 'হাতিয়া|Hatiya']], ['বাংলাদেশের মুদ্রা', 'Currency of Bangladesh', 'টাকা', 'Taka', ['রুপি|Rupee', 'ডলার|Dollar', 'ইউয়ান|Yuan']]];
+    let mode = 'time', order = [], k = 0, score = 0;
+    root.innerHTML = '<div class="row" id="bdM"></div><div id="bdB"></div>';
+    function time() { order = U.shuffle(EV.map((_, i) => i)); const B = root.querySelector('#bdB'); let placed = [];
+      const draw = () => { B.innerHTML = `<p style="font-size:18px">${t('ঘটনাগুলো সবচেয়ে পুরোনো থেকে নতুন — ক্রমানুসারে চাপো:', 'Tap the events from oldest to newest:')}</p><div style="position:relative;border-left:4px solid #2b8a3e;margin-left:14px;padding-left:14px">${placed.map(i => `<div class="box" style="margin:6px 0;animation:pop .3s;border-left:5px solid #e03131"><b style="color:#2b8a3e;font-size:18px">${U.bn(EV[i][0])}</b> <small class="hint">${U.esc(t(EV[i][1], ''))}</small><div>${U.esc(t(EV[i][2], EV[i][3]))}</div></div>`).join('')}</div><div id="bdC" style="display:grid;gap:6px;margin-top:10px"></div>`;
+        order.filter(i => !placed.includes(i)).forEach(i => { const b = U.btn(t(EV[i][2], EV[i][3]), () => { const next = EV.map((_, j) => j).find(j => !placed.includes(j)); if (i === next) { placed.push(i); Snd.play('pop', 1 + placed.length * .03); if (placed.length === EV.length) U.win(t('সময়রেখা সম্পূর্ণ! 🇧🇩', 'Timeline complete! 🇧🇩')); draw(); } else U.bad(t('এর আগে আরেকটা ঘটনা আছে', 'Something happened before this')); }); b.style.textAlign = 'left'; B.querySelector('#bdC').append(b); }); };
+      draw(); }
+    function div() { const B = root.querySelector('#bdB'); B.innerHTML = `<p>${t('প্রতিটি বিভাগের কার্ডে চাপো:', 'Tap each division card:')}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:8px">${DIV.map((d, i) => `<button class="box" data-i="${i}" style="text-align:left;font:inherit;cursor:pointer;border:2px solid var(--line)"><b style="font-size:20px;color:#2b8a3e">${U.esc(t(d[0], d[1]))}</b><div class="dd" hidden style="margin-top:6px">${U.esc(t(d[2], d[3]))}</div></button>`).join('')}</div>`;
+      B.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const dd = b.querySelector('.dd'); dd.hidden = !dd.hidden; b.style.borderColor = dd.hidden ? 'var(--line)' : '#2b8a3e'; Snd.play('pop'); if (!dd.hidden) U.say(b.textContent, U.lang === 'en' ? 'en-US' : undefined); }; }
+    function quiz() { const B = root.querySelector('#bdB'); if (k === 0) order = U.shuffle(Q.map((_, i) => i)); if (k >= Q.length) { B.innerHTML = `<div class="box" style="text-align:center;font-size:24px">${U.bn(score)}/${U.bn(Q.length)} ${score >= Q.length - 1 ? '🇧🇩🏅' : ''}</div>`; B.append(U.btn(t('আবার', 'Again'), () => { k = 0; score = 0; quiz(); }, 'pri')); if (score >= Q.length - 1) U.win(); return; }
+      const q = Q[order[k]], opts = U.shuffle([[q[2], q[3], 1]].concat(q[4].map(x => x.split('|').concat(0))));
+      B.innerHTML = `<div class="box" style="text-align:center"><div class="hint">${U.bn(k + 1)}/${U.bn(Q.length)}</div><p style="font-size:22px">${U.esc(t(q[0], q[1]))}?</p><div id="bdO" class="row" style="justify-content:center"></div></div>`;
+      opts.forEach(o => B.querySelector('#bdO').append(U.btn(t(o[0], o[1]), () => { if (o[2]) { score++; U.good(); } else U.bad(t('সঠিক: ', 'Answer: ') + t(q[2], q[3])); k++; setTimeout(() => root.isConnected && quiz(), 900); }))); }
+    root.querySelector('#bdM').append(U.seg([['time', t('📜 সময়রেখা', '📜 Timeline')], ['div', t('🗺️ আট বিভাগ', '🗺️ 8 divisions')], ['quiz', t('🌸 প্রতীক কুইজ', '🌸 Symbols quiz')]], mode, m => { mode = m; k = 0; score = 0; Snd.play('whoosh'); ({ time, div, quiz })[m](); }));
+    time();
+  }
+});
+
+</script>
 <!-- /extra -->
+<script>/* js/progress.js */
+/* অগ্রগতি, ব্যাজ, ধারাবাহিকতা (streak), আজকের চ্যালেঞ্জ, শিক্ষক/প্রজেক্টর মোড, শেয়ার।
+   সব তথ্য শুধু এই ডিভাইসের localStorage-এ থাকে — কোথাও পাঠানো হয় না। */
+(function () {
+  const { U, tools, SUBJECTS, CATS } = Lab, t = U.t, $ = s => document.querySelector(s);
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const P = Object.assign({ days: {}, seen: {}, goods: 0, wins: 0, badges: [], done: {} }, U.store.get('progress', {}));
+  const save = () => U.store.set('progress', P);
+  const subjOf = id => { const tl = tools.find(x => x.id === id), c = tl && CATS.find(x => x.id === tl.cat); return c ? c.s : null; };
+  function bump() { const d = today(); P.days[d] = (P.days[d] || 0) + 1; }
+  function streak() { let n = 0; const d = new Date(); for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (P.days[k]) { n++; d.setDate(d.getDate() - 1); } else if (n === 0 && k === today()) { d.setDate(d.getDate() - 1); } else break; } return n; }
+  const daily = () => { const d = today(); let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; return tools[h % tools.length]; };
+  // ব্যাজ: [id, ইমোজি, বাংলা, ইংরেজি, শর্ত]
+  const BADGES = [
+    ['first', '🌱', 'প্রথম পা — প্রথম টুল খুলেছো', 'First step — opened your first tool', () => Object.keys(P.seen).length >= 1],
+    ['explorer10', '🧭', 'অভিযাত্রী — ১০টা টুল', 'Explorer — 10 tools', () => Object.keys(P.seen).length >= 10],
+    ['explorer30', '🗺️', 'মহা অভিযাত্রী — ৩০টা টুল', 'Great explorer — 30 tools', () => Object.keys(P.seen).length >= 30],
+    ['all', '👑', 'সব টুল দেখা শেষ!', 'Opened every tool!', () => tools.every(x => P.seen[x.id])],
+    ['good25', '✅', '২৫টা সঠিক উত্তর', '25 correct answers', () => P.goods >= 25],
+    ['good100', '💯', '১০০টা সঠিক উত্তর', '100 correct answers', () => P.goods >= 100],
+    ['win10', '🏆', '১০ বার জয়', '10 wins', () => P.wins >= 10],
+    ['streak3', '🔥', 'টানা ৩ দিন শেখা', '3-day learning streak', () => streak() >= 3],
+    ['streak7', '🌟', 'টানা ৭ দিন শেখা', '7-day learning streak', () => streak() >= 7],
+    ['streak30', '🚀', 'টানা ৩০ দিন শেখা', '30-day learning streak', () => streak() >= 30],
+    ['daily', '📅', 'আজকের চ্যালেঞ্জ জয়', 'Won a daily challenge', () => Object.keys(P.done).length >= 1],
+    ['daily7', '🗓️', '৭টা দৈনিক চ্যালেঞ্জ', '7 daily challenges', () => Object.keys(P.done).length >= 7]
+  ].concat(SUBJECTS.map(s => ['subj-' + s.id, s.icon && s.icon.length <= 2 ? s.icon : '⭐', `${s.bn} — ৩টা টুল`, `${s.en || s.bn} — 3 tools`, () => Object.keys(P.seen).filter(id => subjOf(id) === s.id).length >= 3]));
+  function checkBadges() { BADGES.forEach(b => { if (!P.badges.includes(b[0]) && b[4]()) { P.badges.push(b[0]); setTimeout(() => { U.toast(t('🎖️ নতুন ব্যাজ: ', '🎖️ New badge: ') + b[1] + ' ' + t(b[2], b[3]), 'win'); Snd.play('magic'); }, 900); } }); save(); }
+  // সঠিক/জয় গণনা
+  const g0 = U.good, w0 = U.win;
+  U.good = function (x) { P.goods++; bump(); save(); checkBadges(); return g0.apply(this, arguments); };
+  U.win = function (x) { P.wins++; bump(); const id = location.hash.slice(1), dt = daily(); if (dt && id === dt.id && !P.done[today()]) { P.done[today()] = id; setTimeout(() => U.toast(t('📅 আজকের চ্যালেঞ্জ সম্পূর্ণ!', '📅 Daily challenge complete!'), 'win'), 1400); } save(); checkBadges(); return w0.apply(this, arguments); };
+  // টুল খোলা গণনা
+  function onRoute() { const id = location.hash.slice(1); if (tools.some(x => x.id === id)) { P.seen[id] = (P.seen[id] || 0) + 1; bump(); save(); checkBadges(); } else render(); }
+  addEventListener('hashchange', onRoute);
+
+  // হোম পেজের অগ্রগতি অংশ
+  const box = document.createElement('section'); box.id = 'prog'; box.className = 'prog';
+  const subj = $('#subjects'); if (subj) subj.parentNode.insertBefore(box, subj);
+  function render() { if (!box.isConnected) return; const s = streak(), dt = daily(), done = !!P.done[today()], seen = Object.keys(P.seen).length;
+    box.innerHTML = `<div class="progRow"><a class="progCard daily" href="#${dt.id}"><span class="pIc">📅</span><span><small>${t('আজকের চ্যালেঞ্জ', 'Today’s challenge')}${done ? ' ✅' : ''}</small><b>${U.esc(t(dt.name, dt.en || dt.name))}</b><small>${done ? t('শেষ! কাল নতুন চ্যালেঞ্জ', 'Done! New one tomorrow') : t('খোলো আর একবার জেতো', 'Open it and win once')}</small></span></a>
+      <button class="progCard" id="progOpen"><span class="pIc">${s ? '🔥' : '🌱'}</span><span><small>${t('ধারাবাহিকতা', 'Streak')}</small><b>${U.bn(s)} ${t('দিন', s === 1 ? 'day' : 'days')}</b><small>${t('টুল দেখা', 'Tools')}: ${U.bn(seen)}/${U.bn(tools.length)} · 🎖️ ${U.bn(P.badges.length)}</small></span></button></div>`;
+    box.querySelector('#progOpen').onclick = showAll; }
+  function showAll() { Snd.play('magic'); const d = document.createElement('div'); d.className = 'progModal';
+    const days = [...Array(28)].map((_, i) => { const x = new Date(); x.setDate(x.getDate() - 27 + i); const k = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); return P.days[k] || 0; });
+    const per = SUBJECTS.map(s => { const all = tools.filter(x => (CATS.find(c => c.id === x.cat) || {}).s === s.id), n = all.filter(x => P.seen[x.id]).length; return [s, n, all.length]; }).filter(x => x[2]);
+    d.innerHTML = `<div class="progBox"><button class="iconBtn progX" aria-label="close">✕</button><h2>🏅 ${t('আমার অগ্রগতি', 'My progress')}</h2>
+      <div class="kv"><span>🔥 ${t('ধারাবাহিকতা', 'Streak')}</span><b>${U.bn(streak())} ${t('দিন', 'days')}</b><span>✅ ${t('সঠিক উত্তর', 'Correct answers')}</span><b>${U.bn(P.goods)}</b><span>🏆 ${t('জয়', 'Wins')}</span><b>${U.bn(P.wins)}</b><span>📅 ${t('দৈনিক চ্যালেঞ্জ', 'Daily challenges')}</span><b>${U.bn(Object.keys(P.done).length)}</b></div>
+      <p><b>${t('গত ২৮ দিন', 'Last 28 days')}</b></p><div class="heat">${days.map(n => `<i style="opacity:${n ? Math.min(1, .25 + n / 12) : .08}"></i>`).join('')}</div>
+      <p><b>${t('বিষয় অনুযায়ী', 'By subject')}</b></p>${per.map(([s, n, a]) => `<div class="pBar"><span>${U.esc(t(s.bn, s.en || s.bn))}</span><div><i style="width:${n / a * 100}%;background:${s.c}"></i></div><small>${U.bn(n)}/${U.bn(a)}</small></div>`).join('')}
+      <p><b>${t('ব্যাজ', 'Badges')} (${U.bn(P.badges.length)}/${U.bn(BADGES.length)})</b></p><div class="badges">${BADGES.map(b => `<span class="${P.badges.includes(b[0]) ? 'on' : ''}" title="${U.esc(t(b[2], b[3]))}">${b[1]}<small>${U.esc(t(b[2], b[3]))}</small></span>`).join('')}</div>
+      <p class="hint">${t('সব তথ্য শুধু এই ডিভাইসে থাকে।', 'Everything stays on this device.')}</p><button class="btn" id="progReset">${t('↺ সব মুছে নতুন শুরু', '↺ Reset progress')}</button></div>`;
+    document.body.appendChild(d); const close = () => d.remove(); d.onclick = e => { if (e.target === d) close(); }; d.querySelector('.progX').onclick = close;
+    d.querySelector('#progReset').onclick = () => { if (d.querySelector('#progReset').dataset.sure) { Object.assign(P, { days: {}, seen: {}, goods: 0, wins: 0, badges: [], done: {} }); save(); close(); render(); } else { d.querySelector('#progReset').dataset.sure = 1; d.querySelector('#progReset').textContent = t('নিশ্চিত? আবার চাপো', 'Sure? Tap again'); } }; }
+
+  // শিক্ষক / প্রজেক্টর মোড + শেয়ার
+  const top = $('.topBtns');
+  if (top) { const pb = document.createElement('button'); pb.className = 'iconBtn'; pb.id = 'proj'; pb.textContent = '📽️'; pb.title = t('শিক্ষক / প্রজেক্টর মোড (বড় করে দেখাও)', 'Teacher / projector mode (bigger)'); pb.setAttribute('aria-label', pb.title);
+    const apply = on => { document.body.classList.toggle('proj', on); pb.classList.toggle('on', on); };
+    apply(U.store.get('proj', false)); pb.onclick = () => { const on = !document.body.classList.contains('proj'); U.store.set('proj', on); apply(on); Snd.play(on ? 'magic' : 'click'); U.toast(on ? t('📽️ প্রজেক্টর মোড চালু — সব বড় করে দেখাবে', '📽️ Projector mode on — everything bigger') : t('প্রজেক্টর মোড বন্ধ', 'Projector mode off')); };
+    top.insertBefore(pb, top.firstChild); }
+  const bar = $('.tBar'), help = $('#tHelp');
+  if (bar && help) { const sb = document.createElement('button'); sb.className = 'iconBtn'; sb.id = 'tShare'; sb.textContent = '🔗'; sb.title = t('এই টুলের লিংক শেয়ার করো', 'Share a link to this tool'); sb.setAttribute('aria-label', sb.title);
+    sb.onclick = async () => { const id = location.hash.slice(1), tl = tools.find(x => x.id === id); const url = location.href.split('#')[0].replace(/[^/]*-offline\.html$/, '') + '#' + id; const title = tl ? t(tl.name, tl.en || tl.name) : 'Khelaghor';
+      try { if (navigator.share) { await navigator.share({ title, text: t('খেলাঘরে এটা খেলে দেখো: ', 'Try this on Khelaghor: ') + title, url }); return; } } catch (e) { return; }
+      try { await navigator.clipboard.writeText(url); U.toast(t('🔗 লিংক কপি হয়েছে — ক্লাসের গ্রুপে পাঠাও', '🔗 Link copied — share it with your class')); } catch (e) { prompt('Link', url); } };
+    bar.insertBefore(sb, help); }
+  onRoute(); render();
+})();
+
+</script>
 <script>/* js/update.js */
 /* অটো-আপডেট: ভার্সন দেখায়, নতুন ভার্সন এলে জানায়, অফলাইনেও চালায়।
    ভার্সন নম্বর আসে version.json থেকে — GitHub Actions প্রতিবার নতুন কিছু main-এ গেলে নিজেই বাড়িয়ে দেয়। */

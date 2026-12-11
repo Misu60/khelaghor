@@ -1,5 +1,8 @@
 # পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
+## v1.5.0 — 2026-12-11
+- feat: অগ্রগতি-ব্যাজ-দৈনিক চ্যালেঞ্জ, শিক্ষক মোড, নবায়নযোগ্য শক্তি, ভাষা, আমার বাংলাদেশ, নিরাপত্তা, মাল্টিমিটার, পাইথন; পুরোনো টুলে ইংরেজি নির্দেশনা
+
 ## v1.4.1 — 2026-12-11
 - docs: README ও নির্দেশিকায় ইংরেজি যোগ (English README, contributing guide)
 

@@ -16,7 +16,10 @@
     { id: 'tech', bn: 'প্রযুক্তি ও কম্পিউটার', sub: 'বাইনারি, ইলেকট্রনিক্স, প্রোগ্রামিং, নেটওয়ার্ক, সাইবার নিরাপত্তা', en: 'Technology & computers', subEn: 'Binary, electronics, coding, networks, cyber security', c: '#0b7285', icon: '01' },
     { id: 'learn', bn: 'শেখার কৌশল', sub: 'বিশ্বের মনে রাখার ও পড়ার পদ্ধতি', en: 'Learning skills', subEn: 'Memory and study methods of the world', c: '#d6336c', icon: '🧠' },
     { id: 'bio', bn: 'জীববিজ্ঞান ও প্রকৃতি', sub: 'মানবদেহ, খাদ্যশৃঙ্খল, পরিবেশ', en: 'Biology & nature', subEn: 'Human body, food chains, environment', c: '#2f9e44', icon: '🌱' },
-    { id: 'life', bn: 'জীবন ও নৈতিকতা', sub: 'ভালো সিদ্ধান্ত, সততা, টাকার হিসাব', en: 'Life skills & values', subEn: 'Good choices, honesty, money sense', c: '#f08c00', icon: '🤝' }
+    { id: 'life', bn: 'জীবন ও নৈতিকতা', sub: 'ভালো সিদ্ধান্ত, সততা, টাকার হিসাব', en: 'Life skills & values', subEn: 'Good choices, honesty, money sense', c: '#f08c00', icon: '🤝' },
+    { id: 'energy', bn: 'নবায়নযোগ্য শক্তি', sub: 'সৌরবিদ্যুৎ, বায়ুশক্তি, বিদ্যুৎ সাশ্রয়', en: 'Renewable energy', subEn: 'Solar, wind, saving electricity', c: '#f59f00', icon: '☀️' },
+    { id: 'lang', bn: 'ভাষা: বাংলা ও ইংরেজি', sub: 'সন্ধি, ইংরেজি ফোনিক্স', en: 'Languages: Bangla & English', subEn: 'Sandhi, English phonics', c: '#7048e8', icon: 'অ' },
+    { id: 'bd', bn: 'আমার বাংলাদেশ', sub: 'ইতিহাস, ভূগোল, জাতীয় প্রতীক', en: 'My Bangladesh', subEn: 'History, geography, national symbols', c: '#2b8a3e', icon: '🇧🇩' }
   ];
   const CATS = [
     { id: 'number', s: 'math', bn: 'সংখ্যা ও গণনা', en: 'Numbers & counting', c: '#e8590c' },
@@ -51,7 +54,14 @@
     { id: 'body', s: 'bio', bn: 'মানবদেহ', en: 'Human body', c: '#e03131' },
     { id: 'nature', s: 'bio', bn: 'প্রকৃতি ও পরিবেশ', en: 'Nature & environment', c: '#2f9e44' },
     { id: 'values', s: 'life', bn: 'নীতি ও নৈতিকতা', en: 'Values & ethics', c: '#f08c00' },
-    { id: 'money', s: 'life', bn: 'টাকা-পয়সা ও জীবনদক্ষতা', en: 'Money & life skills', c: '#2b8a3e' }
+    { id: 'money', s: 'life', bn: 'টাকা-পয়সা ও জীবনদক্ষতা', en: 'Money & life skills', c: '#2b8a3e' },
+    { id: 'safety', s: 'life', bn: 'নিরাপত্তা ও প্রাথমিক চিকিৎসা', en: 'Safety & first aid', c: '#e03131' },
+    { id: 'solar', s: 'energy', bn: 'সৌর ও বায়ুশক্তি', en: 'Solar & wind', c: '#f59f00' },
+    { id: 'saving', s: 'energy', bn: 'বিদ্যুৎ ও সাশ্রয়', en: 'Electricity & saving', c: '#e8590c' },
+    { id: 'bangla', s: 'lang', bn: 'বাংলা ব্যাকরণ', en: 'Bangla grammar', c: '#7048e8' },
+    { id: 'english', s: 'lang', bn: 'ইংরেজি', en: 'English', c: '#1c7ed6' },
+    { id: 'history', s: 'bd', bn: 'ইতিহাস', en: 'History', c: '#2b8a3e' },
+    { id: 'geo', s: 'bd', bn: 'ভূগোল ও প্রতীক', en: 'Geography & symbols', c: '#0ca678' }
   ];
   const BANDS = [[T('সব শ্রেণি', 'All classes'), 0, 99], [T('১–৫', '1–5'), 1, 5], [T('৬–৮', '6–8'), 6, 8], [T('৯–১০', '9–10'), 9, 10], [T('১১–১২', '11–12'), 11, 12], [T('বিশ্ববিদ্যালয়+', 'University+'), 13, 20]];
   const tools = [];
@@ -208,7 +218,7 @@
     $('#tool').style.setProperty('--c', c.c);
     $('#tTitle').innerHTML = `<span class="ic sm">${t.icon || ''}</span><span><b>${esc(tName(t))}</b><small>${esc(sj ? nm(sj) + ' › ' : '')}${esc(nm(c))}${t.grades ? T(' · শ্রেণি ', ' · Class ') + (t.grades.length > 4 ? bnD(t.grades[0]) + '–' + bnD(Math.min(12, t.grades[t.grades.length - 1])) + (t.grades.some(g => g > 12) ? '+' : '') : t.grades.map(bnD).join(', ')) : ''}${t.zh ? ' · ' + esc(t.zh) : ''}</small></span>`;
     $('#tFav').textContent = fav.includes(t.id) ? '★' : '☆';
-    $('#help').innerHTML = LANG === 'en' ? (t.helpEn || `<p><b>${esc(tName(t))}:</b> ${esc(tDesc(t))}.</p>` + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '')) : (t.help || '<p>এই টুলের নির্দেশনা এখনো লেখা হয়নি।</p>'); $('#help').hidden = !store.get('helpOpen', true);
+    $('#help').innerHTML = LANG === 'en' ? (t.helpEn || ((window.LAB_HELP_EN || {})[t.id] ? '<p>' + esc(window.LAB_HELP_EN[t.id]) + '</p>' + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '') : '') || `<p><b>${esc(tName(t))}:</b> ${esc(tDesc(t))}.</p>` + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '')) : (t.help || '<p>এই টুলের নির্দেশনা এখনো লেখা হয়নি।</p>'); $('#help').hidden = !store.get('helpOpen', true);
     const st = $('#stage'); st.innerHTML = ''; st.className = 'stage';
     try { cleanup = t.mount(st, U) || null; } catch (err) { console.error(err); st.innerHTML = '<p class="empty">' + T('দুঃখিত, এই টুলটা চালু করা যায়নি। (', 'Sorry, this tool could not start. (') + esc(err.message) + ')</p>'; }
     Snd.play('whoosh');

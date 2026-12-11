@@ -18,11 +18,11 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **75 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **84 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
-### What’s inside (75 tools)
+### What’s inside (84 tools)
 
 | Subject | Tools |
 |---|---|
@@ -30,14 +30,19 @@
 | **Secondary & higher maths** (12) | Pythagoras (animated proof), triangle angles, circle theorem, ruler-and-compass constructions, algebraic identities, linear graphs, quadratics, unit circle & trig waves, heights & distances, solids, derivatives (secant → tangent), integrals (Riemann sums) |
 | **Physics** (7) | Projectile game, pendulum, force & motion, lenses & ray diagrams, Ohm’s law circuits, waves & sound (real tones), density |
 | **Chemistry** (6) | Periodic table (118 elements, Bohr model, electron configuration), atom builder, balancing equations, pH & titration, gas laws, states of matter |
-| **Technology & computers** (12) | Binary cards (decimal/hex/ASCII/RGB), logic gates & half adder, electronics bench (resistor colour code, LED resistor, capacitor charging), sorting algorithms with sound, binary search, coding robot (loops, 7 levels), how a web request travels (DNS → TCP → TLS → HTTP), IP & subnetting, password strength, cipher lab (Caesar, frequency analysis, Vigenère, XOR, SHA-256), spot-the-phishing game (fictional brands only), RSA |
+| **Technology & computers** (14) | Multimeter mechanic (diagnose a keyboard, mouse, charger, fuse…), first steps in Python (8 lessons, runs in the browser), binary cards (decimal/hex/ASCII/RGB), logic gates & half adder, electronics bench (resistor colour code, LED resistor, capacitor charging), sorting algorithms with sound, binary search, coding robot (loops, 7 levels), how a web request travels (DNS → TCP → TLS → HTTP), IP & subnetting, password strength, cipher lab (Caesar, frequency analysis, Vigenère, XOR, SHA-256), spot-the-phishing game (fictional brands only), RSA |
 | **Learning skills** (9) | **Memory Doctor**: pick a problem and get Plan A → B → C, with evidence levels. Also an encyclopedia of 60+ study and memory methods from science and world traditions (plus common myths), memory match, forgetting curve & spaced repetition, memory palace, chunking & major system, peg system, Pomodoro + Leitner flashcards, Feynman technique |
 | **Biology & nature** (2) | Human body organs (beating heart, find-the-organ game, count your pulse), food chains (Sundarbans, pond, rice field) |
-| **Life skills & values** (2) | Good-choices story game (honesty, kindness, responsibility, online safety, environment), “Our 10 principles”, good-deed star chart. Money shop (shopping, giving change, savings jar) |
+| **Renewable energy** (3) | Solar panel angle (sun path by month and hour, best tilt), wind turbine (P = ½ρAv³), electricity-bill detective (units, savings challenge) |
+| **Languages** (2) | Bangla sandhi factory (join and split), English phonics (ABC, word building, word families) |
+| **My Bangladesh** (1) | History timeline (1947–2022), eight divisions, national symbols & heritage quiz |
+| **Life skills & values** (3) | Good-choices story game (honesty, kindness, responsibility, online safety, environment), “Our 10 principles”, good-deed star chart. Money shop (shopping, giving change, savings jar). Stay safe: first aid, disasters (cyclone, flood, earthquake, fire, lightning), road safety, emergency number 999 |
 
 Every tool has a *“what you’ll learn”* guide, hands-on play, a challenge mode, sound feedback and confetti.
 
 ### Highlights
+- 🏅 **Progress & motivation.** Learning streaks, badges, a daily challenge and a “my progress” page, all stored only on the device.
+- 📽️ **Teacher mode.** A projector mode enlarges everything, and 🔗 shares a link to any tool with a class.
 - 🔊 **Sound & animation everywhere.** All sounds are synthesised in code (Web Audio), so there are no audio files.
 - 🌐 **Bilingual.** Bangla and English UI, with Bangla or English digits.
 - 📴 **Offline & installable.** It is a PWA, so it can be installed on PC, Android and iPhone. A single-file `khelaghor-offline.html` opens anywhere.
@@ -78,11 +83,11 @@ New tools, translations (especially English text inside older tools via `U.t('�
 
 ## 🇧🇩 বাংলা
 
-ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ৭৫টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
+ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ৮৪টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
 
-### বিষয় ও টুলসমূহ (মোট ৭৫টি)
+### বিষয় ও টুলসমূহ (মোট ৮৪টি)
 
 #### প্রাথমিক গণিত (শ্রেণি ১–৬) — ২৫টি
 দশের ফ্রেম (十格阵), ভাঙা ও জোড়া (分与合), গণনা যন্ত্র (数学计数器), শতের ছক, গুণের জোড়া (乘法消消乐), দাঁড়িপাল্লা (有趣平衡), ভগ্নাংশ (认识分数), দশমিক ছক (小数分数), পেরেক বোর্ড (虚拟钉子板), প্রতিসাম্য (轴对称), বৃত্তের ক্ষেত্রফল (圆的面积), ঘনক সাজাও (搭积木), ঘনকের জাল (正方体展开), ত্রিভুজের বাহু (三角边关系), কার্পেট বিছাও (铺地毯), ঘড়ি (认识时间), থার্মোমিটার (虚拟温度计), পানির পরীক্ষা (盛水实验), পাই চার্ট (扇形统计图), ছক্কা ও দণ্ড লেখ, সংখ্যা সরানো ধাঁধা (数字华容道), জাদুর বর্গ (九宫格), মুরগি ও খরগোশ (鸡兔同笼), কখন দেখা হবে (相遇问题), আঁকার বোর্ড (小画板)
@@ -117,6 +122,17 @@ New tools, translations (especially English text inside older tools via `U.t('�
 
 #### জীবন ও নৈতিকতা — ২টি
 ভালো সিদ্ধান্তের খেলা (১২টা গল্প: সততা, দয়া, দায়িত্ব, সম্মান, সাহস, অনলাইন নিরাপত্তা, পরিবেশ; “আমাদের ১০ নীতি”; রোজকার ভালো কাজের তারকা), টাকার দোকান (কেনাকাটা, ভাংতি ফেরত, সঞ্চয়ের বয়াম)
+
+#### নবায়নযোগ্য শক্তি — ৩টি
+সৌর প্যানেলের কোণ (মাস ও সময় অনুযায়ী সূর্যের পথ, সেরা কোণ), বায়ু টারবাইন (P = ½ρAv³), বিদ্যুৎ বিলের গোয়েন্দা (ইউনিট, সাশ্রয়ের চ্যালেঞ্জ)
+
+#### ভাষা — ২টি
+সন্ধির কারখানা (জোড়া লাগানো ও সন্ধিবিচ্ছেদ), ইংরেজি ফোনিক্স (ABC, শব্দ বানানো, ছন্দ-পরিবার)
+
+#### আমার বাংলাদেশ — ১টি
+ইতিহাসের সময়রেখা (১৯৪৭–২০২২), আট বিভাগ, জাতীয় প্রতীক ও ঐতিহ্যের কুইজ
+
+**আরও নতুন:** মাল্টিমিটার মেকানিক আর পাইথনের প্রথম পাঠ (প্রযুক্তি), নিরাপদ থাকি — প্রাথমিক চিকিৎসা, দুর্যোগ, সড়ক নিরাপত্তা (জীবন)। অগ্রগতি, ব্যাজ, টানা শেখার দিন, আজকের চ্যালেঞ্জ, আর শিক্ষকদের জন্য প্রজেক্টর মোড ও লিংক শেয়ার।
 
 **দুই ভাষা:** ওপরের **EN / বাং** বোতামে পুরো হোম, বিষয়, টুলের নাম-বিবরণ, সংখ্যা আর নতুন টুলগুলো ইংরেজিতে বদলায়। (পুরোনো কিছু টুলের ভেতরের লেখা এখনও বাংলায় — অনুবাদে সাহায্য করতে টুলে `U.t('বাংলা', 'English')` ব্যবহার করো।)
 

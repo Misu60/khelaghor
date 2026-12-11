@@ -1,5 +1,8 @@
 # পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
+## v1.4.1 — 2026-12-11
+- docs: README ও নির্দেশিকায় ইংরেজি যোগ (English README, contributing guide)
+
 ## v1.4.0 — 2026-12-09
 - বাংলা ⇄ English ভাষা বদল
 - মনে রাখার ডাক্তার, জোড়া মেলাও, কৌশলের বিশ্বকোষে টিপ ও ভুল ধারণা

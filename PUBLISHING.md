@@ -1,5 +1,7 @@
 # অ্যাপ প্রকাশের নির্দেশিকা — পিসি, অ্যান্ড্রয়েড, আইফোন
 
+> **Publishing guide (English summary).** The same code runs as a website (GitHub Pages), as an installable PWA on PC, Android and iPhone, and as a store app. *Google Play:* a one-time US$25 developer fee; new personal accounts must run a closed test with at least 12 testers for 14 days. Build the `.aab` with Capacitor via `.github/workflows/android.yml`: add the signing keystore as repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Alternatively, package the site with PWABuilder. *App Store:* an Apple Developer account (US$99/year) and a Mac; run `npm install && npm run ios`. *Microsoft Store:* PWABuilder. Store text and screenshots are in `store/`; the privacy policy is `privacy.html`. The detailed steps below are in Bangla.
+
 এই অ্যাপ একটাই কোড থেকে তিন জায়গায় চলে:
 
 | প্ল্যাটফর্ম | সবচেয়ে সহজ উপায় (ফ্রি) | স্টোরে প্রকাশ |

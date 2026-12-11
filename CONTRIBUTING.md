@@ -87,3 +87,28 @@
 - **ভাষা:** নির্দেশনা ও বার্তার ভুল ঠিক করো, বা ইংরেজি/অন্য ভাষার সংস্করণে সাহায্য করো।
 - **বাগ রিপোর্ট:** কোন টুল, কোন ডিভাইস/ব্রাউজার, কী করলে সমস্যা হয় — Issue-তে লেখো।
 - **শিক্ষকদের মতামত:** ক্লাসে ব্যবহার করে কী কাজে লাগল/লাগল না, জানাও।
+
+---
+
+# Contributing guide (English)
+
+Thank you for helping! The goal is that every child understands ideas hands-on, by playing.
+
+## Add a new tool in 4 steps
+1. Copy `tools/_template.js` into the right subject folder (e.g. `tools/physics/magnet.js`).
+2. Fill in `id`, `name` (Bangla), `en` (English name), `descEn`, `cat`, `grades`, `icon`, `help` and `helpEn`. Build the tool inside `mount(root, U)`.
+3. Add `<script src="tools/physics/magnet.js"></script>` near the end of `index.html`.
+4. Test in a browser, including at phone width (≈360 px) and in both languages. Then open a pull request.
+
+## Rules of thumb
+- **Bilingual text:** write UI strings as `U.t('বাংলা', 'English')`. Show numbers with `U.bn(n)`, which gives Bangla digits in Bangla mode and 0–9 in English mode.
+- **Sound & feedback:** `Snd.play('pop' | 'good' | 'bad' | 'win' | …)`, `U.good()`, `U.bad()`, `U.win()`.
+- **Animations:** stop the `requestAnimationFrame` loop when the tool closes (`if (!svg.isConnected) return`) and return a cleanup function from `mount`.
+- **Taps inside animated SVGs:** if an SVG is redrawn every frame, don’t put `onclick` on its children. Taps get lost. Add one `pointerdown` listener on the SVG and identify targets with `data-` attributes.
+- **Wide content on phones:** wrap it in `U.scroller(elem, { minWidth: 820, fit: true })`.
+- **Graphs:** `U.graph(svg, { x0, x1, y0, y1 })` draws axes, functions and points.
+- **Safety & ethics:** no ads, tracking or network calls with user data. Use fictional names (`example-*.com`) in cyber-security examples. Use only original or freely licensed images and sounds. See the [Code of Conduct](CODE_OF_CONDUCT.md).
+- **New subject:** add it to `SUBJECTS` and its categories to `CATS` in `js/core.js` (with `en` names), then create `tools/<subject>/`.
+
+## Releases
+Commit messages starting with `feat:` bump the minor version, `BREAKING` bumps the major version, and anything else bumps the patch version. GitHub Actions then updates `CHANGELOG.md`, creates a release with an offline single-file build, and builds an Android APK.

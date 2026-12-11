@@ -1,15 +1,93 @@
-# খেলাঘর — খেলে খেলে শেখা (Khelaghor)
+# খেলাঘর — খেলে খেলে শেখা · Khelaghor — Learn by Playing
 
-ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ — প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত গণিত, পদার্থবিজ্ঞান, রসায়ন, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা আর শেখার কৌশলের ৭৫টি ইন্টারঅ্যাকটিভ উপকরণ, প্রতিটিতে সাউন্ড আর অ্যানিমেশন। পুরো ইন্টারফেস বাংলায়।
+[![Live demo](https://img.shields.io/badge/Live%20demo-misu60.github.io%2Fkhelaghor-e8590c)](https://misu60.github.io/khelaghor/)
+[![Release](https://img.shields.io/github/v/release/Misu60/khelaghor?label=version)](https://github.com/Misu60/khelaghor/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0ca678)](LICENSE)
+![Languages](https://img.shields.io/badge/UI-বাংলা%20%7C%20English-1c7ed6)
 
-*A free, open-source collection of 75 interactive simulations for math (primary to calculus), physics, chemistry, computer science / electronics / cybersecurity, and learning & memory techniques, with sound and animation. Bangla interface. Inspired by Chinese primary-school "互动教具" (interactive teaching tool) mini-apps; all designs, icons and sounds are original.*
+**[English](#-english)** · **[বাংলা](#-বাংলা)**
 
-## বিষয় ও টুলসমূহ (মোট ৭৫টি)
+<p align="center">
+  <img src="store/screenshots/en/1.png" width="23%" alt="Home screen">
+  <img src="store/screenshots/en/3.png" width="23%" alt="Memory doctor">
+  <img src="store/screenshots/en/5.png" width="23%" alt="Good choices game">
+  <img src="store/screenshots/en/6.png" width="23%" alt="Food chain">
+</p>
 
-### প্রাথমিক গণিত (শ্রেণি ১–৬) — ২৫টি
+---
+
+## 🇬🇧 English
+
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **75 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+
+👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
+
+### What’s inside (75 tools)
+
+| Subject | Tools |
+|---|---|
+| **Primary maths** (25) | Ten frame, number bonds, abacus, hundred chart, times-table match, balance scale, fractions, decimal grid, geoboard, symmetry, area of a circle, cube builder, cube nets, triangle sides, area & perimeter, clock, thermometer, water displacement, pie chart, bar chart, slide puzzle, magic square, chickens & rabbits, meeting problems, sketch pad |
+| **Secondary & higher maths** (12) | Pythagoras (animated proof), triangle angles, circle theorem, ruler-and-compass constructions, algebraic identities, linear graphs, quadratics, unit circle & trig waves, heights & distances, solids, derivatives (secant → tangent), integrals (Riemann sums) |
+| **Physics** (7) | Projectile game, pendulum, force & motion, lenses & ray diagrams, Ohm’s law circuits, waves & sound (real tones), density |
+| **Chemistry** (6) | Periodic table (118 elements, Bohr model, electron configuration), atom builder, balancing equations, pH & titration, gas laws, states of matter |
+| **Technology & computers** (12) | Binary cards (decimal/hex/ASCII/RGB), logic gates & half adder, electronics bench (resistor colour code, LED resistor, capacitor charging), sorting algorithms with sound, binary search, coding robot (loops, 7 levels), how a web request travels (DNS → TCP → TLS → HTTP), IP & subnetting, password strength, cipher lab (Caesar, frequency analysis, Vigenère, XOR, SHA-256), spot-the-phishing game (fictional brands only), RSA |
+| **Learning skills** (9) | **Memory Doctor**: pick a problem and get Plan A → B → C, with evidence levels. Also an encyclopedia of 60+ study and memory methods from science and world traditions (plus common myths), memory match, forgetting curve & spaced repetition, memory palace, chunking & major system, peg system, Pomodoro + Leitner flashcards, Feynman technique |
+| **Biology & nature** (2) | Human body organs (beating heart, find-the-organ game, count your pulse), food chains (Sundarbans, pond, rice field) |
+| **Life skills & values** (2) | Good-choices story game (honesty, kindness, responsibility, online safety, environment), “Our 10 principles”, good-deed star chart. Money shop (shopping, giving change, savings jar) |
+
+Every tool has a *“what you’ll learn”* guide, hands-on play, a challenge mode, sound feedback and confetti.
+
+### Highlights
+- 🔊 **Sound & animation everywhere.** All sounds are synthesised in code (Web Audio), so there are no audio files.
+- 🌐 **Bilingual.** Bangla and English UI, with Bangla or English digits.
+- 📴 **Offline & installable.** It is a PWA, so it can be installed on PC, Android and iPhone. A single-file `khelaghor-offline.html` opens anywhere.
+- 🔒 **Privacy.** No ads, no accounts, no tracking, and nothing leaves the device ([privacy policy](privacy.html)).
+- 🧩 **No build step.** Plain HTML, CSS and JavaScript. Each tool is one file in `tools/<subject>/`.
+- 🚀 **Automatic versioning.** Every push to `main` bumps the version, updates the changelog, creates a GitHub Release and builds an Android APK.
+
+### Run locally
+No install needed: open `index.html` in a browser. On a phone, open `khelaghor-offline.html` (everything is inside one file).
+
+### Project structure
+```
+index.html            main page + list of tool scripts
+css/app.css           colours, fonts, layout
+js/core.js            subjects, home page, search, tool loader, helpers (U)
+js/sound.js           sound engine (synthesised)
+js/i18n-en.js         English descriptions
+js/update.js, sw.js   version check, auto-update, offline cache
+tools/<subject>/*.js  one file per tool (math, higher-math, physics, chemistry, tech, learn, bio, life)
+tools/_template.js    starter template for a new tool
+store/                store listing text, screenshots, feature graphic
+.github/workflows/    auto release + Android build
+```
+
+### Versioning & releases
+Commit messages decide the next version: `feat: …` → minor (1.4.0 → 1.5.0), `BREAKING` → major, anything else → patch. Add `[skip release]` to skip a release. Open apps show a *“new version available”* banner. See [CHANGELOG.md](CHANGELOG.md).
+
+### Publishing as an app
+Steps for Google Play, the App Store and the Microsoft Store are in [PUBLISHING.md](PUBLISHING.md). The steps are written in Bangla; the commands and file names are the same in any language.
+
+### Contributing
+New tools, translations (especially English text inside older tools via `U.t('বাংলা', 'English')`), bug fixes and ideas are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+### Licence
+[MIT](LICENSE). Free to use, modify and share. All designs, icons and sounds are original. The idea was inspired by Chinese primary-school “互动教具” (interactive teaching tool) mini-apps.
+
+---
+
+## 🇧🇩 বাংলা
+
+ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ৭৫টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
+
+👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
+
+### বিষয় ও টুলসমূহ (মোট ৭৫টি)
+
+#### প্রাথমিক গণিত (শ্রেণি ১–৬) — ২৫টি
 দশের ফ্রেম (十格阵), ভাঙা ও জোড়া (分与合), গণনা যন্ত্র (数学计数器), শতের ছক, গুণের জোড়া (乘法消消乐), দাঁড়িপাল্লা (有趣平衡), ভগ্নাংশ (认识分数), দশমিক ছক (小数分数), পেরেক বোর্ড (虚拟钉子板), প্রতিসাম্য (轴对称), বৃত্তের ক্ষেত্রফল (圆的面积), ঘনক সাজাও (搭积木), ঘনকের জাল (正方体展开), ত্রিভুজের বাহু (三角边关系), কার্পেট বিছাও (铺地毯), ঘড়ি (认识时间), থার্মোমিটার (虚拟温度计), পানির পরীক্ষা (盛水实验), পাই চার্ট (扇形统计图), ছক্কা ও দণ্ড লেখ, সংখ্যা সরানো ধাঁধা (数字华容道), জাদুর বর্গ (九宫格), মুরগি ও খরগোশ (鸡兔同笼), কখন দেখা হবে (相遇问题), আঁকার বোর্ড (小画板)
 
-### মাধ্যমিক ও উচ্চতর গণিত (শ্রেণি ৬–১২) — ১২টি
+#### মাধ্যমিক ও উচ্চতর গণিত (শ্রেণি ৬–১২) — ১২টি
 | বিভাগ | টুল |
 |---|---|
 | উপপাদ্য ও সম্পাদ্য | পিথাগোরাসের উপপাদ্য (চার ত্রিভুজ সরিয়ে প্রমাণ), ত্রিভুজের কোণের সমষ্টি ও বহিঃস্থ কোণ, বৃত্তের উপপাদ্য (কেন্দ্রস্থ = ২ × বৃত্তস্থ কোণ), কম্পাস-রুলারে সম্পাদ্য (লম্ব সমদ্বিখণ্ডক, কোণ সমদ্বিখণ্ডক, সমবাহু ত্রিভুজ, বিন্দু থেকে লম্ব) |
@@ -18,39 +96,39 @@
 | পরিমিতি | ঘনক, আয়তাকার ঘনবস্তু, বেলন, কোণক, গোলক, পিরামিডের আয়তন ও তল |
 | ক্যালকুলাস | অন্তরীকরণ (ছেদক → স্পর্শক, h → ০), যোগজীকরণ (রিম্যান যোগফল → নির্দিষ্ট যোগজ) |
 
-### পদার্থবিজ্ঞান — ৭টি
+#### পদার্থবিজ্ঞান — ৭টি
 প্রক্ষেপক গতি (লক্ষ্যভেদ খেলা), সরল দোলক, বল ও গতি (F = ma, ঘর্ষণ, v–t লেখ), লেন্স ও প্রতিবিম্ব (রশ্মি চিত্র), বিদ্যুৎ বর্তনী ও ওহমের সূত্র (শ্রেণি/সমান্তরাল), তরঙ্গ ও শব্দ (আসল সুর শোনা যায়), ভাসে না ডোবে (ঘনত্ব)
 
-### রসায়ন — ৬টি
+#### রসায়ন — ৬টি
 পর্যায় সারণি (১১৮টি মৌল, বাংলা নাম, ইলেকট্রন বিন্যাস, বোর মডেল), পরমাণু গড়ো (আয়ন, আইসোটোপ), সমীকরণ সমতা (১৪টি বিক্রিয়া), অম্ল-ক্ষার ও pH (প্রশমন/টাইট্রেশন লেখচিত্র), গ্যাসের সূত্র (PV = nRT, কণার অ্যানিমেশন), পদার্থের তিন অবস্থা (সুপ্ততাপ)
 
-### প্রযুক্তি ও কম্পিউটার — ১২টি
+#### প্রযুক্তি ও কম্পিউটার — ১২টি
 - **বাইনারি ও সংখ্যা পদ্ধতি:** বাইনারি কার্ড (দশমিক/হেক্স/অক্টাল, ASCII অক্ষর, RGB রং, দ্রুততার খেলা)
 - **লজিক গেট ও ইলেকট্রনিক্স:** লজিক গেট (AND/OR/NOT/NAND/NOR/XOR, সত্যক সারণি, হাফ অ্যাডার), ইলেকট্রনিক্স বেঞ্চ (রেজিস্টর কালার কোড, LED-এর রেজিস্টর হিসাব, ক্যাপাসিটর চার্জ-ডিসচার্জ)
 - **প্রোগ্রামিং ও অ্যালগরিদম:** সাজানোর দৌড় (বাবল/সিলেকশন/ইনসারশন/মার্জ/কুইক, শব্দসহ), অর্ধেক করে খোঁজো (বাইনারি সার্চ), কোডিং রোবট (কমান্ড ব্লক ও লুপ, ৭ লেভেল)
 - **নেটওয়ার্ক:** প্যাকেটের যাত্রা (DNS → TCP → TLS → HTTP, প্যাকেট হারানো), IP ঠিকানা ও সাবনেট (/CIDR, বাইনারি মাস্ক)
 - **সাইবার নিরাপত্তা:** পাসওয়ার্ড দুর্গ (এনট্রপি, ভাঙার সময়, পাসফ্রেজ জেনারেটর), গোপন সংকেত ল্যাব (সিজার চাকা, ফ্রিকোয়েন্সি দিয়ে কোড ভাঙা, ভিজেনের, XOR, SHA-256), ফাঁদ চেনো (ফিশিং — সব নাম কাল্পনিক), RSA তালা-চাবি
 
-### শেখার কৌশল — ৯টি
+#### শেখার কৌশল — ৯টি
 বিশ্বের শেখার কৌশল (৬০+ পদ্ধতির বিশ্বকোষ — অভিজ্ঞদের টিপ আর প্রচলিত ভুল ধারণাসহ: স্পেসড রিপিটিশন, অ্যাকটিভ রিকল, ফাইনম্যান, ইন্টারলিভিং, কর্নেল নোট, SQ3R… আর বৈদিক পাঠ, হিফজের সবক-সবকি-মানজিল, চীনা 熟读成诵, অস্ট্রেলীয় সংলাইন, লুবা লুকাসা, ইনকা কিপু, বাংলা নামতা-শুভঙ্করী), **মনে রাখার ডাক্তার** (১২টা সমস্যা, প্রতিটিতে প্ল্যান A → B → C, প্রমাণের মাত্রাসহ), **জোড়া মেলাও** কার্ড খেলা, ভুলে যাওয়ার বক্ররেখা, স্মৃতির প্রাসাদ, সংখ্যা মনে রাখো (চাঙ্কিং + বাংলা মেজর সিস্টেম), সংখ্যা-ছবি পেগ, পোমোডোরো ও লাইটনার বাক্স, ফাইনম্যান কৌশল
 
-### জীববিজ্ঞান ও প্রকৃতি — ২টি
+#### জীববিজ্ঞান ও প্রকৃতি — ২টি
 আমাদের শরীর (স্পন্দিত হৃৎপিণ্ড, অঙ্গ খোঁজার খেলা, নিজের নাড়ি গোনা), খাদ্যশৃঙ্খল (সুন্দরবন, পুকুর, ধানখেত — শক্তির প্রবাহ, একটা প্রাণী হারালে কী হয়)
 
-### জীবন ও নৈতিকতা — ২টি
+#### জীবন ও নৈতিকতা — ২টি
 ভালো সিদ্ধান্তের খেলা (১২টা গল্প: সততা, দয়া, দায়িত্ব, সম্মান, সাহস, অনলাইন নিরাপত্তা, পরিবেশ; “আমাদের ১০ নীতি”; রোজকার ভালো কাজের তারকা), টাকার দোকান (কেনাকাটা, ভাংতি ফেরত, সঞ্চয়ের বয়াম)
 
 **দুই ভাষা:** ওপরের **EN / বাং** বোতামে পুরো হোম, বিষয়, টুলের নাম-বিবরণ, সংখ্যা আর নতুন টুলগুলো ইংরেজিতে বদলায়। (পুরোনো কিছু টুলের ভেতরের লেখা এখনও বাংলায় — অনুবাদে সাহায্য করতে টুলে `U.t('বাংলা', 'English')` ব্যবহার করো।)
 
 প্রতিটি টুলে আছে: “কী শিখবে” নির্দেশনা, হাতে-কলমে খেলা, প্রশ্ন/চ্যালেঞ্জ মোড, সঠিক-ভুলের সাউন্ড ও কনফেটি। বিষয়, বিভাগ আর শ্রেণি (১–৫, ৬–৮, ৯–১০, ১১–১২, বিশ্ববিদ্যালয়+) দিয়ে খোঁজা যায়, প্রিয় টুল তারকা দিয়ে রাখা যায়। চওড়া জিনিস (যেমন পর্যায় সারণি) ফোনে আঙুল দিয়ে ডানে-বাঁয়ে টেনে বা ◀ ▶ বোতামে সরানো যায় (`U.scroller`)।
 
-## চালানো
+### চালানো
 
 কোনো ইনস্টল বা বিল্ড লাগে না। `index.html` ব্রাউজারে খুললেই চলবে — ইন্টারনেট ছাড়াও (শুধু ফন্ট অনলাইনে আসে)।
 
 সব সাউন্ড কোডে তৈরি (`js/sound.js`), কোনো অডিও ফাইল নেই। “🗣️” বোতামে কণ্ঠে বলা চালু/বন্ধ — ডিভাইসে বাংলা ভয়েস থাকলে সংখ্যা পড়ে শোনায়।
 
-## GitHub-এ তোলা ও ফ্রি ওয়েবসাইট
+### GitHub-এ তোলা ও ফ্রি ওয়েবসাইট
 
 1. GitHub-এ নতুন **Public** রিপোজিটরি বানাও, যেমন `khelaghor`।
 2. **Add file → Upload files** — এই ফোল্ডারের সব ফাইল ও ফোল্ডার টেনে দাও → **Commit changes**।
@@ -65,7 +143,7 @@ git remote add origin https://github.com/<username>/khelaghor.git
 git push -u origin main
 ```
 
-## ফাইল কাঠামো
+### ফাইল কাঠামো
 
 ```
 index.html        মূল পেজ + টুলের তালিকা (<script> লাইন)
@@ -86,7 +164,7 @@ tools/_template.js  নতুন টুল বানানোর নমুনা
 
 
 
-## ফোনে বা কম্পিউটারে ইন্টারনেট ছাড়া খোলা
+### ফোনে বা কম্পিউটারে ইন্টারনেট ছাড়া খোলা
 
 zip খুলে `index.html` চাপলে অনেক ফোন (Android-এর ফাইল ম্যানেজার → Chrome) শুধু ওই একটা ফাইল পড়ে, পাশের `css/` আর `js/` ফোল্ডার নয় — তখন শুধু সাদা-কালো লেখা দেখায়। তাই সরাসরি খোলার জন্য **`khelaghor-offline.html`** ফাইলটা খোলো — এতে সব ডিজাইন আর খেলা এক ফাইলের ভেতরে ভরা, যেকোনো জায়গা থেকে খুললেই পুরোটা চলে। প্রতিটি GitHub Release-এও এই ফাইলটা থাকে।
 
@@ -94,14 +172,14 @@ zip খুলে `index.html` চাপলে অনেক ফোন (Android-�
 (এডিট সবসময় আসল ফাইলগুলোতে করো — `index.html`, `css/`, `js/`, `tools/` — অফলাইন ফাইলটা নিজে থেকে তৈরি হয়।)
 
 
-## অ্যাপ হিসেবে ইনস্টল ও স্টোরে প্রকাশ
+### অ্যাপ হিসেবে ইনস্টল ও স্টোরে প্রকাশ
 
 - **পিসি, অ্যান্ড্রয়েড, আইফোন** — তিনটাতেই সাইট খুলে “Install / Add to Home Screen” করলে অ্যাপের মতো চলে (manifest, আইকন, অফলাইন সাপোর্ট আছে)।
 - **Google Play / App Store**-এ দেওয়ার ধাপ, খরচ আর সেটিং: [PUBLISHING.md](PUBLISHING.md)। স্টোরের নাম-বিবরণ ও স্ক্রিনশট: `store/` ফোল্ডার।
 - Capacitor কনফিগ (`capacitor.config.json`, `package.json`) আর `.github/workflows/android.yml` দিয়ে প্রতিটি রিলিজে নিজে থেকে অ্যান্ড্রয়েড APK/AAB তৈরি হয়।
 - গোপনীয়তা: [privacy.html](privacy.html) · আচরণবিধি: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
-## ভার্সন ও অটো-আপডেট
+### ভার্সন ও অটো-আপডেট
 
 - বর্তমান ভার্সন থাকে `version.json`-এ, সব পরিবর্তনের তালিকা `CHANGELOG.md`-এ। অ্যাপের নিচে বাঁ কোণে ভার্সন দেখা যায় (চাপলে “কী নতুন”)।
 - `main` ব্রাঞ্চে নতুন কিছু গেলেই GitHub Actions (`.github/workflows/release.yml`) নিজে থেকে:
@@ -117,10 +195,10 @@ git commit -m "feat: স্ট্যাক ও কিউ খেলা যোগ"
 git commit -m "fix: ঘড়ির কাঁটা ঠিক করা"         # 1.4.0 → 1.4.1
 ```
 
-## অবদান রাখো
+### অবদান রাখো
 
 নতুন টুল, অনুবাদ, ভুল সংশোধন — সব স্বাগত। প্রতিটি টুল আলাদা ফাইলে, তাই কারো কাজ অন্যের সাথে সংঘর্ষ করে না। শুরু করতে পড়ো [CONTRIBUTING.md](CONTRIBUTING.md) — সেখানে এখনো বানানো বাকি এমন অনেক টুলের ধারণার তালিকাও আছে — জীববিজ্ঞান, ভূগোল, আইসিটির মতো নতুন বিষয়ও যোগ করা যায়।
 
-## লাইসেন্স
+### লাইসেন্স
 
 [MIT](LICENSE) — ব্যবহার, পরিবর্তন, বিতরণ সবই উন্মুক্ত।

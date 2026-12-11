@@ -1,4 +1,4 @@
-# পরিবর্তনের তালিকা (Changelog)
+# পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
 ## v1.4.0 — 2026-12-09
 - বাংলা ⇄ English ভাষা বদল

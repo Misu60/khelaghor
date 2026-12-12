@@ -18,15 +18,15 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **84 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **98 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
-### What’s inside (84 tools)
+### What’s inside (98 tools)
 
 | Subject | Tools |
 |---|---|
-| **Primary maths** (25) | Ten frame, number bonds, abacus, hundred chart, times-table match, balance scale, fractions, decimal grid, geoboard, symmetry, area of a circle, cube builder, cube nets, triangle sides, area & perimeter, clock, thermometer, water displacement, pie chart, bar chart, slide puzzle, magic square, chickens & rabbits, meeting problems, sketch pad |
+| **Primary maths** (38) | **New in v1.6:** weigh the elephant (Cao Chong’s boat), clock-reading challenge (6 levels incl. 24-hour & elapsed time), set-square angles, protractor & angle types, column arithmetic with carrying/borrowing, unit conversion (length, mass, volume, time, taka), tree-planting problems, Make 24, find the fake coin (balance logic), sudoku (fruit 4×4 to 9×9), nonogram pixel art, Tower of Hanoi (recursion), probability lab (coin, die, spinner, two dice). Also: Ten frame, number bonds, abacus, hundred chart, times-table match, balance scale, fractions, decimal grid, geoboard, symmetry, area of a circle, cube builder, cube nets, triangle sides, area & perimeter, clock, thermometer, water displacement, pie chart, bar chart, slide puzzle, magic square, chickens & rabbits, meeting problems, sketch pad |
 | **Secondary & higher maths** (12) | Pythagoras (animated proof), triangle angles, circle theorem, ruler-and-compass constructions, algebraic identities, linear graphs, quadratics, unit circle & trig waves, heights & distances, solids, derivatives (secant → tangent), integrals (Riemann sums) |
 | **Physics** (7) | Projectile game, pendulum, force & motion, lenses & ray diagrams, Ohm’s law circuits, waves & sound (real tones), density |
 | **Chemistry** (6) | Periodic table (118 elements, Bohr model, electron configuration), atom builder, balancing equations, pH & titration, gas laws, states of matter |
@@ -34,7 +34,7 @@
 | **Learning skills** (9) | **Memory Doctor**: pick a problem and get Plan A → B → C, with evidence levels. Also an encyclopedia of 60+ study and memory methods from science and world traditions (plus common myths), memory match, forgetting curve & spaced repetition, memory palace, chunking & major system, peg system, Pomodoro + Leitner flashcards, Feynman technique |
 | **Biology & nature** (2) | Human body organs (beating heart, find-the-organ game, count your pulse), food chains (Sundarbans, pond, rice field) |
 | **Renewable energy** (3) | Solar panel angle (sun path by month and hour, best tilt), wind turbine (P = ½ρAv³), electricity-bill detective (units, savings challenge) |
-| **Languages** (2) | Bangla sandhi factory (join and split), English phonics (ABC, word building, word families) |
+| **Languages** (3) | Bangla proverbs (meaning, completion, English equivalents), Bangla sandhi factory (join and split), English phonics (ABC, word building, word families) |
 | **My Bangladesh** (1) | History timeline (1947–2022), eight divisions, national symbols & heritage quiz |
 | **Life skills & values** (3) | Good-choices story game (honesty, kindness, responsibility, online safety, environment), “Our 10 principles”, good-deed star chart. Money shop (shopping, giving change, savings jar). Stay safe: first aid, disasters (cyclone, flood, earthquake, fire, lightning), road safety, emergency number 999 |
 
@@ -83,13 +83,15 @@ New tools, translations (especially English text inside older tools via `U.t('�
 
 ## 🇧🇩 বাংলা
 
-ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ৮৪টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
+ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ৯৮টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
 
-### বিষয় ও টুলসমূহ (মোট ৮৪টি)
+### বিষয় ও টুলসমূহ (মোট ৯৮টি)
 
-#### প্রাথমিক গণিত (শ্রেণি ১–৬) — ২৫টি
+#### প্রাথমিক গণিত (শ্রেণি ১–৬) — ৩৮টি
+**নতুন (v1.6):** হাতির ওজন মাপো (曹冲称象), ঘড়ি পড়ার চ্যালেঞ্জ (৬ লেভেল, ২৪ ঘণ্টা ও কত সময় গেল), সেট স্কয়ারের কোণ (三角尺), চাঁদা দিয়ে কোণ মাপো, খাতার অঙ্ক — হাতে রাখা ও ধার (竖式), একক রূপান্তর, গাছ লাগানোর অঙ্ক (植树问题), ২৪-এর খেলা (24点), নকল মুদ্রা খোঁজো (找次品), সুডোকু (数独), লুকানো পিক্সেল ছবি (数织), হ্যানয়ের টাওয়ার (汉诺塔), সম্ভাবনার পরীক্ষা (概率实验)। ভাষায় নতুন: প্রবাদ-প্রবচন।
+
 দশের ফ্রেম (十格阵), ভাঙা ও জোড়া (分与合), গণনা যন্ত্র (数学计数器), শতের ছক, গুণের জোড়া (乘法消消乐), দাঁড়িপাল্লা (有趣平衡), ভগ্নাংশ (认识分数), দশমিক ছক (小数分数), পেরেক বোর্ড (虚拟钉子板), প্রতিসাম্য (轴对称), বৃত্তের ক্ষেত্রফল (圆的面积), ঘনক সাজাও (搭积木), ঘনকের জাল (正方体展开), ত্রিভুজের বাহু (三角边关系), কার্পেট বিছাও (铺地毯), ঘড়ি (认识时间), থার্মোমিটার (虚拟温度计), পানির পরীক্ষা (盛水实验), পাই চার্ট (扇形统计图), ছক্কা ও দণ্ড লেখ, সংখ্যা সরানো ধাঁধা (数字华容道), জাদুর বর্গ (九宫格), মুরগি ও খরগোশ (鸡兔同笼), কখন দেখা হবে (相遇问题), আঁকার বোর্ড (小画板)
 
 #### মাধ্যমিক ও উচ্চতর গণিত (শ্রেণি ৬–১২) — ১২টি

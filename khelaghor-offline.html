@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.6.0">
+<meta name="app-version" content="1.7.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e8590c">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -161,6 +161,21 @@ body.proj #stage{zoom:1.3}body.proj .help{font-size:1.25em}body.proj .tTitle b{f
 .colmath{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;color:#1d2340;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background-image:repeating-linear-gradient(#fff 0 47px,#e7f5ff 47px 48px)}
 .cmRow{display:flex;justify-content:flex-end}.cmRow span{width:1.1em;text-align:center;display:inline-block;min-height:1.3em}.cmRow .cmC{font-size:15px;color:#e03131;min-height:1em}
 .cmRow .hl{background:#fff3bf;border-radius:6px}.cmRow .ans{color:#2f9e44}.cmLine{border-top:3px solid #1d2340;margin:4px 0}
+/* v1.7 — আরও নতুন খেলা */
+.sieve{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:520px;margin:10px auto}
+.sieve button{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:800;font-size:clamp(11px,3.4vw,16px);padding:0;cursor:pointer;position:relative;font-family:inherit}
+.sieve button.pr{background:#d3f9d8;border:3px solid #2f9e44;border-radius:50%;color:#1d2340}
+.sieve button.x{opacity:.45;background:linear-gradient(135deg,transparent 45%,var(--xc,#868e96) 45% 55%,transparent 55%),var(--bg)}
+.pvt{border-collapse:collapse;margin:10px auto;font-variant-numeric:tabular-nums}.pvt th{font-size:11px;padding:4px;color:var(--mute);border:1px solid var(--line);min-width:40px}.pvt td{font-size:24px;font-weight:900;text-align:center;padding:6px;border:1px solid var(--line)}
+.ckd{display:inline-flex;flex-direction:column;align-items:center;min-width:26px;padding:4px 2px;border:2px solid var(--line);border-radius:8px;font-size:22px;font-weight:900;background:var(--bg)}.ckd small{font-size:10px;color:var(--mute)}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0}.calg b{font-size:12px;color:var(--mute)}
+.calg button{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;padding:0}.calg button.fri{color:#e03131}.calg button.on{background:#0ca678;color:#fff;border-color:#0ca678}
+.fmT{border-collapse:collapse;width:100%}.fmT th,.fmT td{border:1px solid var(--line);padding:6px;text-align:center;font-size:18px;font-weight:800}.fmT th{font-size:14px;color:var(--mute)}
+.nimLine{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0}.nimLine span{min-width:30px;padding:4px 2px;text-align:center;border-radius:8px;border:1px solid var(--line);font-weight:800;font-size:14px}
+.duel{display:flex;flex-direction:column;gap:8px;min-height:68vh}.duel .half{flex:1;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:#e7f5ff}.duel .half.top{transform:rotate(180deg);background:#fff0f0}
+.duel .dq{font-size:clamp(28px,8vw,44px);font-weight:900;text-align:center;color:#1d2340}.duel .dopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duel .dopts button{font-size:28px;font-weight:900;padding:14px 0;border-radius:14px;border:3px solid #fff;background:#fff;color:#1d2340;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 rgba(0,0,0,.12)}.duel .dopts button.ok{background:#2f9e44;color:#fff}.duel .dopts button.no{background:#e03131;color:#fff}
+.duel .mid{text-align:center;font-weight:900;font-size:18px}
 
 </style>
 </head>
@@ -2470,6 +2485,7 @@ Lab.register({
 
 
 
+
 <!-- tech -->
 <script>/* tools/tech/binary-search.js */
 // বাইনারি সার্চ — অর্ধেক অর্ধেক করে খোঁজা: ১০০০-এর মধ্যে ১০ বারে!
@@ -4035,6 +4051,266 @@ Lab.register({
 </script>
 
 <!-- fun -->
+<script>/* tools/fun/area-derivation.js */
+// ক্ষেত্রফলের সূত্র কেটে-জুড়ে (割补法 / 梯形割补 / 多边形面积)
+Lab.register({
+  id: 'area-derivation', order: 32, name: 'কেটে-জুড়ে ক্ষেত্রফলের সূত্র', en: 'Cut & move: area formulas', zh: '割补法求面积', cat: 'geometry', grades: [4, 5, 6, 7],
+  desc: 'সামান্তরিক→আয়ত, ত্রিভুজ→অর্ধেক, ট্রাপিজিয়াম→(a+b)÷২', descEn: 'Parallelogram→rectangle, triangle→half, trapezium→(a+b)÷2',
+  icon: '<svg viewBox="0 0 64 64"><path d="M16 50L26 14h34L50 50z" fill="#a5d8ff" stroke="#1c7ed6" stroke-width="2"/><path d="M16 50L26 14v36z" fill="#ffc078" stroke="#e8590c" stroke-width="2"/><path d="M26 14v36" stroke="#e03131" stroke-width="2" stroke-dasharray="3 2"/></svg>',
+  help: '<p><b>কী শিখবে:</b> সূত্র মুখস্থ না করে বোঝা — নতুন আকারকে কেটে বা জোড়া দিয়ে চেনা আকার (আয়ত) বানানো। চীনা গণিতে এর নাম 出入相补 (কেটে বসানো), প্রায় ২০০০ বছর পুরোনো।</p><ul><li><b>সামান্তরিক:</b> এক পাশের ত্রিভুজ কেটে অন্য পাশে বসাও → আয়ত। ক্ষেত্রফল = ভূমি × উচ্চতা।</li><li><b>ত্রিভুজ:</b> হুবহু আরেকটা ত্রিভুজ উল্টে জুড়লে সামান্তরিক → ত্রিভুজ = ½ × ভূমি × উচ্চতা।</li><li><b>ট্রাপিজিয়াম:</b> আরেকটা উল্টে জুড়লে ভূমি (a + b)-এর সামান্তরিক → ক্ষেত্রফল = ½ × (a + b) × h।</li><li>স্লাইডার টেনে অ্যানিমেশন ধীরে দেখো।</li></ul>',
+  helpEn: '<p>Understand formulas instead of memorising: cut or join shapes to make a rectangle. Chinese maths called this “out-in complement” about 2000 years ago.</p><ul><li><b>Parallelogram:</b> cut a triangle off one side, move it to the other → rectangle. Area = base × height.</li><li><b>Triangle:</b> join an identical copy upside-down → parallelogram, so triangle = ½ × base × height.</li><li><b>Trapezium:</b> join a flipped copy → parallelogram with base (a + b). Area = ½ (a + b) h.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let shp = 'para', k = 0, raf;
+    root.innerHTML = '<div id="adM"></div><svg class="fig" viewBox="0 0 640 300" id="ad" style="max-width:720px"></svg><div class="row" id="adS"></div><div class="box formula" id="adO" style="text-align:center"></div><div class="row" id="adB"></div>';
+    const svg = root.querySelector('#ad'), poly = (p, f, s, extra = '') => `<path d="M${p.map(q => q.join(' ')).join('L')}z" fill="${f}" stroke="${s}" stroke-width="3" ${extra}/>`;
+    const lerp = (a, b) => a + (b - a) * k;
+    root.querySelector('#adM').append(U.seg([['para', t('সামান্তরিক', 'Parallelogram')], ['tri', t('ত্রিভুজ', 'Triangle')], ['trap', t('ট্রাপিজিয়াম', 'Trapezium')]], 'para', v => { shp = v; k = 0; sl.set(0); draw(); }));
+    function draw() {
+      let h = '', f = '';
+      if (shp === 'para') {
+        const x0 = 120, y0 = 240, b = 300, hh = 160, s = 90;
+        h += poly([[x0 + s, y0 - hh], [x0 + b, y0 - hh], [x0 + b, y0], [x0 + s, y0]], '#a5d8ff', '#1c7ed6');
+        const dx = lerp(0, b); h += poly([[x0 + dx, y0], [x0 + s + dx, y0 - hh], [x0 + s + dx, y0]], '#ffc078', '#e8590c');
+        h += `<path d="M${x0 + s} ${y0 - hh}V${y0}" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4"/><text x="${x0 + b / 2 + s / 2}" y="${y0 + 28}" text-anchor="middle" font-weight="800">${t('ভূমি', 'base')} b</text><text x="${x0 + s - 10}" y="${y0 - hh / 2}" text-anchor="end" font-weight="800" fill="#e03131">h</text>`;
+        f = k > .98 ? t('আয়ত হয়ে গেল! ক্ষেত্রফল = ভূমি × উচ্চতা = b × h', 'A rectangle! Area = base × height = b × h') : t('কমলা ত্রিভুজটা কেটে ডান পাশে সরাও…', 'Slide the orange triangle to the right…');
+      } else if (shp === 'tri') {
+        const A = [140, 250], B = [380, 250], C = [220, 80];
+        h += poly([A, B, C], '#a5d8ff', '#1c7ed6');
+        // কপি: B কেন্দ্রিক... ১৮০° ঘোরানো, BC-এর মধ্যবিন্দু ঘিরে
+        const mx = (B[0] + C[0]) / 2, my = (B[1] + C[1]) / 2, rot = p => [2 * mx - p[0], 2 * my - p[1]], ang = lerp(180, 0);
+        const cp = [A, B, C].map(rot), off = lerp(160, 0);
+        h += `<g transform="translate(${off} 0) rotate(${ang} ${mx} ${my})">${poly([A, B, C].map(p => [p[0], p[1]]).map(rot).map(p => p), '#ffc078', '#e8590c', 'opacity=".9"')}</g>`; void cp;
+        h += `<path d="M${C[0]} ${C[1]}V250" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4"/><text x="260" y="278" text-anchor="middle" font-weight="800">b</text><text x="${C[0] - 8}" y="170" text-anchor="end" font-weight="800" fill="#e03131">h</text>`;
+        f = k > .98 ? t('দুটো ত্রিভুজে একটা সামান্তরিক (b × h) → একটা ত্রিভুজ = ½ × b × h', 'Two triangles make a parallelogram (b × h) → one triangle = ½ × b × h') : t('একই রকম আরেকটা ত্রিভুজ উল্টে জুড়ে দাও…', 'Join an identical triangle, flipped…');
+      } else {
+        const A = [100, 250], B = [300, 250], C = [250, 110], D = [150, 110];
+        h += poly([A, B, C, D], '#a5d8ff', '#1c7ed6');
+        const mx = (B[0] + C[0]) / 2, my = (B[1] + C[1]) / 2, rot = p => [2 * mx - p[0], 2 * my - p[1]];
+        h += `<g transform="translate(${lerp(180, 0)} ${lerp(-20, 0)}) rotate(${lerp(-180, 0)} ${mx} ${my})">${poly([A, B, C, D].map(rot), '#ffc078', '#e8590c', 'opacity=".9"')}</g>`;
+        h += `<text x="200" y="278" text-anchor="middle" font-weight="800">a</text><text x="200" y="100" text-anchor="middle" font-weight="800">b</text>`;
+        if (k > .98) h += `<text x="250" y="296" text-anchor="middle" font-weight="800" fill="#e8590c">a + b</text>`;
+        f = k > .98 ? t('ভূমি (a + b), উচ্চতা h-এর সামান্তরিক → ট্রাপিজিয়াম = ½ × (a + b) × h', 'Parallelogram with base (a + b) → trapezium = ½ (a + b) h') : t('আরেকটা ট্রাপিজিয়াম উল্টে জুড়ে দাও…', 'Join a flipped copy…');
+      }
+      svg.innerHTML = h; root.querySelector('#adO').innerHTML = f;
+    }
+    const sl = U.slider(t('ধাপ', 'Step'), 0, 100, 0, 1, v => { k = v / 100; draw(); });
+    root.querySelector('#adS').append(sl);
+    root.querySelector('#adB').append(U.btn(t('▶ দেখাও', '▶ Show me'), () => { cancelAnimationFrame(raf); k = 0; Snd.play('whoosh'); const t0 = performance.now(); const step = now => { if (!svg.isConnected) return; k = Math.min(1, (now - t0) / 1600); sl.set(Math.round(k * 100)); draw(); if (k < 1) raf = requestAnimationFrame(step); else Snd.play('magic'); }; raf = requestAnimationFrame(step); }, 'pri'));
+    draw();
+  }
+});
+
+</script>
+<script>/* tools/fun/bar-model.js */
+// দণ্ড মডেলে গল্পের অঙ্ক (和差问题 / 和倍问题 / 差倍问题)
+Lab.register({
+  id: 'bar-model', order: 75, name: 'দণ্ড এঁকে গল্পের অঙ্ক', en: 'Bar-model word problems', zh: '和差·和倍·差倍问题', cat: 'problem', grades: [3, 4, 5, 6, 7],
+  desc: 'যোগফল-পার্থক্য, যোগফল-গুণ, পার্থক্য-গুণের অঙ্ক ছবি এঁকে', descEn: 'Sum–difference and multiple problems, solved by drawing bars',
+  icon: '<svg viewBox="0 0 64 64"><rect x="6" y="14" width="36" height="12" fill="#74c0fc" stroke="#1c7ed6" stroke-width="2"/><rect x="6" y="34" width="36" height="12" fill="#ffc078" stroke="#e8590c" stroke-width="2"/><rect x="42" y="34" width="16" height="12" fill="#ffe8cc" stroke="#e8590c" stroke-width="2" stroke-dasharray="3 2"/><path d="M60 14v32" stroke="#e03131" stroke-width="2"/></svg>',
+  help: '<p><b>কী শিখবে:</b> গল্পের অঙ্ককে ছবিতে (দণ্ড/বার) আঁকলে সমাধান চোখে দেখা যায়। সিঙ্গাপুর আর চীনের স্কুলে এটা খুব জনপ্রিয়।</p><ul><li><b>যোগফল ও পার্থক্য:</b> বড় = (যোগফল + পার্থক্য) ÷ ২, ছোট = (যোগফল − পার্থক্য) ÷ ২।</li><li><b>যোগফল ও গুণ:</b> বড়টা ছোটর n গুণ হলে মোট (n + ১) ভাগ। এক ভাগ = যোগফল ÷ (n + ১)।</li><li><b>পার্থক্য ও গুণ:</b> পার্থক্য = (n − ১) ভাগ। এক ভাগ = পার্থক্য ÷ (n − ১)।</li><li>“ধাপে ধাপে দেখাও” চাপলে দণ্ড নড়ে নড়ে সমাধান দেখাবে।</li></ul>',
+  helpEn: '<p>Draw the story as bars and the solution becomes visible — very popular in Singapore and Chinese schools.</p><ul><li><b>Sum & difference:</b> bigger = (sum + diff) ÷ 2, smaller = (sum − diff) ÷ 2.</li><li><b>Sum & multiple:</b> if the bigger is n times the smaller, the total is (n + 1) units; one unit = sum ÷ (n + 1).</li><li><b>Difference & multiple:</b> the difference is (n − 1) units; one unit = diff ÷ (n − 1).</li><li>“Show step by step” animates the bars.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let ty = 'sd', S, Dd, n, small, big, stp = 0;
+    root.innerHTML = '<div id="bmT"></div><div class="box" id="bmQ" style="font-size:19px"></div><svg class="fig" viewBox="0 0 640 220" id="bm" style="max-width:720px"></svg><div class="box" id="bmE" style="font-size:17px;min-height:30px"></div><div id="bmA"></div><div class="row" id="bmB"></div>';
+    const svg = root.querySelector('#bm');
+    root.querySelector('#bmT').append(U.seg([['sd', t('যোগফল ও পার্থক্য', 'Sum & difference')], ['sm', t('যোগফল ও গুণ', 'Sum & multiple')], ['dm', t('পার্থক্য ও গুণ', 'Difference & multiple')]], 'sd', v => { ty = v; newQ(); }));
+    const who = () => U.lang === 'en' ? ['Rina', 'Tanim'] : ['রিনা', 'তানিম'];
+    function newQ() {
+      stp = 0; const [a, b] = who();
+      if (ty === 'sd') { small = U.rand(5, 40); big = small + U.rand(2, 20); S = small + big; Dd = big - small; root.querySelector('#bmQ').innerHTML = t(`${a} আর ${b}-এর কাছে মোট <b>${U.bn(S)}</b>টা মার্বেল। ${b}-এর কাছে ${a}-এর চেয়ে <b>${U.bn(Dd)}</b>টা বেশি। কার কাছে কতগুলো?`, `${a} and ${b} have <b>${S}</b> marbles together. ${b} has <b>${Dd}</b> more than ${a}. How many each?`); }
+      else if (ty === 'sm') { n = U.rand(2, 5); small = U.rand(3, 20); big = small * n; S = small + big; root.querySelector('#bmQ').innerHTML = t(`দুটো ঝুড়িতে মোট <b>${U.bn(S)}</b>টা আম। বড় ঝুড়িতে ছোটটার <b>${U.bn(n)} গুণ</b>। প্রতিটায় কয়টা?`, `Two baskets hold <b>${S}</b> mangoes. The big one has <b>${n} times</b> the small one. How many in each?`); }
+      else { n = U.rand(2, 5); small = U.rand(3, 20); big = small * n; Dd = big - small; root.querySelector('#bmQ').innerHTML = t(`বাবার বয়স ছেলের বয়সের <b>${U.bn(n)} গুণ</b>, আর বাবা ছেলের চেয়ে <b>${U.bn(Dd)}</b> বছর বড়। ছেলের বয়স কত?`, `Father is <b>${n} times</b> his son’s age and <b>${Dd}</b> years older. How old is the son?`); }
+      draw(); ask(); Snd.play('whoosh');
+    }
+    function draw() {
+      const tot = ty === 'sd' ? S : ty === 'sm' ? S : big, sc = 520 / Math.max(big, tot * (ty === 'dm' ? 1 : .8)), x0 = 90, y1 = 50, y2 = 120, h = 40, [a, b] = who();
+      let g = `<text x="10" y="${y1 + 27}" font-weight="800">${ty === 'dm' ? t('ছেলে', 'Son') : ty === 'sm' ? t('ছোট', 'Small') : a}</text><text x="10" y="${y2 + 27}" font-weight="800">${ty === 'dm' ? t('বাবা', 'Father') : ty === 'sm' ? t('বড়', 'Big') : b}</text>`;
+      if (ty === 'sd') {
+        const ws = small * sc, wd = Dd * sc;
+        g += `<rect x="${x0}" y="${y1}" width="${ws}" height="${h}" fill="#74c0fc" stroke="#1c7ed6" stroke-width="2"/><rect x="${x0}" y="${y2}" width="${ws}" height="${h}" fill="#ffc078" stroke="#e8590c" stroke-width="2"/><rect x="${x0 + ws}" y="${y2}" width="${wd}" height="${h}" fill="${stp >= 1 ? '#fff' : '#ffe8cc'}" stroke="#e8590c" stroke-width="2" stroke-dasharray="${stp >= 1 ? '6 4' : '0'}"/><text x="${x0 + ws + wd / 2}" y="${y2 + 26}" text-anchor="middle" font-weight="800" fill="#e8590c">${U.bn(Dd)}</text>`;
+        g += `<path d="M${x0 + ws + wd + 14} ${y1}V${y2 + h}" stroke="#e03131" stroke-width="3"/><text x="${x0 + ws + wd + 22}" y="${(y1 + y2 + h) / 2 + 6}" font-weight="800" fill="#e03131">${U.bn(S)}</text>`;
+        if (stp >= 2) g += `<text x="${x0 + ws / 2}" y="${y1 + 26}" text-anchor="middle" font-weight="900" font-size="20">${U.bn(small)}</text><text x="${x0 + ws / 2}" y="${y2 + 26}" text-anchor="middle" font-weight="900" font-size="20">${U.bn(small)}</text>`;
+      } else {
+        const u = small * sc, k = n;
+        g += `<rect x="${x0}" y="${y1}" width="${u}" height="${h}" fill="#74c0fc" stroke="#1c7ed6" stroke-width="2"/>`;
+        for (let i = 0; i < k; i++) g += `<rect x="${x0 + i * u}" y="${y2}" width="${u}" height="${h}" fill="${ty === 'dm' && i > 0 && stp >= 1 ? '#ffd8a8' : '#ffc078'}" stroke="#e8590c" stroke-width="2"/>`;
+        if (stp >= 2) { for (let i = 0; i < k; i++) g += `<text x="${x0 + i * u + u / 2}" y="${y2 + 26}" text-anchor="middle" font-weight="900">${U.bn(small)}</text>`; g += `<text x="${x0 + u / 2}" y="${y1 + 26}" text-anchor="middle" font-weight="900">${U.bn(small)}</text>`; }
+        if (ty === 'sm') g += `<path d="M${x0 + k * u + 14} ${y1}V${y2 + h}" stroke="#e03131" stroke-width="3"/><text x="${x0 + k * u + 22}" y="${(y1 + y2 + h) / 2 + 6}" font-weight="800" fill="#e03131">${U.bn(S)}</text>`;
+        else g += `<path d="M${x0 + u} ${y2 + h + 12}H${x0 + k * u}" stroke="#e03131" stroke-width="3"/><text x="${x0 + (k + 1) * u / 2}" y="${y2 + h + 32}" text-anchor="middle" font-weight="800" fill="#e03131">${t('পার্থক্য', 'difference')} ${U.bn(Dd)}</text>`;
+      }
+      svg.innerHTML = `<g font-size="20">${g}</g>`;
+      const E = root.querySelector('#bmE');
+      E.innerHTML = stp === 0 ? '' : ty === 'sd' ? (stp === 1 ? t(`বাড়তি ${U.bn(Dd)} সরিয়ে দিলে দুটো দণ্ড সমান: ${U.bn(S)} − ${U.bn(Dd)} = ${U.bn(S - Dd)}`, `Remove the extra ${Dd}: both bars equal, ${S} − ${Dd} = ${S - Dd}`) : t(`ছোট = ${U.bn(S - Dd)} ÷ ২ = ${U.bn(small)}, বড় = ${U.bn(small)} + ${U.bn(Dd)} = ${U.bn(big)}`, `Small = ${S - Dd} ÷ 2 = ${small}, big = ${small} + ${Dd} = ${big}`))
+        : ty === 'sm' ? (stp === 1 ? t(`মোট ভাগ = ১ + ${U.bn(n)} = ${U.bn(n + 1)}টা সমান ভাগ`, `Total units = 1 + ${n} = ${n + 1}`) : t(`এক ভাগ = ${U.bn(S)} ÷ ${U.bn(n + 1)} = ${U.bn(small)} → ছোট ${U.bn(small)}, বড় ${U.bn(big)}`, `One unit = ${S} ÷ ${n + 1} = ${small} → small ${small}, big ${big}`))
+        : (stp === 1 ? t(`পার্থক্য = ${U.bn(n)} − ১ = ${U.bn(n - 1)} ভাগ`, `Difference = ${n} − 1 = ${n - 1} units`) : t(`এক ভাগ = ${U.bn(Dd)} ÷ ${U.bn(n - 1)} = ${U.bn(small)} → ছেলে ${U.bn(small)} বছর, বাবা ${U.bn(big)} বছর`, `One unit = ${Dd} ÷ ${n - 1} = ${small} → son ${small}, father ${big}`));
+    }
+    function ask() { const A = root.querySelector('#bmA'); A.innerHTML = ''; U.ask(A, ty === 'dm' ? t('ছেলের বয়স:', 'Son’s age:') : ty === 'sm' ? t('ছোট ঝুড়িতে:', 'Small basket:') : who()[0] + ':', small, () => { stp = 2; draw(); U.win(); }); }
+    root.querySelector('#bmB').append(U.btn(t('ধাপে ধাপে দেখাও', 'Show step by step'), () => { stp = Math.min(2, stp + 1); Snd.play('magic'); draw(); }), U.btn(t('নতুন অঙ্ক', 'New problem'), newQ, 'pri'));
+    newQ();
+  }
+});
+
+</script>
+<script>/* tools/fun/bicycle-gears.js */
+// সাইকেলের গিয়ারের অঙ্ক (自行车数学) — এক প্যাডেলে কত দূর?
+Lab.register({
+  id: 'bicycle-gears', order: 15, name: 'সাইকেলের গিয়ার', en: 'Bicycle gears', zh: '自行车数学', cat: 'motion', grades: [6, 7, 8, 9, 10],
+  desc: 'সামনের দাঁত ÷ পেছনের দাঁত × চাকার পরিধি = এক প্যাডেলের দূরত্ব', descEn: 'Front teeth ÷ rear teeth × wheel circumference = distance per pedal',
+  icon: '<svg viewBox="0 0 64 64"><circle cx="14" cy="42" r="11" fill="none" stroke="#1d2340" stroke-width="3"/><circle cx="50" cy="42" r="11" fill="none" stroke="#1d2340" stroke-width="3"/><circle cx="30" cy="42" r="6" fill="none" stroke="#e8590c" stroke-width="3" stroke-dasharray="2 1"/><path d="M14 42l16-18h16l4 18M30 42l16-18M24 24h10" stroke="#1c7ed6" stroke-width="3" fill="none"/></svg>',
+  help: '<p><b>কী শিখবে:</b> গিয়ার অনুপাত, পরিধি আর গতির সম্পর্ক।</p><ul><li>এক পাক প্যাডেল করলে সামনের চাকতি যত দাঁত সরায়, চেইন পেছনের চাকতিকে ঠিক তত দাঁত ঘোরায়।</li><li>পেছনের চাকা ঘোরে = সামনের দাঁত ÷ পেছনের দাঁত পাক। যেমন ৪৪ ÷ ১১ = ৪ পাক!</li><li>এক প্যাডেলে দূরত্ব = (সামনে ÷ পেছনে) × π × চাকার ব্যাস।</li><li><b>উঁচু রাস্তায়:</b> সামনে ছোট, পেছনে বড় চাকতি — প্যাডেল হালকা, কিন্তু ধীরে। <b>সমান রাস্তায়:</b> উল্টোটা — ভারী, কিন্তু দ্রুত।</li></ul>',
+  helpEn: '<p>Gear ratios, circumference and speed.</p><ul><li>The chain moves the same number of teeth on both sprockets.</li><li>Rear-wheel turns per pedal turn = front teeth ÷ rear teeth (44 ÷ 11 = 4 turns!).</li><li>Distance per pedal turn = (front ÷ rear) × π × wheel diameter.</li><li><b>Uphill:</b> small front, big rear — easy but slow. <b>Flat road:</b> the opposite — harder but fast.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let F = 44, R = 16, D = .66, cad = 60, ang = 0, raf, last = performance.now();
+    root.innerHTML = '<svg class="fig" viewBox="0 0 640 300" id="bg" style="max-width:720px"></svg><div class="row" id="bgS"></div><div class="box" id="bgO" style="font-size:18px"></div>';
+    const svg = root.querySelector('#bg');
+    const gear = (x, y, n, a, col) => { const rr = n * 1.05; let p = ''; for (let i = 0; i < n; i++) { const q = a + i * 2 * Math.PI / n; p += `<circle cx="${x + (rr + 2) * Math.cos(q)}" cy="${y + (rr + 2) * Math.sin(q)}" r="2.2" fill="${col}"/>`; } return `<circle cx="${x}" cy="${y}" r="${rr}" fill="none" stroke="${col}" stroke-width="4"/>${p}<path d="M${x} ${y}L${x + rr * Math.cos(a)} ${y + rr * Math.sin(a)}" stroke="${col}" stroke-width="3"/>`; };
+    function draw() {
+      const ratio = F / R, wa = ang * ratio, cx = 260, rx = 470, y = 200, W = 85;
+      let h = `<circle cx="${rx}" cy="${y}" r="${W}" fill="none" stroke="#1d2340" stroke-width="7"/><circle cx="110" cy="${y}" r="${W}" fill="none" stroke="#1d2340" stroke-width="7"/>`;
+      for (let i = 0; i < 12; i++) { const q = wa + i * Math.PI / 6; h += `<path d="M${rx} ${y}L${rx + W * Math.cos(q)} ${y + W * Math.sin(q)}" stroke="#adb5bd" stroke-width="1.5"/>`; const q2 = wa + i * Math.PI / 6; h += `<path d="M110 ${y}L${110 + W * Math.cos(q2)} ${y + W * Math.sin(q2)}" stroke="#adb5bd" stroke-width="1.5"/>`; }
+      h += `<path d="M${rx} ${y}L360 90L${cx} ${y}L200 90M110 ${y}L190 80H230M360 90L330 70" stroke="#1c7ed6" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+      const fr = F * 1.05 + 2, rr = R * 1.05 + 2;
+      h += `<path d="M${cx} ${y - fr}L${rx} ${y - rr}M${cx} ${y + fr}L${rx} ${y + rr}" stroke="#495057" stroke-width="3" stroke-dasharray="4 3"/>`;
+      h += gear(cx, y, F, ang, '#e8590c') + gear(rx, y, R, wa, '#7048e8');
+      h += `<path d="M${cx} ${y}L${cx + 40 * Math.cos(ang)} ${y + 40 * Math.sin(ang)}" stroke="#1d2340" stroke-width="6" stroke-linecap="round"/><rect x="${cx + 40 * Math.cos(ang) - 12}" y="${y + 40 * Math.sin(ang) - 4}" width="24" height="8" rx="3" fill="#1d2340"/>`;
+      svg.innerHTML = h;
+      const dist = ratio * Math.PI * D, sp = dist * cad * 60 / 1000;
+      root.querySelector('#bgO').innerHTML = `<div class="kv"><span>${t('গিয়ার অনুপাত', 'Gear ratio')} ${U.bn(F)} ÷ ${U.bn(R)}</span><b>${U.num(ratio, 2)} ${t('পাক', 'turns')}</b><span>${t('এক প্যাডেলে দূরত্ব', 'Distance per pedal turn')}</span><b>${U.num(ratio, 2)} × π × ${U.num(D, 2)} = <span style="color:#e8590c">${U.num(dist, 2)} m</span></b><span>${t('গতি', 'Speed')} (${U.bn(cad)} ${t('প্যাডেল/মিনিট', 'rpm')})</span><b style="font-size:22px;color:#1c7ed6">${U.num(sp, 1)} km/h</b></div><p class="hint">${ratio < 2 ? t('🏔️ হালকা গিয়ার — চড়াই ওঠার জন্য ভালো', '🏔️ Easy gear — good for climbing') : ratio > 3 ? t('🏁 ভারী গিয়ার — সমান রাস্তায় দ্রুত', '🏁 Hard gear — fast on the flat') : t('🚲 মাঝারি গিয়ার', '🚲 Medium gear')}</p>`;
+    }
+    const loop = now => { if (!svg.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now; ang += dt * cad / 60 * 2 * Math.PI * .5; draw(); raf = requestAnimationFrame(loop); };
+    root.querySelector('#bgS').append(U.slider(t('সামনের দাঁত', 'Front teeth'), 22, 52, F, 1, v => { F = v; }), U.slider(t('পেছনের দাঁত', 'Rear teeth'), 11, 34, R, 1, v => { R = v; }), U.slider(t('প্যাডেল/মিনিট', 'Pedal rpm'), 20, 110, cad, 5, v => { cad = v; }), U.slider(t('চাকার ব্যাস (m)', 'Wheel diameter (m)'), .4, .75, D, .01, v => { D = v; }, v => U.num(v, 2)));
+    raf = requestAnimationFrame(loop);
+  }
+});
+
+</script>
+<script>/* tools/fun/big-numbers.js */
+// বড় সংখ্যা: লক্ষ-কোটি বনাম মিলিয়ন-বিলিয়ন (大数认识)
+Lab.register({
+  id: 'big-numbers', order: 7, name: 'বড় সংখ্যা: লক্ষ-কোটি', en: 'Big numbers: lakh & crore', zh: '大数认识', cat: 'number', grades: [3, 4, 5, 6, 7, 8],
+  desc: 'দেশি (লক্ষ-কোটি) আর আন্তর্জাতিক (মিলিয়ন) পদ্ধতিতে পড়ো', descEn: 'Read numbers in lakh-crore and million-billion systems',
+  icon: '<svg viewBox="0 0 64 64"><rect x="4" y="16" width="56" height="32" rx="6" fill="#fff4e6" stroke="#e8590c" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#e8590c">1,00,00,000</text><text x="32" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#1c7ed6">10,000,000</text></svg>',
+  help: '<p><b>কী শিখবে:</b> বাংলাদেশে বড় সংখ্যা <b>দেশি পদ্ধতিতে</b> পড়ি (হাজার → লক্ষ → কোটি), কিন্তু খবরে বা ইংরেজিতে প্রায়ই <b>আন্তর্জাতিক পদ্ধতি</b> (thousand → million → billion) আসে।</p><ul><li><b>দেশি কমা:</b> ডান থেকে প্রথমে ৩ অঙ্ক, তারপর ২ অঙ্ক করে: ১,২৩,৪৫,৬৭৮।</li><li><b>আন্তর্জাতিক কমা:</b> সব সময় ৩ অঙ্ক করে: 12,345,678।</li><li>১ মিলিয়ন = ১০ লক্ষ, ১০ মিলিয়ন = ১ কোটি, ১ বিলিয়ন = ১০০ কোটি।</li><li>স্থানীয় মানের ছকে প্রতিটা অঙ্কের ঘর দেখো।</li></ul>',
+  helpEn: '<p>Bangladesh and South Asia read big numbers in the <b>lakh–crore</b> system, while international news uses <b>million–billion</b>.</p><ul><li><b>South Asian commas:</b> 3 digits from the right, then groups of 2: 1,23,45,678.</li><li><b>International commas:</b> always groups of 3: 12,345,678.</li><li>1 million = 10 lakh, 10 million = 1 crore, 1 billion = 100 crore.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let n = 12345678;
+    root.innerHTML = '<div class="row" id="bnS"></div><div class="box" style="text-align:center"><div class="big" id="bnD" style="color:#e8590c"></div><div id="bnI" style="font-size:26px;font-weight:800;color:#1c7ed6"></div><div id="bnW" style="font-size:18px;margin-top:8px"></div></div><div id="bnT" style="overflow-x:auto"></div><div class="box" id="bnQ"></div><div class="row" id="bnB"></div>';
+    const ind = x => { const s = String(x); if (s.length <= 3) return s; const last = s.slice(-3); let rest = s.slice(0, -3); const g = []; while (rest.length > 2) { g.unshift(rest.slice(-2)); rest = rest.slice(0, -2); } if (rest) g.unshift(rest); return g.concat(last).join(','); };
+    const intl = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const EN = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], TN = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+    const e99 = x => x < 20 ? EN[x] : TN[Math.floor(x / 10)] + (x % 10 ? '-' + EN[x % 10] : '');
+    const e999 = x => (x >= 100 ? EN[Math.floor(x / 100)] + ' hundred' + (x % 100 ? ' ' : '') : '') + (x % 100 ? e99(x % 100) : '');
+    const eng = x => { if (!x) return 'zero'; const p = []; [[1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand'], [1, '']].forEach(([v, w]) => { const q = Math.floor(x / v) % 1000; if (q) p.push(e999(q) + (w ? ' ' + w : '')); }); return p.join(' '); };
+    function draw() {
+      root.querySelector('#bnD').textContent = U.bn(ind(n)); root.querySelector('#bnI').textContent = intl(n);
+      root.querySelector('#bnW').innerHTML = `🇧🇩 ${U.words(n)}<br>🌐 <i>${eng(n)}</i>`;
+      const s = String(n).padStart(10, '0'), BNP = ['শত কোটি', 'দশ কোটি', 'কোটি', 'দশ লক্ষ', 'লক্ষ', 'অযুত', 'হাজার', 'শতক', 'দশক', 'একক'], INP = ['billion', 'hundred million', 'ten million', 'million', 'hundred thousand', 'ten thousand', 'thousand', 'hundred', 'ten', 'one'];
+      const first = s.search(/[1-9]/);
+      root.querySelector('#bnT').innerHTML = `<table class="pvt"><tr>${BNP.map((p, i) => `<th style="${i >= first ? '' : 'opacity:.35'}">${U.lang === 'en' ? INP[i] : p}</th>`).join('')}</tr><tr>${s.split('').map((d, i) => `<td style="${i >= first ? '' : 'opacity:.25'}">${U.bn(d)}</td>`).join('')}</tr></table>`;
+    }
+    const sl = U.slider(t('অঙ্কের সংখ্যা', 'Digits'), 4, 10, 8, 1, v => { n = U.rand(10 ** (v - 1), 10 ** v - 1); if (n > 4294967295) n = U.rand(1e9, 4e9); draw(); quiz(); });
+    root.querySelector('#bnS').append(sl);
+    function quiz() {
+      const Q = root.querySelector('#bnQ'), qs = [
+        [t('১ মিলিয়ন = কত লক্ষ?', '1 million = how many lakh?'), 10], [t('১ কোটি = কত মিলিয়ন?', '1 crore = how many million?'), 10], [t('১ বিলিয়ন = কত কোটি?', '1 billion = how many crore?'), 100], [t('১ লক্ষ = কত হাজার?', '1 lakh = how many thousand?'), 100], [t(`ওপরের সংখ্যায় কয়টা অঙ্ক?`, 'How many digits in the number above?'), String(n).length], [t('১ কোটিতে কয়টা শূন্য?', 'How many zeros in 1 crore?'), 7]
+      ], [q, a] = qs[U.rand(0, qs.length - 1)];
+      Q.innerHTML = ''; U.ask(Q, q, a, () => setTimeout(() => Q.isConnected && quiz(), 900));
+    }
+    root.querySelector('#bnB').append(U.btn(t('নতুন সংখ্যা', 'New number'), () => { const d = U.rand(5, 10); sl.set(d); n = U.rand(10 ** (d - 1), Math.min(4e9, 10 ** d - 1)); Snd.play('magic'); draw(); }, 'pri'), U.btn(t('🔊 পড়ে শোনাও', '🔊 Read aloud'), () => U.say(U.lang === 'en' ? eng(n) : U.words(n), U.lang === 'en' ? 'en' : 'bn')));
+    draw(); quiz();
+  }
+});
+
+</script>
+<script>/* tools/fun/calendar.js */
+// বছর-মাস-দিন (年月日 / 大小月 / 可拖拽日历) — অধিবর্ষ, মুঠির কৌশল, ক্যালেন্ডার
+Lab.register({
+  id: 'calendar', order: 45, name: 'বছর, মাস, দিন', en: 'Years, months & days', zh: '年月日', cat: 'measure', grades: [2, 3, 4, 5, 6],
+  desc: 'কোন মাসে ৩১ দিন? অধিবর্ষ কী? মুঠির কৌশল', descEn: 'Which months have 31 days? Leap years? The knuckle trick',
+  icon: '<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="46" rx="6" fill="#fff" stroke="#0ca678" stroke-width="3"/><rect x="6" y="10" width="52" height="12" rx="6" fill="#0ca678"/><path d="M18 6v8M46 6v8" stroke="#1d2340" stroke-width="4" stroke-linecap="round"/><text x="32" y="47" text-anchor="middle" font-size="20" font-weight="900" fill="#e03131">29</text></svg>',
+  help: '<p><b>কী শিখবে:</b> মাসের দিন, অধিবর্ষ, আর তারিখ থেকে বার বের করা।</p><ul><li><b>মুঠির কৌশল:</b> হাত মুঠো করো। গাঁট (উঁচু) মানে ৩১ দিন, খাঁজ (নিচু) মানে ৩০ দিন (ফেব্রুয়ারি ২৮/২৯)। জানুয়ারি গাঁট, ফেব্রুয়ারি খাঁজ… জুলাইয়ের পরে আবার প্রথম গাঁট থেকে আগস্ট!</li><li><b>অধিবর্ষ:</b> সাল ৪ দিয়ে বিভাজ্য হলে অধিবর্ষ (ফেব্রুয়ারি ২৯ দিন) — তবে ১০০ দিয়ে বিভাজ্য হলে নয়, যদি না ৪০০ দিয়েও বিভাজ্য হয়। তাই ২০০০ অধিবর্ষ, ১৯০০ নয়।</li><li>কেন? পৃথিবী সূর্যকে প্রায় ৩৬৫.২৪২২ দিনে ঘোরে — বাড়তি ভগ্নাংশটা জমে একদিন হয়।</li><li>ক্যালেন্ডারে কোনো দিনে চাপলে সেটা বছরের কততম দিন দেখাবে।</li></ul>',
+  helpEn: '<p>Days in each month, leap years, and finding weekdays.</p><ul><li><b>Knuckle trick:</b> make a fist. Knuckles = 31 days, dips = 30 (February 28/29). After July, start again on the first knuckle for August!</li><li><b>Leap year:</b> divisible by 4 → leap (Feb 29) — except century years, unless divisible by 400. So 2000 was leap, 1900 was not.</li><li>Why? Earth takes about 365.2422 days to orbit the Sun; the extra fraction adds up.</li><li>Tap a day in the calendar to see which day of the year it is.</li></ul>',
+  mount(root, U) {
+    const t = U.t, now = new Date(); let Y = now.getFullYear(), M = now.getMonth(), sel = now.getDate();
+    const MN = U.lang === 'en' ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+    const WD = U.lang === 'en' ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+    const leap = y => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0), days = (y, m) => new Date(y, m + 1, 0).getDate();
+    root.innerHTML = '<div class="col2"><div><div class="row" id="caN" style="justify-content:space-between"></div><div id="caG" class="calg"></div><div class="box" id="caI" style="font-size:17px"></div></div><div><svg class="fig" viewBox="0 0 360 200" id="caK"></svg><div class="box" id="caQ"></div></div></div>';
+    function nav() {
+      const N = root.querySelector('#caN'); N.innerHTML = '';
+      N.append(U.btn('◀', () => { M--; if (M < 0) { M = 11; Y--; } sel = 1; draw(); }), U.el('b', { style: 'font-size:20px' }, `${MN[M]} ${U.bn(Y)}`), U.btn('▶', () => { M++; if (M > 11) { M = 0; Y++; } sel = 1; draw(); }));
+    }
+    function draw() {
+      nav(); const first = new Date(Y, M, 1).getDay(), n = days(Y, M);
+      let h = WD.map((w, i) => `<b style="${i === 5 ? 'color:#e03131' : ''}">${w}</b>`).join('');
+      for (let i = 0; i < first; i++) h += '<span></span>';
+      for (let d = 1; d <= n; d++) h += `<button data-d="${d}" class="${d === sel ? 'on' : ''} ${(first + d - 1) % 7 === 5 ? 'fri' : ''}">${U.bn(d)}</button>`;
+      root.querySelector('#caG').innerHTML = h;
+      const doy = Math.round((new Date(Y, M, sel) - new Date(Y, 0, 0)) / 864e5), tot = leap(Y) ? 366 : 365;
+      root.querySelector('#caI').innerHTML = `<div class="kv"><span>${U.bn(Y)} ${t('অধিবর্ষ?', 'leap year?')}</span><b style="color:${leap(Y) ? '#2f9e44' : '#868e96'}">${leap(Y) ? t('হ্যাঁ — ৩৬৬ দিন', 'Yes — 366 days') : t('না — ৩৬৫ দিন', 'No — 365 days')}</b><span>${MN[M]} ${t('মাসে দিন', 'has')}</span><b>${U.bn(n)} ${t('দিন', 'days')}</b><span>${U.bn(sel)} ${MN[M]} ${t('হলো বছরের', 'is day')}</span><b>${t(`${U.bn(doy)}তম দিন`, `${doy} of ${tot}`)}</b><span>${t('বছর শেষ হতে বাকি', 'Days left in the year')}</span><b>${U.bn(tot - doy)}</b></div>`;
+      knuckles();
+    }
+    root.querySelector('#caG').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; sel = +b.dataset.d; Snd.play('tick'); draw(); });
+    function knuckles() {
+      // গাঁট (৩১) আর খাঁজ (৩০/২৮) — ৪টা গাঁট + ৩টা খাঁজ, তারপর আবার
+      const seq = [0, 1, 0, 1, 0, 1, 0]; let h = '<path d="M20 120 ', x = 20; const pts = [];
+      seq.forEach((k, i) => { const nx = 20 + (i + 1) * 46; h += `Q${x + 23} ${k ? 150 : 60} ${nx} 120 `; pts.push([x + 23, k ? 140 : 76, k]); x = nx; });
+      h += `" fill="#ffd8a8" stroke="#e8590c" stroke-width="3"/><path d="M20 120V190H${x}V120" fill="#ffd8a8" stroke="#e8590c" stroke-width="3"/>`;
+      pts.forEach(([px, py, k], p) => { const ms = [p, p + 7].filter(m => m < 12); ms.forEach((m, r) => { h += `<text x="${px}" y="${152 + r * 18}" text-anchor="middle" font-size="13" font-weight="800" fill="${m === M ? '#e03131' : k ? '#1c7ed6' : '#a0410d'}">${MN[m].slice(0, U.lang === 'en' ? 3 : 4)}</text>`; }); });
+      pts.forEach(([px, py, k]) => h += `<circle cx="${px}" cy="${k ? py - 8 : py + 6}" r="5" fill="${k ? '#1c7ed6' : '#e8590c'}"/>`);
+      h += `<text x="180" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#e8590c">${t('গাঁট = ৩১ দিন', 'Knuckle = 31 days')}</text><text x="180" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#1c7ed6">${t('খাঁজ = ৩০ দিন (ফেব্রুয়ারি ২৮/২৯)', 'Dip = 30 days (Feb 28/29)')}</text>`;
+      root.querySelector('#caK').innerHTML = h;
+    }
+    function quiz() {
+      const Q = root.querySelector('#caQ'); Q.innerHTML = '';
+      const k = U.rand(0, 2);
+      if (k === 0) { const m = U.rand(0, 11), y = 2026; U.ask(Q, t(`${MN[m]} মাসে কত দিন? (${U.bn(y)})`, `How many days in ${MN[m]} ${y}?`), days(y, m), next); }
+      else if (k === 1) { const y = [1900, 2000, 2024, 2025, 2028, 2100, 2400, 1996][U.rand(0, 7)]; Q.innerHTML = `<p style="font-size:18px">${t(`${U.bn(y)} কি অধিবর্ষ?`, `Is ${y} a leap year?`)}</p>`; Q.append(U.btn(t('হ্যাঁ', 'Yes'), () => leap(y) ? (U.good(), next()) : U.bad(y % 100 === 0 ? t('শতাব্দী বছর — ৪০০ দিয়ে ভাগ যায়?', 'A century year — divisible by 400?') : null)), U.btn(t('না', 'No'), () => !leap(y) ? (U.good(), next()) : U.bad())); }
+      else { const w = U.rand(1, 3); U.ask(Q, t(`${U.bn(w)} সপ্তাহ ${U.bn(w * 2)} দিন = কত দিন?`, `${w} weeks ${w * 2} days = how many days?`), w * 9, next); }
+    }
+    const next = () => setTimeout(() => root.isConnected && quiz(), 900);
+    draw(); quiz();
+  }
+});
+
+</script>
+<script>/* tools/fun/check-digit.js */
+// চেক ডিজিট (身份校验 থেকে অনুপ্রাণিত) — বইয়ের ISBN আর বারকোডের শেষ অঙ্ক কীভাবে ভুল ধরে
+Lab.register({
+  id: 'check-digit', order: 520, name: 'চেক ডিজিট গোয়েন্দা', en: 'Check-digit detective', zh: '校验码', cat: 'coding', grades: [6, 7, 8, 9, 10, 11, 12],
+  desc: 'বারকোড/ISBN-এর শেষ অঙ্ক টাইপের ভুল ধরে ফেলে', descEn: 'The last digit of a barcode/ISBN catches typing mistakes',
+  icon: '<svg viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="40" rx="4" fill="#fff" stroke="#5f3dc4" stroke-width="2"/><path d="M10 16v26M14 16v26M17 16v26M22 16v26M26 16v26M30 16v26M35 16v26M38 16v26M43 16v26M47 16v26" stroke="#1d2340" stroke-width="2"/><rect x="50" y="14" width="8" height="30" fill="#ffd43b"/><text x="54" y="58" text-anchor="middle" font-size="11" font-weight="900" fill="#5f3dc4">✓</text></svg>',
+  help: '<p><b>কী শিখবে:</b> দোকানের বারকোড (EAN-13) আর বইয়ের ISBN-13-এর শেষ অঙ্কটা আসলে বাকি ১২টা অঙ্ক থেকে হিসাব করা <b>চেক ডিজিট</b>। কেউ একটা অঙ্ক ভুল টাইপ করলে মেশিন সাথে সাথে বুঝে ফেলে।</p><ul><li>বাম থেকে অঙ্কগুলোকে পালাক্রমে ১ আর ৩ দিয়ে গুণ করো, সব যোগ করো।</li><li>চেক ডিজিট = যোগফলকে ১০-এর পরের গুণিতকে পৌঁছাতে যত লাগে (যোগফল ৮৬ হলে চেক ৪)।</li><li>যেকোনো <b>একটা অঙ্ক</b> ভুল হলে এটা সবসময় ধরা পড়ে। পাশাপাশি দুটো অঙ্ক উল্টে গেলে বেশিরভাগ সময় ধরা পড়ে।</li><li>কম্পিউটার বিজ্ঞানে একে বলে “এরর ডিটেকশন” — ইন্টারনেটের ডেটা প্যাকেটেও এমন যাচাই হয়।</li></ul>',
+  helpEn: '<p>The last digit of a shop barcode (EAN-13) or a book’s ISBN-13 is a <b>check digit</b> computed from the other 12. A single typo is spotted instantly.</p><ul><li>Multiply digits from the left by 1, 3, 1, 3… and add them up.</li><li>Check digit = what you add to reach the next multiple of 10 (sum 86 → check 4).</li><li>Any <b>single wrong digit</b> is always caught; most swaps of neighbouring digits are too.</li><li>Computer scientists call this error detection — internet data packets are checked in a similar way.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let d = [], typo = -1, mode = 'make';
+    root.innerHTML = '<div id="ckM"></div><div class="box" id="ckQ" style="font-size:18px"></div><div id="ckD" class="row" style="justify-content:center;gap:4px;flex-wrap:nowrap;overflow-x:auto"></div><div class="box" id="ckW" style="font-size:16px;overflow-x:auto"></div><div id="ckA"></div><div class="row" id="ckB"></div>';
+    root.querySelector('#ckM').append(U.seg([['make', t('চেক ডিজিট বানাও', 'Compute the check digit')], ['spot', t('ভুল ধরো', 'Spot the typo')]], 'make', v => { mode = v; newQ(); }));
+    const calc = a => (10 - a.slice(0, 12).reduce((s, x, i) => s + x * (i % 2 ? 3 : 1), 0) % 10) % 10;
+    const valid = a => calc(a) === a[12];
+    function newQ() {
+      d = [9, 7, 8].concat(Array.from({ length: 9 }, () => U.rand(0, 9))); d.push(calc(d)); typo = -1;
+      if (mode === 'spot' && Math.random() < .7) { typo = U.rand(3, 11); d[typo] = (d[typo] + U.rand(1, 9)) % 10; }
+      draw(mode === 'make'); quiz(); Snd.play('whoosh');
+    }
+    function draw(hideLast) {
+      root.querySelector('#ckD').innerHTML = d.map((x, i) => `<span class="ckd" style="${i === 12 ? 'background:#ffd43b' : ''}">${hideLast && i === 12 ? '?' : U.bn(x)}<small>×${U.bn(i === 12 ? '' : i % 2 ? 3 : 1)}</small></span>`).join('');
+      const s = d.slice(0, 12).reduce((a, x, i) => a + x * (i % 2 ? 3 : 1), 0);
+      root.querySelector('#ckW').innerHTML = `${d.slice(0, 12).map((x, i) => `${U.bn(x)}×${U.bn(i % 2 ? 3 : 1)}`).join(' + ')} = <b>${U.bn(s)}</b><br>${t('১০-এর পরের গুণিতক', 'Next multiple of 10')}: ${U.bn(Math.ceil(s / 10) * 10)} → ${t('চেক', 'check')} = <b>${hideLast ? '?' : U.bn(calc(d))}</b>`;
+    }
+    function quiz() {
+      const A = root.querySelector('#ckA'), Q = root.querySelector('#ckQ'), B = root.querySelector('#ckB'); A.innerHTML = '';
+      if (mode === 'make') { Q.innerHTML = t('এই বইয়ের ISBN-এর শেষ (হলুদ) অঙ্কটা কত হবে?', 'What is the last (yellow) digit of this ISBN?'); U.ask(A, t('চেক ডিজিট:', 'Check digit:'), d[12], () => { draw(false); setTimeout(() => A.isConnected && newQ(), 1400); }); }
+      else { Q.innerHTML = t('এই কোডটা কি ঠিক আছে, নাকি কেউ একটা অঙ্ক ভুল টাইপ করেছে?', 'Is this code valid, or was one digit mistyped?'); A.append(U.btn(t('✅ ঠিক আছে', '✅ Valid'), () => answer(true)), U.btn(t('❌ ভুল আছে', '❌ Has a typo'), () => answer(false))); }
+      void B;
+    }
+    function answer(v) { const ok = valid(d); if (v === ok) { U.good(ok ? t('ঠিক! চেক ডিজিট মিলেছে।', 'Right! The check digit matches.') : t(`ঠিক ধরেছ! হিসাবে চেক ${U.bn(calc(d))} হওয়ার কথা, কিন্তু আছে ${U.bn(d[12])}।`, `Right! The check should be ${calc(d)}, but it is ${d[12]}.`)); if (typo >= 0) root.querySelectorAll('.ckd')[typo].style.background = '#ffc9c9'; setTimeout(() => root.isConnected && newQ(), 2200); } else U.bad(t('নিচের হিসাবটা দেখে আবার ভাবো', 'Check the working below and think again')); }
+    root.querySelector('#ckB').append(U.btn(t('নতুন কোড', 'New code'), newQ, 'pri'));
+    newQ();
+  }
+});
+
+</script>
 <script>/* tools/fun/clock-quiz.js */
 // ঘড়ি পড়ার চ্যালেঞ্জ (认识钟表专题练习) — লেভেলভিত্তিক: পুরো ঘণ্টা → সাড়ে → ৫ মিনিট → যেকোনো মিনিট → ২৪ ঘণ্টা → কত সময় গেল
 Lab.register({
@@ -4163,6 +4439,87 @@ Lab.register({
 });
 
 </script>
+<script>/* tools/fun/cone-cylinder.js */
+// কোণক আর বেলন (圆锥与圆柱) — তিন কোণক পানি = এক বেলন
+Lab.register({
+  id: 'cone-cylinder', order: 35, name: 'কোণক বনাম বেলন', en: 'Cone vs cylinder', zh: '圆锥与圆柱', cat: 'geometry', grades: [6, 7, 8, 9, 10],
+  desc: 'একই ভূমি আর উচ্চতা: কয় কোণক পানিতে বেলন ভরে?', descEn: 'Same base and height: how many cones fill the cylinder?',
+  icon: '<svg viewBox="0 0 64 64"><path d="M6 56L18 18l12 38z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2"/><ellipse cx="18" cy="56" rx="12" ry="4" fill="#ffd8a8" stroke="#e8590c" stroke-width="2"/><rect x="34" y="18" width="24" height="38" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/><rect x="34" y="44" width="24" height="12" fill="#4dabf7"/><ellipse cx="46" cy="18" rx="12" ry="4" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/></svg>',
+  help: '<p><b>কী শিখবে:</b> ভূমি আর উচ্চতা সমান হলে কোণকের আয়তন বেলনের <b>এক-তৃতীয়াংশ</b>।</p><ul><li>বেলনের আয়তন V = πr²h, কোণকের V = ⅓πr²h।</li><li>“ঢালো” চাপো — প্রতিবার কোণক ভরা পানি বেলনে ঢালা হবে। কয়বারে ভরে, গুনে দেখো।</li><li>একই কথা পিরামিড আর প্রিজমের বেলায়ও সত্য।</li></ul>',
+  helpEn: '<p>With the same base and height, a cone holds <b>one third</b> of a cylinder.</p><ul><li>Cylinder V = πr²h, cone V = ⅓πr²h.</li><li>Press “Pour” — each time a cone of water goes into the cylinder. Count the pours.</li><li>The same is true for a pyramid and a prism.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let r = 4, hgt = 9, pours = 0, lvl = 0, want = 0, raf, tilt = 0;
+    root.innerHTML = '<svg class="fig" viewBox="0 0 640 320" id="cc" style="max-width:720px"></svg><div class="row" id="ccS"></div><div class="box" id="ccO" style="font-size:18px"></div><div class="row" id="ccB"></div>';
+    const svg = root.querySelector('#cc');
+    function draw() {
+      const R = r * 12, H = hgt * 22, by = 290, cx = 430, kx = 170;
+      let h = `<path d="M${cx - R} ${by - H}V${by}A${R} ${R / 4} 0 0 0 ${cx + R} ${by}V${by - H}" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="3"/>`;
+      const wl = by - H * lvl; if (lvl > 0) h += `<path d="M${cx - R} ${wl}V${by}A${R} ${R / 4} 0 0 0 ${cx + R} ${by}V${wl}z" fill="#4dabf7" opacity=".85"/><ellipse cx="${cx}" cy="${wl}" rx="${R}" ry="${R / 4}" fill="#74c0fc"/>`;
+      h += `<ellipse cx="${cx}" cy="${by - H}" rx="${R}" ry="${R / 4}" fill="none" stroke="#1c7ed6" stroke-width="3"/>`;
+      for (let i = 1; i < 3; i++) h += `<path d="M${cx + R} ${by - H * i / 3}h14" stroke="#e03131" stroke-width="2"/><text x="${cx + R + 18}" y="${by - H * i / 3 + 5}" font-size="13" fill="#e03131" font-weight="800">${U.bn(i)}/${U.bn(3)}</text>`;
+      h += `<g transform="rotate(${tilt} ${kx + R} ${by - H})"><path d="M${kx - R} ${by - H}L${kx} ${by}L${kx + R} ${by - H}" fill="${tilt > 5 ? '#ffe8cc' : '#ffa94d'}" stroke="#e8590c" stroke-width="3"/><ellipse cx="${kx}" cy="${by - H}" rx="${R}" ry="${R / 4}" fill="${tilt > 5 ? '#fff4e6' : '#4dabf7'}" stroke="#e8590c" stroke-width="3"/></g>`;
+      if (tilt > 60) h += `<path d="M${kx + R + 4} ${by - H}Q${(kx + cx) / 2 + 40} ${by - H - 30} ${cx - R / 2} ${wl - 4}" stroke="#4dabf7" stroke-width="6" fill="none" opacity=".8"/>`;
+      svg.innerHTML = h;
+      const vc = Math.PI * r * r * hgt;
+      root.querySelector('#ccO').innerHTML = `<div class="kv"><span>${t('বেলন', 'Cylinder')} πr²h</span><b>${U.num(vc, 1)} cm³</b><span>${t('কোণক', 'Cone')} ⅓πr²h</span><b>${U.num(vc / 3, 1)} cm³</b><span>${t('ঢালা হয়েছে', 'Pours')}</span><b style="font-size:22px;color:#e8590c">${U.bn(pours)}</b></div>`;
+    }
+    function anim() { cancelAnimationFrame(raf); let ph = 0; const step = () => { if (!svg.isConnected) return; ph++; tilt = ph < 30 ? ph * 3.4 : ph < 70 ? 100 : Math.max(0, 100 - (ph - 70) * 4); if (ph > 30 && ph < 70) lvl += (want - lvl) * .08; draw(); if (ph < 95) raf = requestAnimationFrame(step); else { lvl = want; tilt = 0; draw(); if (pours === 3) U.win(t('৩ কোণকে ১ বেলন! কোণক = ⅓ বেলন', '3 cones = 1 cylinder! Cone = ⅓ cylinder')); } }; step(); }
+    const reset = () => { pours = 0; lvl = want = 0; tilt = 0; draw(); };
+    root.querySelector('#ccS').append(U.slider(t('ব্যাসার্ধ r (cm)', 'Radius r (cm)'), 2, 6, r, 1, v => { r = v; reset(); }), U.slider(t('উচ্চতা h (cm)', 'Height h (cm)'), 5, 11, hgt, 1, v => { hgt = v; reset(); }));
+    root.querySelector('#ccB').append(U.btn(t('💧 কোণক ভরে ঢালো', '💧 Fill the cone and pour'), () => { if (pours >= 3) return U.toast(t('বেলন ভরে গেছে!', 'The cylinder is full!')); pours++; want = pours / 3; Snd.play('water'); anim(); }, 'pri'), U.btn(t('খালি করো', 'Empty'), reset));
+    draw();
+  }
+});
+
+</script>
+<script>/* tools/fun/coordinates.js */
+// স্থানাঙ্ক খোঁজো (用数对确定位置 / 第四点)
+Lab.register({
+  id: 'coordinates', order: 30, name: 'স্থানাঙ্কে গুপ্তধন', en: 'Coordinate treasure hunt', zh: '用数对确定位置', cat: 'geometry', grades: [4, 5, 6, 7, 8],
+  desc: '(x, y) দেখে বিন্দু খোঁজো, চতুর্থ শীর্ষ বের করো', descEn: 'Find (x, y), then find the missing fourth corner',
+  icon: '<svg viewBox="0 0 64 64"><path d="M8 56V6M8 56h52" stroke="#1d2340" stroke-width="3"/><path d="M8 40h52M8 24h52M24 6v50M40 6v50" stroke="#dee2e6"/><circle cx="40" cy="24" r="6" fill="#fab005" stroke="#e67700" stroke-width="2"/><path d="M40 56V24H8" stroke="#e03131" stroke-width="2" stroke-dasharray="3 2"/></svg>',
+  help: '<p><b>কী শিখবে:</b> একটা জায়গা বোঝাতে দুটো সংখ্যা লাগে — <b>(x, y)</b>: আগে ডানে কত (x), তারপর ওপরে কত (y)। ম্যাপ, সিনেমা হলের আসন, দাবার ঘর, কম্পিউটারের পর্দা — সব এভাবেই।</p><ul><li><b>গুপ্তধন:</b> বলা স্থানাঙ্কে চাপো।</li><li><b>চতুর্থ শীর্ষ:</b> তিনটা শীর্ষ দেওয়া — আয়ত বা সামান্তরিক পূর্ণ করতে চতুর্থটা কোথায়? সূত্র: D = A + C − B (x আর y আলাদা করে)।</li><li>মনে রাখার কৌশল: “আগে করিডোর ধরে হাঁটো (x), তারপর সিঁড়ি দিয়ে ওঠো (y)।”</li></ul>',
+  helpEn: '<p>Two numbers name a place — <b>(x, y)</b>: first across (x), then up (y). Maps, cinema seats, chess squares and screens all work this way.</p><ul><li><b>Treasure:</b> tap the given coordinates.</li><li><b>Fourth corner:</b> three corners are given — where is the fourth for a rectangle or parallelogram? D = A + C − B (for x and y separately).</li><li>Memory trick: “walk along the corridor (x), then up the stairs (y).”</li></ul>',
+  mount(root, U) {
+    const t = U.t, N = 10; let mode = 'find', tgt, pts = [], score = 0, tries = 0;
+    root.innerHTML = '<div id="coM"></div><div class="box" id="coQ" style="font-size:20px"></div><svg class="fig" viewBox="0 0 400 400" id="co" style="max-width:460px;margin:auto;touch-action:manipulation"></svg>';
+    const svg = root.querySelector('#co'), X = x => 40 + x * 34, Y = y => 360 - y * 34;
+    root.querySelector('#coM').append(U.seg([['find', t('🏴‍☠️ গুপ্তধন খোঁজো', '🏴‍☠️ Find the treasure')], ['fourth', t('চতুর্থ শীর্ষ', 'Fourth corner')]], 'find', v => { mode = v; newQ(); }));
+    function grid(extra) {
+      let h = '';
+      for (let i = 0; i <= N; i++) h += `<path d="M${X(i)} ${Y(0)}V${Y(N)}M${X(0)} ${Y(i)}H${X(N)}" stroke="${i ? 'var(--line)' : 'var(--ink)'}" stroke-width="${i ? 1 : 3}"/><text x="${X(i)}" y="${Y(0) + 20}" text-anchor="middle" font-size="15" fill="var(--mute)">${U.bn(i)}</text><text x="${X(0) - 10}" y="${Y(i) + 5}" text-anchor="end" font-size="15" fill="var(--mute)">${i ? U.bn(i) : ''}</text>`;
+      h += `<text x="${X(N) + 6}" y="${Y(0) + 5}" font-weight="800">x</text><text x="${X(0) - 4}" y="${Y(N) - 10}" font-weight="800">y</text>`;
+      for (let x = 0; x <= N; x++) for (let y = 0; y <= N; y++) h += `<circle cx="${X(x)}" cy="${Y(y)}" r="15" fill="transparent" data-x="${x}" data-y="${y}"/>`;
+      svg.innerHTML = h + (extra || '');
+    }
+    const P = (x, y) => `(${U.bn(x)}, ${U.bn(y)})`;
+    function newQ() {
+      tries = 0;
+      if (mode === 'find') { tgt = [U.rand(1, N), U.rand(1, N)]; if (Math.random() < .3) tgt[U.rand(0, 1)] = 0; grid(); root.querySelector('#coQ').innerHTML = t(`গুপ্তধন আছে <b style="color:#e8590c">${P(...tgt)}</b>-এ। সেখানে চাপো!`, `The treasure is at <b style="color:#e8590c">${P(...tgt)}</b>. Tap it!`) + `<span class="hint"> · ${t('পেয়েছ', 'Found')}: ${U.bn(score)}</span>`; }
+      else {
+        let A, B, C, D; do { B = [U.rand(1, 5), U.rand(1, 4)]; const u = [U.rand(2, 4), U.rand(-1, 2)], v = [U.rand(-1, 2), U.rand(2, 4)]; if (u[0] * v[1] - u[1] * v[0] === 0) continue; A = [B[0] + u[0], B[1] + u[1]]; C = [B[0] + v[0], B[1] + v[1]]; D = [A[0] + C[0] - B[0], A[1] + C[1] - B[1]]; } while (!D || [A, B, C, D].some(p => p[0] < 0 || p[1] < 0 || p[0] > N || p[1] > N));
+        pts = [A, B, C]; tgt = D;
+        grid(`<path d="M${X(A[0])} ${Y(A[1])}L${X(B[0])} ${Y(B[1])}L${X(C[0])} ${Y(C[1])}" stroke="#1c7ed6" stroke-width="4" fill="none" pointer-events="none"/>` + [A, B, C].map((p, i) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7" fill="#1c7ed6" pointer-events="none"/><text x="${X(p[0]) + 9}" y="${Y(p[1]) - 9}" font-weight="800" fill="#1c7ed6" pointer-events="none">${'ABC'[i]}${P(...p)}</text>`).join(''));
+        root.querySelector('#coQ').innerHTML = t('ABCD একটা সামান্তরিক। D কোথায়? চাপো!', 'ABCD is a parallelogram. Where is D? Tap it!') + `<span class="hint"> · ${t('পেয়েছ', 'Found')}: ${U.bn(score)}</span>`;
+      }
+      Snd.play('whoosh');
+    }
+    svg.addEventListener('pointerdown', e => {
+      const c = e.target.closest('[data-x]'); if (!c) return; const x = +c.dataset.x, y = +c.dataset.y;
+      if (x === tgt[0] && y === tgt[1]) {
+        score++; svg.insertAdjacentHTML('beforeend', mode === 'find' ? `<text x="${X(x)}" y="${Y(y) + 10}" text-anchor="middle" font-size="30" style="animation:pop .5s">💰</text>` : `<path d="M${X(pts[0][0])} ${Y(pts[0][1])}L${X(x)} ${Y(y)}L${X(pts[2][0])} ${Y(pts[2][1])}" stroke="#2f9e44" stroke-width="4" fill="none" stroke-dasharray="8 5"/><circle cx="${X(x)}" cy="${Y(y)}" r="8" fill="#2f9e44"/><text x="${X(x) + 9}" y="${Y(y) - 9}" font-weight="800" fill="#2f9e44">D${P(x, y)}</text>`);
+        U.good(); setTimeout(() => svg.isConnected && newQ(), 1300);
+      } else {
+        tries++; svg.insertAdjacentHTML('beforeend', `<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="#e03131" opacity=".6" pointer-events="none"/>`);
+        U.bad(t(`তুমি চেপেছ ${P(x, y)} — ${x !== tgt[0] ? 'আগে x (ডানে) দেখো' : 'এবার y (ওপরে) দেখো'}`, `You tapped ${P(x, y)} — ${x !== tgt[0] ? 'check x (across) first' : 'now check y (up)'}`));
+        if (tries >= 3 && mode === 'fourth') root.querySelector('#coQ').innerHTML += `<div class="hint">💡 D = A + C − B = ${P(tgt[0], tgt[1])}</div>`;
+      }
+    });
+    newQ();
+  }
+});
+
+</script>
 <script>/* tools/fun/elephant-weigh.js */
 // হাতির ওজন মাপো (曹冲称象) — নৌকার পানির দাগ দিয়ে সমান ওজন খোঁজা
 Lab.register({
@@ -4226,6 +4583,54 @@ Lab.register({
 });
 
 </script>
+<script>/* tools/fun/factor-tree.js */
+// উৎপাদক গাছ ও গসাগু-লসাগু (质数流水线 / 公倍数) — মৌলিক উৎপাদকে ভাঙা
+Lab.register({
+  id: 'factor-tree', order: 6, name: 'উৎপাদক গাছ, গসাগু ও লসাগু', en: 'Factor tree, HCF & LCM', zh: '分解质因数', cat: 'number', grades: [5, 6, 7, 8],
+  desc: 'সংখ্যাকে মৌলিক উৎপাদকে ভাঙো, ভেন চিত্রে গসাগু-লসাগু', descEn: 'Break numbers into primes; HCF & LCM on a Venn diagram',
+  icon: '<svg viewBox="0 0 64 64"><circle cx="32" cy="10" r="8" fill="#fff3bf" stroke="#e67700" stroke-width="2"/><path d="M28 17l-10 12M36 17l10 12M46 35l-8 12M50 35l8 12" stroke="#2f9e44" stroke-width="3"/><circle cx="16" cy="34" r="7" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/><circle cx="48" cy="34" r="7" fill="#fff3bf" stroke="#e67700" stroke-width="2"/><circle cx="36" cy="54" r="7" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/><circle cx="60" cy="54" r="4" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/></svg>',
+  help: '<p><b>কী শিখবে:</b> প্রতিটা যৌগিক সংখ্যা কতগুলো মৌলিক সংখ্যার গুণফল — এবং সেটা একভাবেই হয়।</p><ul><li><b>উৎপাদক গাছ:</b> সংখ্যাটাকে দুই ভাগে ভাঙো (যেমন ৬০ = ২ × ৩০)। যতক্ষণ না সব পাতা মৌলিক (সবুজ) হয়, ভাঙতে থাকো।</li><li><b>গসাগু (HCF):</b> দুই সংখ্যার সাধারণ মৌলিক উৎপাদকগুলোর গুণফল — ভেন চিত্রের মাঝের অংশ।</li><li><b>লসাগু (LCM):</b> ভেন চিত্রের সব উৎপাদকের গুণফল।</li><li>মজার মিল: গসাগু × লসাগু = সংখ্যা দুটোর গুণফল।</li></ul>',
+  helpEn: '<p>Every composite number is a product of primes — in exactly one way.</p><ul><li><b>Factor tree:</b> split the number into two (60 = 2 × 30) and keep going until every leaf is prime (green).</li><li><b>HCF:</b> product of the shared prime factors — the middle of the Venn diagram.</li><li><b>LCM:</b> product of everything in the Venn diagram.</li><li>Neat fact: HCF × LCM = product of the two numbers.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let mode = 'tree', N = 60, A = 24, B = 36;
+    root.innerHTML = '<div id="ftM"></div><div class="row" id="ftS"></div><svg class="fig" viewBox="0 0 640 360" id="ft" style="max-width:720px"></svg><div class="box" id="ftO" style="font-size:19px"></div><div class="row" id="ftB"></div>';
+    const svg = root.querySelector('#ft');
+    const pf = n => { const r = []; for (let p = 2; p * p <= n; p++) while (n % p === 0) { r.push(p); n /= p; } if (n > 1) r.push(n); return r; };
+    const isP = n => n > 1 && pf(n).length === 1;
+    function ui() {
+      const S = root.querySelector('#ftS'); S.innerHTML = '';
+      if (mode === 'tree') S.append(U.slider(t('সংখ্যা', 'Number'), 4, 400, N, 1, v => { N = v; draw(); }));
+      else S.append(U.slider('a', 4, 200, A, 1, v => { A = v; draw(); }), U.slider('b', 4, 200, B, 1, v => { B = v; draw(); }));
+      draw();
+    }
+    root.querySelector('#ftM').append(U.seg([['tree', t('উৎপাদক গাছ', 'Factor tree')], ['venn', t('গসাগু ও লসাগু', 'HCF & LCM')]], 'tree', v => { mode = v; ui(); }));
+    function tree() {
+      let h = ''; const lv = [];
+      const build = (n, d) => { const node = { n, kids: [] }; if (!isP(n) && n > 1) { const p = pf(n)[0]; node.kids = [build(p, d + 1), build(n / p, d + 1)]; } return node; };
+      const root0 = build(N, 0); let leafX = 0; const pos = [];
+      const place = (nd, d) => { if (!nd.kids.length) { nd.x = leafX++; } else { nd.kids.forEach(k => place(k, d + 1)); nd.x = nd.kids[0].x * .35 + nd.kids[1].x * .65; } nd.d = d; pos.push(nd); };
+      place(root0, 0); const L = Math.max(1, leafX - 1), D = Math.max(...pos.map(p => p.d)), X = x => 60 + x / L * 520, Y = d => 40 + d * (300 / Math.max(D, 1));
+      pos.forEach(nd => nd.kids.forEach(k => { h += `<path d="M${X(nd.x)} ${Y(nd.d)}L${X(k.x)} ${Y(k.d)}" stroke="#2f9e44" stroke-width="3"/>`; }));
+      pos.forEach(nd => { const p = isP(nd.n); h += `<circle cx="${X(nd.x)}" cy="${Y(nd.d)}" r="22" fill="${p ? '#d3f9d8' : '#fff3bf'}" stroke="${p ? '#2f9e44' : '#e67700'}" stroke-width="3"/><text x="${X(nd.x)}" y="${Y(nd.d) + 6}" text-anchor="middle" font-size="${nd.n > 99 ? 15 : 18}" font-weight="800" fill="#1d2340">${U.bn(nd.n)}</text>`; });
+      svg.innerHTML = h;
+      const f = pf(N), grp = {}; f.forEach(p => grp[p] = (grp[p] || 0) + 1);
+      root.querySelector('#ftO').innerHTML = N < 2 ? '' : isP(N) ? t(`${U.bn(N)} নিজেই মৌলিক সংখ্যা!`, `${N} is itself prime!`) : `${U.bn(N)} = ${f.map(U.bn).join(' × ')} = ${Object.entries(grp).map(([p, k]) => U.bn(p) + (k > 1 ? `<sup>${U.bn(k)}</sup>` : '')).join(' × ')}<div class="hint">${t('উৎপাদকের সংখ্যা', 'Number of divisors')}: ${U.bn(Object.values(grp).reduce((a, k) => a * (k + 1), 1))}</div>`;
+    }
+    function venn() {
+      const fa = pf(A), fb = pf(B).slice(), com = [], onlyA = [];
+      fa.forEach(p => { const i = fb.indexOf(p); if (i >= 0) { com.push(p); fb.splice(i, 1); } else onlyA.push(p); });
+      const g = com.reduce((a, b) => a * b, 1), l = A * B / g;
+      const chips = (arr, cx, cy) => arr.map((p, i) => `<text x="${cx + ((i % 3) - 1) * 34}" y="${cy + Math.floor(i / 3) * 34 - (Math.ceil(arr.length / 3) - 1) * 17}" text-anchor="middle" font-size="22" font-weight="800" fill="#1d2340">${U.bn(p)}</text>`).join('');
+      svg.innerHTML = `<circle cx="250" cy="180" r="140" fill="#74c0fc" fill-opacity=".35" stroke="#1c7ed6" stroke-width="3"/><circle cx="390" cy="180" r="140" fill="#ffa8a8" fill-opacity=".35" stroke="#e03131" stroke-width="3"/><text x="170" y="40" font-size="24" font-weight="800" fill="#1c7ed6">${U.bn(A)}</text><text x="440" y="40" font-size="24" font-weight="800" fill="#e03131">${U.bn(B)}</text>` + chips(onlyA, 190, 186) + chips(com, 320, 186) + chips(fb, 450, 186);
+      root.querySelector('#ftO').innerHTML = `<div class="kv"><span>${t('গসাগু (HCF) = মাঝের গুণফল', 'HCF = product of the middle')}</span><b style="color:#7048e8">${com.length ? com.map(U.bn).join(' × ') + ' = ' : ''}${U.bn(g)}</b><span>${t('লসাগু (LCM) = সবার গুণফল', 'LCM = product of all')}</span><b style="color:#2f9e44">${U.bn(l)}</b><span>${t('যাচাই: গসাগু × লসাগু', 'Check: HCF × LCM')}</span><b>${U.bn(g)} × ${U.bn(l)} = ${U.bn(g * l)} = ${U.bn(A)} × ${U.bn(B)} ✓</b></div>`;
+    }
+    const draw = () => mode === 'tree' ? tree() : venn();
+    root.querySelector('#ftB').append(U.btn(t('এলোমেলো সংখ্যা', 'Random numbers'), () => { const nice = [12, 18, 24, 30, 36, 42, 48, 60, 72, 84, 90, 96, 120, 144, 180, 210, 360]; if (mode === 'tree') { N = nice[U.rand(0, nice.length - 1)]; } else { A = nice[U.rand(0, 12)]; B = nice[U.rand(0, 12)]; } Snd.play('magic'); ui(); }, 'pri'));
+    ui();
+  }
+});
+
+</script>
 <script>/* tools/fun/fake-coin.js */
 // নকল মুদ্রা খোঁজো (找次品) — দাঁড়িপাল্লায় সবচেয়ে কম ওজনে হালকা মুদ্রা বের করা
 Lab.register({
@@ -4274,6 +4679,41 @@ Lab.register({
     }
     root.querySelector('#fcB').append(U.btn(t('⚖️ মাপো', '⚖️ Weigh'), weigh, 'pri'), U.btn(t('সব নামাও', 'Clear pans'), () => { pos.fill(0); tilt = want = 0; draw(); }), U.btn(t('🔍 এটাই নকল', '🔍 This is the fake'), () => { pick = true; Snd.play('magic'); draw(); }), U.btn(t('নতুন খেলা', 'New game'), newQ));
     newQ();
+  }
+});
+
+</script>
+<script>/* tools/fun/function-machine.js */
+// রহস্যময় রোবট — ফাংশন মেশিন (神秘机器人)
+Lab.register({
+  id: 'function-machine', order: 80, name: 'রহস্যময় নিয়ম-রোবট', en: 'Mystery rule robot', zh: '神秘机器人', cat: 'algebra', grades: [3, 4, 5, 6, 7, 8, 9],
+  desc: 'রোবটে সংখ্যা দাও, ফল দেখে গোপন নিয়ম ধরো', descEn: 'Feed the robot numbers and crack its secret rule',
+  icon: '<svg viewBox="0 0 64 64"><rect x="14" y="16" width="36" height="34" rx="6" fill="#d0bfff" stroke="#5f3dc4" stroke-width="3"/><circle cx="25" cy="30" r="4" fill="#1d2340"/><circle cx="39" cy="30" r="4" fill="#1d2340"/><path d="M24 41h16" stroke="#1d2340" stroke-width="3"/><path d="M32 16V8" stroke="#5f3dc4" stroke-width="3"/><circle cx="32" cy="6" r="3" fill="#e03131"/><path d="M2 33h12M50 33h12" stroke="#e8590c" stroke-width="3"/><text x="32" y="62" text-anchor="middle" font-size="10" font-weight="900" fill="#5f3dc4">?</text></svg>',
+  help: '<p><b>কী শিখবে:</b> বীজগণিতের “ফাংশন” — একটা নিয়ম যা প্রতিটা ইনপুটকে একটা আউটপুটে বদলায়, যেমন x → ২x + ১।</p><ul><li>নিজের পছন্দের সংখ্যা রোবটে দাও, কী বের হয় দেখো। ফলগুলো তালিকায় জমবে।</li><li>নিয়ম ধরতে পারলে “পরীক্ষা” প্রশ্নের উত্তর দাও।</li><li>কৌশল: ০, ১, ২ দিয়ে শুরু করো। ০ দিলে যোগের অংশটা বোঝা যায়; ১ বাড়ালে ফল কত বাড়ে, সেটা গুণের অংশ!</li><li>বিজ্ঞানীরাও এভাবেই কাজ করেন — পরীক্ষা করে প্রকৃতির নিয়ম খোঁজেন।</li></ul>',
+  helpEn: '<p>A <b>function</b> is a rule that turns each input into an output, like x → 2x + 1.</p><ul><li>Feed the robot any number and watch what comes out. Results collect in the table.</li><li>When you think you know the rule, answer the test question.</li><li>Tip: try 0, 1, 2 first. Input 0 reveals the “add” part; how much the output grows when input grows by 1 is the “multiply” part!</li><li>Scientists work the same way — experiment to find nature’s rules.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let lvl = 1, f, rule, log = [], ask, solved = 0, busy = 0;
+    root.innerHTML = '<div id="fmL"></div><div class="col2"><svg class="fig" viewBox="0 0 400 230" id="fm"></svg><div class="box"><table class="fmT" id="fmT"></table></div></div><div id="fmI"></div><div class="box" id="fmQ" style="font-size:19px"></div><div class="row" id="fmB"></div>';
+    const svg = root.querySelector('#fm');
+    root.querySelector('#fmL').append(U.seg([[1, t('এক ধাপ', 'One step')], [2, t('দুই ধাপ', 'Two steps')], [3, t('বর্গ', 'Squares')]], 1, v => { lvl = +v; newRule(); }));
+    function newRule() {
+      const a = U.rand(2, 9), b = U.rand(1, 9), k = U.rand(0, 2);
+      if (lvl === 1) [f, rule] = k === 0 ? [x => x + b, `x + ${b}`] : k === 1 ? [x => x * a, `${a}x`] : [x => x + 10 * b, `x + ${10 * b}`];
+      else if (lvl === 2) [f, rule] = k === 0 ? [x => a * x + b, `${a}x + ${b}`] : k === 1 ? [x => a * x - b, `${a}x − ${b}`] : [x => (x + b) * a, `(x + ${b}) × ${a}`];
+      else [f, rule] = k === 0 ? [x => x * x, 'x²'] : k === 1 ? [x => x * x + b, `x² + ${b}`] : [x => x * (x + 1), 'x(x + 1)'];
+      log = []; ask = U.rand(11, 20); draw('?', '?'); table(); quiz();
+    }
+    function draw(i, o, blink) {
+      svg.innerHTML = `<rect x="130" y="40" width="140" height="130" rx="18" fill="#d0bfff" stroke="#5f3dc4" stroke-width="4"/><circle cx="175" cy="90" r="14" fill="#fff"/><circle cx="225" cy="90" r="14" fill="#fff"/><circle cx="175" cy="90" r="6" fill="#1d2340"/><circle cx="225" cy="90" r="6" fill="#1d2340"/><path d="M170 135q30 ${blink ? 20 : 8} 60 0" stroke="#1d2340" stroke-width="5" fill="none"/><path d="M200 40V18" stroke="#5f3dc4" stroke-width="4"/><circle cx="200" cy="14" r="7" fill="${blink ? '#fab005' : '#e03131'}"/><path d="M30 105h100M270 105h100" stroke="#e8590c" stroke-width="6"/><path d="M118 95l12 10-12 10M358 95l12 10-12 10" fill="none" stroke="#e8590c" stroke-width="5"/><rect x="20" y="130" width="90" height="46" rx="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/><text x="65" y="162" text-anchor="middle" font-size="24" font-weight="900">${i === '?' ? '?' : U.bn(i)}</text><rect x="290" y="130" width="90" height="46" rx="10" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/><text x="335" y="162" text-anchor="middle" font-size="24" font-weight="900">${o === '?' ? '?' : U.bn(o)}</text><text x="65" y="200" text-anchor="middle" font-size="13" fill="var(--mute)">${t('ঢোকে', 'in')}</text><text x="335" y="200" text-anchor="middle" font-size="13" fill="var(--mute)">${t('বের হয়', 'out')}</text>`;
+    }
+    const table = () => root.querySelector('#fmT').innerHTML = `<tr><th>${t('ঢোকে', 'In')} x</th><th>${t('বের হয়', 'Out')}</th></tr>` + log.map(([i, o]) => `<tr><td>${U.bn(i)}</td><td>${U.bn(o)}</td></tr>`).join('');
+    function feed(x) { const my = ++busy; draw(x, '?'); Snd.play('whoosh'); setTimeout(() => { if (my !== busy || !svg.isConnected) return; draw(x, '?', 1); Snd.play('magic'); }, 350); setTimeout(() => { if (my !== busy || !svg.isConnected) return; const o = f(x); draw(x, o); Snd.play('pop'); if (!log.some(r => r[0] === x)) { log.push([x, o]); log.sort((p, q) => p[0] - q[0]); } table(); }, 800); }
+    const I = root.querySelector('#fmI'), form = U.el('form', { class: 'ask' }); form.innerHTML = `<span>${t('রোবটকে দাও:', 'Feed the robot:')}</span><input inputmode="numeric" style="width:90px"><button class="btn">${t('ঢোকাও ▶', 'Feed ▶')}</button>`;
+    form.onsubmit = e => { e.preventDefault(); const v = parseInt(form.querySelector('input').value.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d))); if (isNaN(v) || Math.abs(v) > 999) return; feed(v); form.querySelector('input').value = ''; };
+    I.append(form, ...[0, 1, 2, 5, 10].map(v => U.btn(U.bn(v), () => feed(v))));
+    function quiz() { const Q = root.querySelector('#fmQ'); Q.innerHTML = ''; U.ask(Q, t(`পরীক্ষা: ${U.bn(ask)} দিলে কী বের হবে?`, `Test: what comes out for ${ask}?`), f(ask), () => { solved++; Q.innerHTML = `<b style="color:#2f9e44">${t('নিয়মটা ছিল', 'The rule was')}: x → ${rule.replace(/\d+/g, d => U.bn(+d))}</b> · ${t('সমাধান', 'Solved')}: ${U.bn(solved)}`; U.win(); }); }
+    root.querySelector('#fmB').append(U.btn(t('নতুন রোবট', 'New robot'), newRule, 'pri'), U.btn(t('নিয়ম দেখাও', 'Reveal rule'), () => U.toast('x → ' + rule.replace(/\d+/g, d => U.bn(+d)), 'good')));
+    newRule();
   }
 });
 
@@ -4379,6 +4819,154 @@ Lab.register({
 });
 
 </script>
+<script>/* tools/fun/illusions.js */
+// চোখের ধাঁধা জাদুঘর (错觉博物馆) — চোখ ভুল করে, মাপলে সত্য বের হয়
+Lab.register({
+  id: 'illusions', order: 92, name: 'চোখের ধাঁধা জাদুঘর', en: 'Optical illusion museum', zh: '错觉博物馆', cat: 'puzzle', grades: [2, 3, 4, 5, 6, 7, 8, 9, 10],
+  desc: 'কোন দাগটা লম্বা? আগে আন্দাজ, তারপর মেপে দেখো', descEn: 'Which line is longer? Guess first, then measure',
+  icon: '<svg viewBox="0 0 64 64"><path d="M12 20h40M12 44h40" stroke="#1d2340" stroke-width="4"/><path d="M12 20l6-6M12 20l6 6M52 20l-6-6M52 20l-6 6M12 44l-6-6M12 44l-6 6M52 44l6-6M52 44l6 6" stroke="#1d2340" stroke-width="3"/></svg>',
+  help: '<p><b>কী শিখবে:</b> আমাদের মস্তিষ্ক চারপাশ দেখে আকার বিচার করে — তাই মাঝে মাঝে ভুল করে। বিজ্ঞানে তাই চোখের আন্দাজ নয়, <b>মাপা</b> জরুরি।</p><ul><li>প্রতিটা ছবিতে আগে উত্তর বাছো, তারপর “মেপে দেখো” চাপো।</li><li>মুলার-লায়ার: তীরের মাথা বাইরে না ভেতরে, তাতে দাগ লম্বা-খাটো লাগে।</li><li>এবিংহাউস: বড় বৃত্তে ঘেরা বৃত্ত ছোট লাগে।</li><li>পোনজো: রেললাইনের মতো সরু হয়ে যাওয়া দাগে ওপরের জিনিস বড় লাগে।</li><li>জলনার: আড়াআড়ি দাগের জন্য সমান্তরাল রেখা বাঁকা লাগে।</li></ul>',
+  helpEn: '<p>The brain judges size from surroundings — and sometimes gets it wrong. That’s why science measures instead of guessing.</p><ul><li>Pick an answer for each picture, then press “Measure it”.</li><li>Müller-Lyer: arrow fins make lines look longer or shorter.</li><li>Ebbinghaus: a circle surrounded by big circles looks smaller.</li><li>Ponzo: on converging rail lines the upper object looks bigger.</li><li>Zöllner: slanted hatches make parallel lines look tilted.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let i = 0, shown = false;
+    const IL = [
+      { q: t('কোন দাগটা লম্বা?', 'Which line is longer?'), opts: [t('ওপরেরটা', 'Top'), t('নিচেরটা', 'Bottom'), t('সমান', 'Equal')], ans: 2, draw: m => `<path d="M170 90H470M170 210H470" stroke="#1d2340" stroke-width="5"/><path d="M170 90l25-25M170 90l25 25M470 90l-25-25M470 90l-25 25M170 210l-25-25M170 210l-25 25M470 210l25-25M470 210l25 25" stroke="#1d2340" stroke-width="4"/>` + (m ? `<path d="M170 40V260M470 40V260" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4"/>` : '') },
+      { q: t('কোন কমলা বৃত্তটা বড়?', 'Which orange circle is bigger?'), opts: [t('বামেরটা', 'Left'), t('ডানেরটা', 'Right'), t('সমান', 'Equal')], ans: 2, draw: m => { let h = `<circle cx="170" cy="150" r="26" fill="#f76707"/><circle cx="470" cy="150" r="26" fill="#f76707"/>`; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; h += `<circle cx="${170 + 82 * Math.cos(a)}" cy="${150 + 82 * Math.sin(a)}" r="40" fill="#adb5bd"/>`; } for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; h += `<circle cx="${470 + 46 * Math.cos(a)}" cy="${150 + 46 * Math.sin(a)}" r="10" fill="#adb5bd"/>`; } if (m) h += `<path d="M144 150H196M444 150H496" stroke="#1c7ed6" stroke-width="4"/><path d="M144 200H196M444 200H496" stroke="#e03131" stroke-width="2" stroke-dasharray="5 3"/>`; return h; } },
+      { q: t('কোন হলুদ দণ্ডটা লম্বা?', 'Which yellow bar is longer?'), opts: [t('ওপরেরটা', 'Top'), t('নিচেরটা', 'Bottom'), t('সমান', 'Equal')], ans: 2, draw: m => { let h = `<path d="M260 20L120 290M380 20L520 290" stroke="#495057" stroke-width="5"/>`; for (let y = 40; y < 290; y += 22) { const k = (y - 20) / 270, x1 = 260 - 140 * k, x2 = 380 + 140 * k; h += `<path d="M${x1 - 8} ${y}H${x2 + 8}" stroke="#adb5bd" stroke-width="2"/>`; } h += `<rect x="270" y="70" width="100" height="14" fill="#fab005"/><rect x="270" y="230" width="100" height="14" fill="#fab005"/>`; if (m) h += `<path d="M270 50V270M370 50V270" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4"/>`; return h; } },
+      { q: t('লম্বা কালো দাগগুলো কি সমান্তরাল?', 'Are the long black lines parallel?'), opts: [t('হ্যাঁ', 'Yes'), t('না, বাঁকা', 'No, tilted')], ans: 0, draw: m => { let h = ''; for (let r = 0; r < 5; r++) { const y = 40 + r * 55; h += `<path d="M90 ${y}H550" stroke="#1d2340" stroke-width="4"/>`; for (let x = 110; x < 540; x += 30) h += `<path d="M${x - 10} ${y + (r % 2 ? 12 : -12)}L${x + 10} ${y - (r % 2 ? 12 : -12)}" stroke="#1d2340" stroke-width="2.5"/>`; } if (m) for (let r = 0; r < 5; r++) h += `<path d="M90 ${40 + r * 55}H550" stroke="#e03131" stroke-width="2" opacity=".9"/>`; return h; } },
+      { q: t('দুটো টেবিলের ওপরের অংশ কি একই আকারের?', 'Are the two table tops the same shape?'), opts: [t('হ্যাঁ', 'Yes'), t('না', 'No')], ans: 0, draw: m => { const tp = (cx, cy, rot) => `<g transform="translate(${cx} ${cy}) rotate(${rot})"><path d="M-110 -40L60 -40L110 40L-60 40z" fill="#c0874a" stroke="#6b3e17" stroke-width="3"/></g>`; let h = tp(180, 150, 0) + tp(470, 150, 70); if (m) h += `<g transform="translate(180 150)" opacity=".55"><path d="M-110 -40L60 -40L110 40L-60 40z" fill="none" stroke="#e03131" stroke-width="3" stroke-dasharray="6 4"/></g><g transform="translate(470 150) rotate(70)"><path d="M-110 -40L60 -40L110 40L-60 40z" fill="none" stroke="#e03131" stroke-width="3" stroke-dasharray="6 4"/></g>`; return h; } }
+    ];
+    root.innerHTML = '<div class="box" id="ilQ" style="font-size:20px;text-align:center"></div><svg class="fig" viewBox="0 0 640 300" id="il" style="max-width:700px"></svg><div class="row" id="ilO" style="justify-content:center"></div><div class="row" id="ilB" style="justify-content:center"></div><p class="hint" id="ilE" style="text-align:center"></p>';
+    const svg = root.querySelector('#il');
+    function load() { shown = false; const I = IL[i]; root.querySelector('#ilQ').innerHTML = `${U.bn(i + 1)}/${U.bn(IL.length)} · ${I.q}`; svg.innerHTML = I.draw(false); root.querySelector('#ilE').innerHTML = ''; const O = root.querySelector('#ilO'); O.innerHTML = ''; I.opts.forEach((o, k) => O.append(U.btn(o, () => { k === I.ans ? U.good(t('ঠিক! চোখকে ফাঁকি দিতে পারেনি।', 'Right! Your eyes weren’t fooled.')) : U.bad(t('চোখ ফাঁকি দিয়েছে! মেপে দেখো।', 'Your eyes were fooled! Measure it.')); measure(); }))); Snd.play('whoosh'); }
+    function measure() { if (shown) return; shown = true; svg.innerHTML = IL[i].draw(true); Snd.play('magic'); root.querySelector('#ilE').innerHTML = [t('দুই দাগ হুবহু সমান — শুধু তীরের দিক আলাদা।', 'Both lines are exactly equal — only the fins differ.'), t('দুটো কমলা বৃত্ত হুবহু সমান।', 'Both orange circles are exactly the same size.'), t('দুটো দণ্ড হুবহু সমান লম্বা।', 'Both bars are exactly the same length.'), t('সব রেখা পুরোপুরি সমান্তরাল!', 'All the lines are perfectly parallel!'), t('একই আকার, শুধু ঘোরানো — বিখ্যাত “শেপার্ডের টেবিল”।', 'The same shape, just rotated — the famous “Shepard tables”.')][i]; }
+    root.querySelector('#ilB').append(U.btn(t('📏 মেপে দেখো', '📏 Measure it'), measure), U.btn(t('পরেরটা ➜', 'Next ➜'), () => { i = (i + 1) % IL.length; load(); }, 'pri'));
+    load();
+  }
+});
+
+</script>
+<script>/* tools/fun/mental-math.js */
+// ঝটপট মুখে অঙ্ক + দুজনের লড়াই (快速口算 / 口算挑战 / 数学对战)
+Lab.register({
+  id: 'mental-math', order: 14, name: 'ঝটপট অঙ্ক ও লড়াই', en: 'Quick maths & duel', zh: '口算挑战·数学对战', cat: 'operation', grades: [1, 2, 3, 4, 5, 6],
+  desc: '৬০ সেকেন্ডে কতগুলো? অথবা এক ফোনে দুজনের লড়াই', descEn: 'How many in 60 seconds? Or a two-player duel on one phone',
+  icon: '<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="24" fill="#fff" stroke="#d6336c" stroke-width="4"/><path d="M32 34V18" stroke="#1d2340" stroke-width="4" stroke-linecap="round"/><path d="M32 34l10 6" stroke="#e03131" stroke-width="4" stroke-linecap="round"/><path d="M26 6h12" stroke="#d6336c" stroke-width="5" stroke-linecap="round"/><text x="32" y="54" text-anchor="middle" font-size="9" font-weight="900" fill="#d6336c">7×8</text></svg>',
+  help: '<p><b>কী শিখবে:</b> মুখে দ্রুত হিসাব — যোগ, বিয়োগ, নামতা। প্রতিদিন ৫ মিনিট চর্চায় অনেক উন্নতি হয়।</p><ul><li><b>একা:</b> ৬০ সেকেন্ডে যত বেশি পারো। তোমার সেরা স্কোর মনে রাখা হবে (শুধু এই ডিভাইসে)।</li><li><b>দুজনের লড়াই:</b> ফোন টেবিলে রাখো, দুজন দুই দিকে বসো। একই প্রশ্ন দুজনের কাছে — যে আগে ঠিক উত্তরে চাপবে সে পয়েন্ট পাবে। ভুল চাপলে ১ পয়েন্ট কাটা!</li><li>কৌশল: ৯ যোগ করতে ১০ যোগ করে ১ বাদ দাও; ৫ দিয়ে গুণ করতে ১০ দিয়ে গুণ করে অর্ধেক করো।</li></ul>',
+  helpEn: '<p>Fast mental arithmetic — adding, subtracting, times tables. Five minutes a day makes a big difference.</p><ul><li><b>Solo:</b> as many as you can in 60 seconds. Your best score is remembered (on this device only).</li><li><b>Duel:</b> put the phone flat between two players. Both see the same question — first correct tap scores. A wrong tap loses a point!</li><li>Tips: to add 9, add 10 and take 1; to multiply by 5, multiply by 10 and halve.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let lvl = 'a20', mode = 'solo', q, timer, left = 60, sc = [0, 0], buf = '', lock = false;
+    root.innerHTML = '<div id="mmM"></div><div id="mmL"></div><div id="mmA"></div>';
+    root.querySelector('#mmM').append(U.seg([['solo', t('⏱ একা ৬০ সেকেন্ড', '⏱ Solo 60 s')], ['duel', t('⚔️ দুজনের লড়াই', '⚔️ Two-player duel')]], 'solo', v => { mode = v; stop(); idle(); }));
+    root.querySelector('#mmL').append(U.seg([['a20', t('২০-এর মধ্যে ±', '± within 20')], ['a100', t('১০০-এর মধ্যে ±', '± within 100')], ['mul', t('নামতা ×', 'Times ×')], ['div', t('ভাগ ÷', 'Divide ÷')], ['mix', t('মিশ্র', 'Mixed')]], 'a20', v => { lvl = v; stop(); idle(); }));
+    const A = root.querySelector('#mmA');
+    function gen() {
+      const L = lvl === 'mix' ? ['a20', 'a100', 'mul', 'div'][U.rand(0, 3)] : lvl; let a, b, op, ans;
+      if (L === 'a20' || L === 'a100') { const m = L === 'a20' ? 20 : 100; a = U.rand(1, m); b = U.rand(1, m); if (Math.random() < .5) { op = '+'; if (a + b > m) b = U.rand(1, m - a || 1); ans = a + b; } else { op = '−'; if (b > a) [a, b] = [b, a]; ans = a - b; } }
+      else if (L === 'mul') { a = U.rand(2, 10); b = U.rand(2, 10); op = '×'; ans = a * b; }
+      else { b = U.rand(2, 10); ans = U.rand(1, 10); a = b * ans; op = '÷'; }
+      const opts = new Set([ans]); while (opts.size < 4) { const d = ans + U.rand(-5, 5) || ans + 6; if (d >= 0) opts.add(d); }
+      return { s: `${U.bn(a)} ${op} ${U.bn(b)}`, ans, opts: U.shuffle([...opts]) };
+    }
+    const stop = () => { clearInterval(timer); timer = 0; };
+    function idle() {
+      const best = U.store.get('mm_best_' + lvl, 0);
+      A.innerHTML = `<div class="box" style="text-align:center;font-size:20px">${mode === 'solo' ? t(`৬০ সেকেন্ডে যত বেশি পারো! সেরা: <b>${U.bn(best)}</b>`, `As many as you can in 60 s! Best: <b>${best}</b>`) : t('ফোনটা দুজনের মাঝে সমান করে রাখো। ওপরের জনের প্রশ্ন উল্টো দেখাবে।', 'Lay the phone flat between you. The top player’s side is upside down.')}</div>`;
+      A.append(U.btn(t('▶ শুরু', '▶ Start'), mode === 'solo' ? solo : duel, 'pri'));
+    }
+    function solo() {
+      sc = [0, 0]; left = 60; buf = ''; q = gen();
+      A.innerHTML = '<div class="box" style="text-align:center"><div id="mmT" style="font-size:18px"></div><div class="big" id="mmQ"></div><div style="font-size:30px;font-weight:800;min-height:40px" id="mmD"></div></div><div class="keypad" id="mmK" style="max-width:360px;margin:auto"></div>';
+      const K = A.querySelector('#mmK'); K.innerHTML = [7, 8, 9, 4, 5, 6, 1, 2, 3, 'C', 0, 'OK'].map(k => `<button class="btn ${k === 'OK' ? 'pri' : ''}" data-k="${k}">${k === 'C' ? '⌫' : k === 'OK' ? '✓' : U.bn(k)}</button>`).join('');
+      const show = () => { A.querySelector('#mmQ').textContent = q.s + ' = ?'; A.querySelector('#mmD').textContent = U.bn(buf); A.querySelector('#mmT').innerHTML = `⏱ <b>${U.bn(left)}</b> · ${t('সঠিক', 'Correct')}: <b>${U.bn(sc[0])}</b>`; };
+      K.onclick = e => { const b = e.target.closest('[data-k]'); if (!b || !timer) return; const k = b.dataset.k; if (k === 'C') buf = buf.slice(0, -1); else if (k === 'OK') { if (+buf === q.ans) { sc[0]++; Snd.play('good'); } else { Snd.play('bad'); U.toast(`${q.s} = ${U.bn(q.ans)}`, 'bad'); } buf = ''; q = gen(); } else if (buf.length < 3) { buf += k; Snd.play('tick'); if (+buf === q.ans) { sc[0]++; Snd.play('good'); buf = ''; q = gen(); } } show(); };
+      stop(); timer = setInterval(() => { if (!A.isConnected) return stop(); left--; if (left <= 0) { stop(); const best = U.store.get('mm_best_' + lvl, 0); if (sc[0] > best) U.store.set('mm_best_' + lvl, sc[0]); U.win(sc[0] > best ? t(`নতুন রেকর্ড: ${U.bn(sc[0])}! 🏆`, `New record: ${sc[0]}! 🏆`) : t(`সময় শেষ! ${U.bn(sc[0])}টা ঠিক`, `Time! ${sc[0]} correct`)); idle(); } else show(); }, 1000); show();
+    }
+    function duel() {
+      sc = [0, 0]; lock = false; q = gen();
+      A.innerHTML = `<div class="duel"><div class="half top" data-p="1"></div><div class="mid" id="mmS"></div><div class="half" data-p="0"></div></div>`;
+      const H = [...A.querySelectorAll('.half')];
+      const render = () => { H.forEach(h => { h.innerHTML = `<div class="dq">${q.s} = ?</div><div class="dopts">${q.opts.map(o => `<button data-o="${o}">${U.bn(o)}</button>`).join('')}</div>`; }); A.querySelector('#mmS').innerHTML = `<span style="color:#e03131">${t('লাল', 'Red')} ${U.bn(sc[1])}</span> · ${U.bn(10)} ${t('পয়েন্টে জয়', 'to win')} · <span style="color:#1c7ed6">${t('নীল', 'Blue')} ${U.bn(sc[0])}</span>`; };
+      A.querySelector('.duel').addEventListener('pointerdown', e => {
+        const b = e.target.closest('[data-o]'); if (!b || lock) return; const p = +b.closest('.half').dataset.p;
+        if (+b.dataset.o === q.ans) { sc[p]++; lock = true; b.classList.add('ok'); Snd.play('good'); if (sc[p] >= 10) { render(); U.win(p ? t('লাল জিতেছে! 🏆', 'Red wins! 🏆') : t('নীল জিতেছে! 🏆', 'Blue wins! 🏆')); setTimeout(() => A.isConnected && idle(), 1800); return; } setTimeout(() => { if (!A.isConnected) return; q = gen(); lock = false; render(); }, 700); }
+        else { sc[p] = Math.max(0, sc[p] - 1); b.classList.add('no'); Snd.play('bad'); setTimeout(render, 300); }
+      });
+      render();
+    }
+    idle();
+  }
+});
+
+</script>
+<script>/* tools/fun/negative-numbers.js */
+// ঋণাত্মক সংখ্যা: লিফট আর সংখ্যারেখা (负数大作战)
+Lab.register({
+  id: 'negative-numbers', order: 8, name: 'ঋণাত্মক সংখ্যার লিফট', en: 'Negative-number lift', zh: '负数大作战', cat: 'number', grades: [5, 6, 7, 8],
+  desc: 'বেসমেন্টে নামো, ছাদে ওঠো — শূন্যের নিচেও সংখ্যা আছে', descEn: 'Go down to the basement, up to the roof — numbers below zero',
+  icon: '<svg viewBox="0 0 64 64"><rect x="20" y="4" width="24" height="56" rx="3" fill="#f1f3f5" stroke="#495057" stroke-width="2"/><path d="M20 36h24" stroke="#e03131" stroke-width="3"/><rect x="24" y="40" width="16" height="14" fill="#74c0fc"/><text x="52" y="20" font-size="10" font-weight="800">+3</text><text x="52" y="39" font-size="10" font-weight="800">0</text><text x="52" y="58" font-size="10" font-weight="800" fill="#e03131">−2</text></svg>',
+  help: '<p><b>কী শিখবে:</b> শূন্যের নিচের সংখ্যা: −১, −২… বাস্তবে: ভবনের বেসমেন্ট (B1 = −১ তলা), শীতের তাপমাত্রা, ব্যাংকের ঋণ, সমুদ্রপৃষ্ঠের নিচের গভীরতা।</p><ul><li>যোগ (+) মানে ওপরে ওঠা, বিয়োগ (−) মানে নিচে নামা।</li><li>ঋণাত্মক সংখ্যা <b>বিয়োগ</b> করা মানে ওপরে ওঠা: ২ − (−৩) = ২ + ৩ = ৫। (ঋণ মাফ করে দিলে তুমি ধনী হও!)</li><li>সংখ্যারেখায় যে যত বামে, সে তত ছোট: −৫ < −২।</li><li>লিফটের বোতাম চেপে তলা বদলাও, তারপর প্রশ্নের উত্তর দাও।</li></ul>',
+  helpEn: '<p>Numbers below zero: −1, −2… In real life: basements (B1 = floor −1), winter temperatures, debts, depth below sea level.</p><ul><li>Adding (+) means going up; subtracting (−) means going down.</li><li><b>Subtracting</b> a negative means going up: 2 − (−3) = 2 + 3 = 5. (Cancel a debt and you’re richer!)</li><li>Further left on the number line is smaller: −5 < −2.</li><li>Press lift buttons to move, then answer the question.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let fl = 0, pos = 0, raf, qa, qb, qop, ans;
+    root.innerHTML = '<div class="col2"><svg class="fig" viewBox="0 0 300 470" id="ng" style="max-width:300px;margin:auto"></svg><div><div class="box" id="ngQ" style="font-size:22px"></div><div id="ngA"></div><div class="row" id="ngB"></div><svg class="fig" viewBox="0 0 400 70" id="ngL"></svg></div></div>';
+    const svg = root.querySelector('#ng'), L = root.querySelector('#ngL'), Y = f => 250 - f * 40;
+    const sgn = v => (v < 0 ? '−' : '') + U.bn(Math.abs(v));
+    function draw() {
+      let h = `<rect x="60" y="${Y(5.5)}" width="140" height="${Y(-5.5) - Y(5.5)}" fill="#f1f3f5" stroke="#495057" stroke-width="3"/><rect x="0" y="${Y(0) + 20}" width="300" height="${Y(-5.5) - Y(0) - 20}" fill="#8d5a2b" opacity=".2"/><text x="250" y="${Y(0) + 44}" text-anchor="middle" font-size="13" fill="#8d5a2b" font-weight="800">${t('মাটির নিচে', 'Underground')}</text><text x="250" y="${Y(4)}" text-anchor="middle" font-size="22">☁️</text>`;
+      for (let f = -5; f <= 5; f++) h += `<path d="M60 ${Y(f) + 20}H200" stroke="#adb5bd"/><text x="40" y="${Y(f) + 6}" text-anchor="end" font-weight="800" font-size="16" fill="${f < 0 ? '#e03131' : f ? '#1c7ed6' : 'var(--ink)'}">${sgn(f)}</text><text x="216" y="${Y(f) + 6}" font-size="12" fill="var(--mute)">${f < 0 ? 'B' + U.bn(-f) : f === 0 ? t('নিচতলা', 'Ground') : ''}</text>`;
+      h += `<path d="M60 ${Y(0) + 20}H200" stroke="var(--ink)" stroke-width="3"/>`;
+      h += `<g transform="translate(0 ${Y(pos) - 18})"><rect x="78" y="0" width="104" height="36" rx="4" fill="#74c0fc" stroke="#1c7ed6" stroke-width="3"/><text x="130" y="25" text-anchor="middle" font-size="20">🧑</text></g>`;
+      svg.innerHTML = h;
+      let l = `<path d="M10 35H390" stroke="var(--ink)" stroke-width="2"/>`;
+      for (let i = -10; i <= 10; i++) { const x = 200 + i * 18; l += `<path d="M${x} 29V41" stroke="var(--ink)" stroke-width="${i ? 1 : 3}"/>${i % 2 === 0 ? `<text x="${x}" y="60" text-anchor="middle" font-size="12" fill="${i < 0 ? '#e03131' : 'var(--ink)'}">${sgn(i)}</text>` : ''}`; }
+      l += `<circle cx="${200 + pos * 18}" cy="35" r="7" fill="#1c7ed6"/>`; L.innerHTML = l;
+    }
+    function go(to) { fl = Math.max(-5, Math.min(5, to)); cancelAnimationFrame(raf); Snd.play('slide'); const step = () => { if (!svg.isConnected) return; pos += (fl - pos) * .12; draw(); if (Math.abs(fl - pos) > .01) raf = requestAnimationFrame(step); else { pos = fl; draw(); Snd.play('tick'); } }; step(); }
+    function newQ() {
+      do { qa = U.rand(-5, 5); qb = U.rand(1, 5) * (Math.random() < .4 ? -1 : 1); qop = Math.random() < .5 ? '+' : '−'; ans = qop === '+' ? qa + qb : qa - qb; } while (ans < -5 || ans > 5);
+      go(qa); const B = qb < 0 ? `(${sgn(qb)})` : sgn(qb);
+      root.querySelector('#ngQ').innerHTML = `${t('লিফট আছে', 'The lift is at')} <b>${sgn(qa)}</b> ${t('তলায়', '')}. <span class="formula">${sgn(qa)} ${qop} ${B} = ?</span>`;
+      const A = root.querySelector('#ngA'); A.innerHTML = '';
+      const f = U.el('div', { class: 'row' }); for (let v = -5; v <= 5; v++) f.append(U.btn(sgn(v), () => { if (v === ans) { go(ans); U.good(qop === '−' && qb < 0 ? t('ঋণাত্মক বিয়োগ = ওপরে ওঠা!', 'Subtracting a negative = going up!') : null); setTimeout(() => A.isConnected && newQ(), 1500); } else U.bad(); }));
+      A.append(f);
+    }
+    const B = root.querySelector('#ngB');
+    B.append(U.btn('⬆ +১'.replace('১', U.lang === 'en' ? '1' : '১'), () => go(fl + 1)), U.btn('⬇ −১'.replace('১', U.lang === 'en' ? '1' : '১'), () => go(fl - 1)), U.btn(t('নতুন প্রশ্ন', 'New question'), newQ, 'pri'));
+    draw(); newQ();
+  }
+});
+
+</script>
+<script>/* tools/fun/nim.js */
+// কে বলবে ২১? — জেতার কৌশলের খেলা (抢数游戏 / 策略对战)
+Lab.register({
+  id: 'nim', order: 91, name: 'কে আগে ২১ বলবে?', en: 'Race to 21', zh: '抢数游戏', cat: 'puzzle', grades: [3, 4, 5, 6, 7, 8, 9, 10],
+  desc: 'পালা করে ১-৩ যোগ করো — গোপন কৌশল খুঁজে কম্পিউটারকে হারাও', descEn: 'Take turns adding 1–3 — find the secret and beat the computer',
+  icon: '<svg viewBox="0 0 64 64"><circle cx="18" cy="32" r="14" fill="#a5d8ff" stroke="#1c7ed6" stroke-width="3"/><circle cx="46" cy="32" r="14" fill="#ffc9c9" stroke="#e03131" stroke-width="3"/><text x="18" y="37" text-anchor="middle" font-size="13" font-weight="900">+2</text><text x="46" y="37" text-anchor="middle" font-size="13" font-weight="900">21</text></svg>',
+  help: '<p><b>কী শিখবে:</b> পেছন থেকে চিন্তা করা (backward reasoning) আর গেম থিওরি।</p><ul><li>০ থেকে শুরু। পালা করে ১, ২ বা ৩ যোগ করো। যে ঠিক লক্ষ্যের সংখ্যাটা (২১) বলবে, সে জিতবে।</li><li>কম্পিউটারের বিরুদ্ধে বা বন্ধুর সাথে দুজনে খেলো।</li><li><b>গোপন কৌশল (খেলার পরে দেখো!):</b> ২১ বলতে হলে তোমাকে ১৭ বলতে হবে — কারণ তখন বন্ধু যা-ই যোগ করুক (১-৩), তুমি বাকিটা যোগ করে ২১ বলবে। একইভাবে ১৩, ৯, ৫, ১… সংখ্যাগুলোর পার্থক্য ৪ = ৩ + ১।</li><li>নিয়ম বদলে (সর্বোচ্চ যোগ বা লক্ষ্য) দেখো কৌশল কীভাবে বদলায়।</li></ul>',
+  helpEn: '<p>Backward reasoning and game theory.</p><ul><li>Start at 0. Take turns adding 1, 2 or 3. Whoever says exactly the target (21) wins.</li><li>Play the computer or a friend.</li><li><b>Secret (look after playing!):</b> to say 21 you must say 17 — whatever your friend adds (1–3), you add the rest. Likewise 13, 9, 5, 1… they differ by 4 = 3 + 1.</li><li>Change the rules (max step or target) and see how the strategy changes.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let G = 21, K = 3, n = 0, turn = 0, vs = 'cpu', over = false, hist = [];
+    root.innerHTML = '<div class="row" id="nmM"></div><div class="row" id="nmS"></div><div class="box" id="nmQ" style="font-size:20px;text-align:center"></div><div id="nmL" class="nimLine"></div><div class="row" id="nmB" style="justify-content:center"></div><div class="row" id="nmC" style="justify-content:center"></div><div class="box" id="nmH" hidden></div>';
+    root.querySelector('#nmM').append(U.seg([['cpu', t('🤖 কম্পিউটারের সাথে', '🤖 vs computer')], ['two', t('👫 দুজনে', '👫 Two players')]], 'cpu', v => { vs = v; reset(); }));
+    root.querySelector('#nmS').append(U.slider(t('লক্ষ্য', 'Target'), 10, 40, G, 1, v => { G = v; reset(); }), U.slider(t('সর্বোচ্চ যোগ', 'Max step'), 2, 5, K, 1, v => { K = v; reset(); }));
+    const name = p => vs === 'cpu' ? (p ? t('কম্পিউটার', 'Computer') : t('তুমি', 'You')) : (p ? t('খেলোয়াড় ২', 'Player 2') : t('খেলোয়াড় ১', 'Player 1'));
+    function reset() { n = 0; turn = 0; over = false; hist = []; root.querySelector('#nmH').hidden = true; draw(); }
+    function draw() {
+      root.querySelector('#nmQ').innerHTML = over ? `🏆 <b>${name(turn)}</b> ${t('জিতেছে!', 'wins!')}` : `${t('এখন', 'Now')}: <b style="font-size:32px">${U.bn(n)}</b> / ${U.bn(G)} · ${t('পালা', 'Turn')}: <b style="color:${turn ? '#e03131' : '#1c7ed6'}">${name(turn)}</b>`;
+      root.querySelector('#nmL').innerHTML = Array.from({ length: G + 1 }, (_, i) => { const h = hist.find(x => x[0] === i); return `<span style="${h ? `background:${h[1] ? '#ffc9c9' : '#a5d8ff'}` : ''}${i === n ? ';outline:3px solid var(--ink)' : ''}">${U.bn(i)}</span>`; }).join('');
+      const B = root.querySelector('#nmB'); B.innerHTML = '';
+      if (!over && !(vs === 'cpu' && turn === 1)) for (let k = 1; k <= K && n + k <= G; k++) B.append(U.btn('+' + U.bn(k), () => move(k), 'pri'));
+    }
+    function move(k) { n += k; hist.push([n, turn]); Snd.play('pop', 1 + n / G * .6); if (n === G) { over = true; draw(); vs === 'cpu' && turn === 1 ? U.bad(t('কম্পিউটার জিতল! কৌশলটা খুঁজে বের করো…', 'The computer won! Find the secret…')) : U.win(); root.querySelector('#nmH').hidden = false; hint(); return; } turn = 1 - turn; draw(); if (vs === 'cpu' && turn === 1) setTimeout(() => { if (!root.isConnected || over) return; const want = (G - n) % (K + 1); move(want || U.rand(1, Math.min(K, G - n))); }, 700); }
+    function hint() { const w = []; for (let x = G; x >= 0; x -= K + 1) w.unshift(x); root.querySelector('#nmH').innerHTML = `🔑 ${t('জেতার সংখ্যা', 'Winning numbers')}: <b>${w.map(U.bn).join(', ')}</b><br>${t(`এগুলো বলতে পারলে জয় নিশ্চিত — পার্থক্য সবসময় ${U.bn(K + 1)} = সর্বোচ্চ যোগ + ১।`, `Say these and you can’t lose — they differ by ${K + 1} = max step + 1.`)}${w[0] === 0 ? t(' এখানে ০ জেতার সংখ্যা, তাই যে দ্বিতীয়তে খেলে সে-ই জিততে পারে!', ' Here 0 is a winning number, so the second player can always win!') : ''}`; }
+    root.querySelector('#nmC').append(U.btn(t('নতুন খেলা', 'New game'), reset), U.btn(t('🔑 কৌশল দেখাও', '🔑 Show the secret'), () => { root.querySelector('#nmH').hidden = false; hint(); }));
+    reset();
+  }
+});
+
+</script>
 <script>/* tools/fun/nonogram.js */
 // নোনোগ্রাম / পিক্সেল ছবি (数织像素画) — সারি-কলামের সংকেত দেখে লুকানো ছবি আঁকো
 Lab.register({
@@ -4427,6 +5015,137 @@ Lab.register({
     }
     root.querySelector('#ngB').append(U.btn(t('সব মুছো', 'Clear'), () => { st.fill(0); draw(); }), U.btn(t('একটা সূত্র দাও', 'Give a hint'), () => { const k = sol.findIndex((v, k) => (v === 1) !== (st[k] === 1)); if (k < 0) return; st[k] = sol[k] ? 1 : 2; Snd.play('magic'); draw(); check(); }), U.btn(t('পরের ছবি', 'Next picture'), () => { pi = (pi + 1) % PICS.length; root.querySelector('#ngP [data-v="' + pi + '"]').click(); }, 'pri'));
     load();
+  }
+});
+
+</script>
+<script>/* tools/fun/optimize.js */
+// সময় বাঁচাও: পরোটা ভাজার অঙ্ক (优化 / 烙饼问题)
+Lab.register({
+  id: 'optimize', order: 74, name: 'সময় বাঁচাও: পরোটা ভাজা', en: 'Save time: frying parathas', zh: '优化·烙饼问题', cat: 'problem', grades: [4, 5, 6, 7],
+  desc: 'তাওয়ায় একসাথে ২টা — ৩টা পরোটা কত কম সময়ে?', descEn: 'The pan holds 2 — how fast can you fry 3?',
+  icon: '<svg viewBox="0 0 64 64"><ellipse cx="28" cy="38" rx="24" ry="14" fill="#495057"/><path d="M50 36h12" stroke="#495057" stroke-width="5" stroke-linecap="round"/><ellipse cx="20" cy="35" rx="9" ry="5" fill="#ffd43b" stroke="#e67700" stroke-width="2"/><ellipse cx="36" cy="35" rx="9" ry="5" fill="#ffa94d" stroke="#e67700" stroke-width="2"/><text x="28" y="14" text-anchor="middle" font-size="11" font-weight="900" fill="#e03131">⏱ 9</text></svg>',
+  help: '<p><b>কী শিখবে:</b> “অপটিমাইজেশন” — একই কাজ সবচেয়ে কম সময়ে বা কম খরচে করার চিন্তা। প্রকৌশলী, কম্পিউটার বিজ্ঞানী আর কারখানার ম্যানেজাররা প্রতিদিন এটা করেন।</p><ul><li>তাওয়ায় একসাথে ২টা পরোটা ধরে। প্রতি পিঠ ভাজতে ৩ মিনিট, প্রতিটার দুই পিঠই ভাজতে হবে।</li><li>পরোটায় চাপলে তাওয়ায় ওঠে (সর্বোচ্চ ২টা), তারপর “৩ মিনিট ভাজো” চাপো।</li><li><b>রহস্য:</b> ৩টা পরোটায় ৬টা পিঠ, তাওয়া প্রতিবার ২টা পিঠ ভাজে → ৩ বারে = ৯ মিনিট! (সোজা পথে ১২ মিনিট লাগে)</li><li>কৌশল: তাওয়া কখনো যেন অর্ধেক খালি না থাকে।</li><li>একই চিন্তা: চা বানাতে পানি ফুটতে ফুটতে কাপ ধুয়ে নাও — দুটো কাজ একসাথে।</li></ul>',
+  helpEn: '<p><b>Optimisation</b> — doing a job in the least time or cost. Engineers, computer scientists and factory managers do this every day.</p><ul><li>The pan holds 2 parathas. Each side takes 3 minutes; both sides must be fried.</li><li>Tap parathas to put them on the pan (max 2), then press “Fry 3 minutes”.</li><li><b>Secret:</b> 3 parathas have 6 sides, the pan fries 2 sides each round → 3 rounds = 9 minutes! (The obvious way takes 12.)</li><li>Tip: never leave half the pan empty.</li><li>Same idea: wash the cups while the water boils for tea.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let n = 3, side, pan, time, log;
+    root.innerHTML = '<div id="opN"></div><div class="box" id="opQ" style="font-size:19px"></div><svg class="fig" viewBox="0 0 640 200" id="op" style="max-width:640px"></svg><div class="row" id="opP" style="justify-content:center"></div><div class="row" id="opB" style="justify-content:center"></div><div class="box hint" id="opL"></div>';
+    const svg = root.querySelector('#op');
+    root.querySelector('#opN').append(U.seg([2, 3, 4, 5].map(k => [k, U.bn(k) + t('টা পরোটা', ' parathas')]), 3, v => { n = +v; reset(); }));
+    const best = () => n === 1 ? 6 : Math.ceil(n) * 3;
+    function reset() { side = Array(n).fill(0); pan = []; time = 0; log = []; draw(); }
+    function draw() {
+      let h = `<ellipse cx="320" cy="110" rx="200" ry="70" fill="#343a40"/><path d="M515 105h110" stroke="#343a40" stroke-width="16" stroke-linecap="round"/><ellipse cx="320" cy="105" rx="185" ry="60" fill="#495057"/>`;
+      pan.forEach((i, k) => { const x = 250 + k * 140; h += `<ellipse cx="${x}" cy="102" rx="62" ry="34" fill="${side[i] ? '#ffa94d' : '#ffe8a1'}" stroke="#e67700" stroke-width="3"/><text x="${x}" y="110" text-anchor="middle" font-weight="900" font-size="22">${U.bn(i + 1)}</text>`; });
+      svg.innerHTML = h + `<text x="20" y="30" font-size="22" font-weight="900" fill="#e03131">⏱ ${U.bn(time)} ${t('মিনিট', 'min')}</text>`;
+      root.querySelector('#opP').innerHTML = side.map((s, i) => `<button class="btn ${pan.includes(i) ? 'pri' : ''}" data-i="${i}" style="flex-direction:column;min-width:76px;line-height:1.2"><b style="font-size:20px">🫓 ${U.bn(i + 1)}</b><small>${s === 0 ? t('কাঁচা', 'raw') : s === 1 ? t('এক পিঠ ✓', '1 side ✓') : t('দুই পিঠ ✓✓', 'done ✓✓')}</small></button>`).join('');
+      root.querySelector('#opQ').innerHTML = t(`${U.bn(n)}টা পরোটার দুই পিঠ ভাজো। তাওয়ায় একসাথে ২টা, প্রতি পিঠ ৩ মিনিট। সবচেয়ে কম কত সময়ে পারবে?`, `Fry both sides of ${n} parathas. The pan holds 2; each side takes 3 min. What’s the fastest?`);
+      root.querySelector('#opL').innerHTML = log.join('<br>') || t('পরোটায় চেপে তাওয়ায় তোলো।', 'Tap parathas to put them on the pan.');
+    }
+    root.querySelector('#opP').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; if (side[i] === 2) return U.toast(t('এটা তো ভাজা শেষ!', 'That one is done!')); if (pan.includes(i)) pan = pan.filter(x => x !== i); else if (pan.length < 2) pan.push(i); else return U.toast(t('তাওয়ায় ২টার বেশি ধরে না', 'The pan only holds 2')); Snd.play('drop'); draw(); });
+    function fry() {
+      if (!pan.length) return U.toast(t('আগে তাওয়ায় পরোটা দাও', 'Put a paratha on the pan first'));
+      time += 3; pan.forEach(i => side[i]++); log.push(`${U.bn(time - 3)}–${U.bn(time)} ${t('মিনিট', 'min')}: ${pan.map(i => '🫓' + U.bn(i + 1)).join(' + ')}${pan.length < 2 ? t(' (তাওয়ার অর্ধেক খালি!)', ' (half the pan empty!)') : ''}`);
+      pan = []; Snd.play('water'); draw();
+      if (side.every(s => s === 2)) time <= best() ? U.win(t(`দারুণ! মাত্র ${U.bn(time)} মিনিটে — এর চেয়ে কম সম্ভব নয়।`, `Brilliant! Only ${time} min — the fastest possible.`)) : U.good(t(`শেষ! ${U.bn(time)} মিনিট লাগল। ${U.bn(best())} মিনিটে সম্ভব — আবার চেষ্টা করো!`, `Done in ${time} min. ${best()} min is possible — try again!`));
+    }
+    root.querySelector('#opB').append(U.btn(t('🔥 ৩ মিনিট ভাজো', '🔥 Fry 3 minutes'), fry, 'pri'), U.btn(t('আবার শুরু', 'Restart'), reset));
+    reset();
+  }
+});
+
+</script>
+<script>/* tools/fun/pi-wheel.js */
+// চাকা গড়িয়ে π মাপো (圆周长测量)
+Lab.register({
+  id: 'pi-wheel', order: 33, name: 'চাকা গড়িয়ে π', en: 'Roll a wheel to find π', zh: '圆周长测量', cat: 'geometry', grades: [5, 6, 7, 8],
+  desc: 'যেকোনো বৃত্তের পরিধি ÷ ব্যাস = ৩.১৪…', descEn: 'For any circle, circumference ÷ diameter = 3.14…',
+  icon: '<svg viewBox="0 0 64 64"><circle cx="20" cy="30" r="14" fill="#fff" stroke="#1c7ed6" stroke-width="3"/><path d="M6 30h28" stroke="#e03131" stroke-width="2"/><path d="M4 48h56" stroke="#1d2340" stroke-width="3"/><path d="M20 48h40" stroke="#fab005" stroke-width="5"/><text x="44" y="40" font-size="13" font-weight="900" fill="#e67700">π</text></svg>',
+  help: '<p><b>কী শিখবে:</b> বৃত্ত যত বড় বা ছোটই হোক, <b>পরিধি ÷ ব্যাস</b> সবসময় একই — প্রায় <b>৩.১৪১৬</b>। এই সংখ্যার নাম π (পাই)।</p><ul><li>চাকাটা এক পাক গড়ালে মাটিতে যে দাগ পড়ে, সেটাই পরিধি।</li><li>দেখো, লাল ব্যাস দিয়ে দাগটা মাপলে ৩টা পুরো আর একটু (০.১৪) বেশি লাগে।</li><li>তাই পরিধি C = π × d = ২πr।</li><li>প্রাচীন মিশর, ব্যাবিলন, ভারত, চীন — সবাই এই সংখ্যা খুঁজেছে। চীনের জু চোংঝি (祖冲之) প্রায় ১৫০০ বছর আগে ৭ দশমিক ঘর পর্যন্ত বের করেছিলেন।</li></ul>',
+  helpEn: '<p>However big or small a circle is, <b>circumference ÷ diameter</b> is always the same — about <b>3.1416</b>. That number is π (pi).</p><ul><li>Roll the wheel one full turn; the line on the ground is the circumference.</li><li>Measure it with the red diameter: 3 whole lengths and a little bit (0.14) more.</li><li>So C = π × d = 2πr.</li><li>Ancient Egypt, Babylon, India and China all searched for it. China’s Zu Chongzhi found 7 decimal places about 1500 years ago.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let r = 34, p = 0, raf, lay = 0;
+    root.innerHTML = '<svg class="fig" viewBox="0 0 660 260" id="pw" style="max-width:760px"></svg><div class="row" id="pwS"></div><div class="box" id="pwO" style="font-size:19px"></div><div class="row" id="pwB"></div>';
+    const svg = root.querySelector('#pw'), G = 200, X0 = 30;
+    function draw() {
+      const C = 2 * Math.PI * r, x = X0 + r + p * C, a = -p * 360;
+      let h = `<path d="M10 ${G}H650" stroke="#1d2340" stroke-width="3"/><path d="M${X0 + r} ${G}H${X0 + r + p * C}" stroke="#fab005" stroke-width="8" stroke-linecap="round"/>`;
+      for (let i = 0; i < lay; i++) { const s = X0 + r + i * 2 * r, e = Math.min(s + 2 * r, X0 + r + C); if (s >= X0 + r + C) break; h += `<path d="M${s} ${G + 18}H${e}" stroke="#e03131" stroke-width="6"/><text x="${(s + e) / 2}" y="${G + 42}" text-anchor="middle" font-weight="800" fill="#e03131">${i < 3 ? U.bn(i + 1) : '০.১৪'.replace(/[০-৯]/g, d => U.lang === 'en' ? '০১২৩৪৫৬৭৮৯'.indexOf(d) : d)}</text>`; }
+      h += `<g transform="translate(${x} ${G - r}) rotate(${-a})"><circle r="${r}" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="4"/><path d="M${-r} 0H${r}" stroke="#e03131" stroke-width="3"/><circle cx="0" cy="${r}" r="5" fill="#fab005"/></g>`;
+      svg.innerHTML = h;
+      root.querySelector('#pwO').innerHTML = `<div class="kv"><span>${t('ব্যাস', 'Diameter')} d</span><b>${U.num(2 * r / 10, 1)} cm</b><span>${t('গড়ানো দূরত্ব', 'Distance rolled')}</span><b>${U.num(p * C / 10, 2)} cm</b><span>${t('পরিধি ÷ ব্যাস', 'Circumference ÷ diameter')}</span><b style="color:#e67700;font-size:22px">${p >= 1 ? U.num(Math.PI, 4) + ' = π' : '…'}</b></div>`;
+    }
+    root.querySelector('#pwS').append(U.slider(t('ব্যাসার্ধ', 'Radius'), 16, 46, r, 1, v => { r = v; p = 0; lay = 0; draw(); }));
+    root.querySelector('#pwB').append(U.btn(t('🛞 এক পাক গড়াও', '🛞 Roll one turn'), () => { cancelAnimationFrame(raf); p = 0; lay = 0; const t0 = performance.now(); Snd.play('slide'); const step = now => { if (!svg.isConnected) return; p = Math.min(1, (now - t0) / 2200); draw(); if (p < 1) raf = requestAnimationFrame(step); else Snd.play('drop'); }; raf = requestAnimationFrame(step); }, 'pri'), U.btn(t('📏 ব্যাস দিয়ে মাপো', '📏 Measure with diameters'), () => { if (p < 1) return U.toast(t('আগে চাকা গড়াও', 'Roll the wheel first')); lay = 0; const step = () => { if (!svg.isConnected || lay >= 4) { if (lay >= 4) U.good(t('৩ বার আর একটু বেশি — সেটাই π!', '3 times and a bit more — that’s π!')); return; } lay++; Snd.play('pop', 1 + lay / 5); draw(); setTimeout(step, 600); }; step(); }));
+    draw();
+  }
+});
+
+</script>
+<script>/* tools/fun/polygon-angles.js */
+// বহুভুজের কোণের সমষ্টি (分割多边形) — ত্রিভুজে ভাগ করে
+Lab.register({
+  id: 'polygon-angles', order: 38, name: 'বহুভুজের কোণের যোগফল', en: 'Polygon angle sums', zh: '分割多边形', cat: 'geometry', grades: [6, 7, 8, 9],
+  desc: 'n বাহুর বহুভুজ = (n − ২)টা ত্রিভুজ = (n − ২) × ১৮০°', descEn: 'An n-gon splits into (n − 2) triangles = (n − 2) × 180°',
+  icon: '<svg viewBox="0 0 64 64"><path d="M32 6L58 24 48 56H16L6 24z" fill="#d0ebff" stroke="#1c7ed6" stroke-width="3"/><path d="M32 6L48 56M32 6L16 56" stroke="#e03131" stroke-width="2" stroke-dasharray="4 3"/></svg>',
+  help: '<p><b>কী শিখবে:</b> ত্রিভুজের তিন কোণের যোগফল ১৮০°। যেকোনো বহুভুজকে একটা শীর্ষ থেকে কর্ণ টেনে ত্রিভুজে ভাগ করা যায়।</p><ul><li>n বাহুর বহুভুজে ত্রিভুজ হয় (n − ২)টা। তাই অন্তঃকোণের যোগফল = (n − ২) × ১৮০°।</li><li>সুষম বহুভুজের (সব বাহু সমান) প্রতিটা কোণ = (n − ২) × ১৮০° ÷ n।</li><li>বহিঃকোণের যোগফল সবসময় ৩৬০° — চারপাশে একবার ঘুরে আসার মতো!</li><li>মৌমাছির চাক ষড়ভুজ কেন? ১২০°-এর তিনটা কোণ মিলে ৩৬০° — ফাঁক ছাড়া জোড়া লাগে।</li></ul>',
+  helpEn: '<p>A triangle’s angles add to 180°. Draw diagonals from one corner to split any polygon into triangles.</p><ul><li>An n-sided polygon makes (n − 2) triangles, so interior angles add to (n − 2) × 180°.</li><li>Each angle of a regular polygon = (n − 2) × 180° ÷ n.</li><li>Exterior angles always add to 360° — one full turn!</li><li>Why are honeycombs hexagons? Three 120° angles make 360° — no gaps.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let n = 5, shown = 0, busy = 0;
+    root.innerHTML = '<div class="row" id="pgS"></div><svg class="fig" viewBox="0 0 640 340" id="pg" style="max-width:640px"></svg><div class="box" id="pgO" style="font-size:18px"></div><div class="row" id="pgB"></div><div id="pgA"></div>';
+    const svg = root.querySelector('#pg'), COL = ['#ffc9c9', '#ffec99', '#b2f2bb', '#a5d8ff', '#d0bfff', '#fcc2d7', '#ffd8a8', '#c3fae8', '#eebefa', '#d8f5a2'];
+    function draw() {
+      const P = Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [320 + 150 * Math.cos(a), 175 + 150 * Math.sin(a)]; });
+      let h = '';
+      for (let i = 1; i < n - 1 && i <= shown; i++) h += `<path d="M${P[0].join(' ')}L${P[i].join(' ')}L${P[i + 1].join(' ')}z" fill="${COL[(i - 1) % 10]}" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4" style="animation:pop .4s"/>`;
+      h += `<path d="M${P.map(p => p.join(' ')).join('L')}z" fill="none" stroke="#1c7ed6" stroke-width="4"/>`;
+      P.forEach(([x, y], i) => h += `<circle cx="${x}" cy="${y}" r="${i ? 5 : 8}" fill="${i ? '#1c7ed6' : '#e03131'}"/>`);
+      svg.innerHTML = h;
+      const tri = n - 2, sum = tri * 180, each = sum / n;
+      root.querySelector('#pgO').innerHTML = `<div class="kv"><span>${t('বাহু', 'Sides')} n</span><b>${U.bn(n)}</b><span>${t('ত্রিভুজ', 'Triangles')} (n − 2)</span><b>${shown >= n - 2 ? U.bn(tri) : '?'}</b><span>${t('অন্তঃকোণের যোগফল', 'Interior angle sum')}</span><b style="color:#e03131">${shown >= n - 2 ? `${U.bn(tri)} × ১৮০° = ${U.bn(sum)}°`.replace('১৮০', U.lang === 'en' ? '180' : '১৮০') : '?'}</b><span>${t('সুষম হলে প্রতিটা কোণ', 'Each angle if regular')}</span><b>${shown >= n - 2 ? U.num(each, 2) + '°' : '?'}</b><span>${t('প্রতিটা বহিঃকোণ', 'Each exterior angle')}</span><b>${U.num(360 / n, 2)}°</b></div>`;
+    }
+    root.querySelector('#pgS').append(U.slider(t('বাহুর সংখ্যা', 'Number of sides'), 3, 12, n, 1, v => { n = v; shown = 0; busy++; draw(); quiz(); }));
+    root.querySelector('#pgB').append(U.btn(t('✂️ ত্রিভুজে ভাগ করো', '✂️ Split into triangles'), () => { const my = ++busy; shown = 0; const step = () => { if (my !== busy || !svg.isConnected) return; if (shown < n - 2) { shown++; Snd.play('pop', 1 + shown / 10); draw(); setTimeout(step, 500); } else Snd.play('magic'); }; step(); }, 'pri'));
+    function quiz() { const A = root.querySelector('#pgA'); A.innerHTML = ''; U.ask(A, t(`${U.bn(n)} বাহুর বহুভুজের কোণগুলোর যোগফল কত ডিগ্রি?`, `Sum of the angles of a ${n}-sided polygon (degrees)?`), (n - 2) * 180, () => { shown = n - 2; draw(); }); }
+    draw(); quiz();
+  }
+});
+
+</script>
+<script>/* tools/fun/prime-sieve.js */
+// এরাটোস্থেনিসের ছাঁকনি (筛数表 / 寻找质数) — ১ থেকে ১০০-র মৌলিক সংখ্যা ছেঁকে বের করা
+Lab.register({
+  id: 'prime-sieve', order: 5, name: 'মৌলিক সংখ্যার ছাঁকনি', en: 'Sieve of primes', zh: '筛数表', cat: 'number', grades: [4, 5, 6, 7, 8],
+  desc: 'গুণিতক কেটে কেটে ১০০-র মধ্যের ২৫টা মৌলিক সংখ্যা খোঁজো', descEn: 'Cross out multiples to find the 25 primes below 100',
+  icon: '<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="6" fill="#fff" stroke="#e8590c" stroke-width="3"/><circle cx="18" cy="18" r="8" fill="none" stroke="#2f9e44" stroke-width="3"/><text x="18" y="22" text-anchor="middle" font-size="11" font-weight="800">2</text><text x="46" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#adb5bd">4</text><path d="M38 12l16 16" stroke="#e03131" stroke-width="3"/><circle cx="18" cy="46" r="8" fill="none" stroke="#2f9e44" stroke-width="3"/><text x="18" y="50" text-anchor="middle" font-size="11" font-weight="800">7</text><path d="M38 40l16 16" stroke="#1c7ed6" stroke-width="3"/><text x="46" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="#adb5bd">9</text></svg>',
+  help: '<p><b>কী শিখবে:</b> <b>মৌলিক সংখ্যা</b> হলো যাকে শুধু ১ আর সে নিজে দিয়ে ভাগ করা যায় (২, ৩, ৫, ৭…)। প্রায় ২২০০ বছর আগে গ্রিক গণিতবিদ এরাটোস্থেনিস এগুলো খোঁজার সহজ উপায় বের করেন।</p><ul><li>১ মৌলিকও নয়, যৌগিকও নয় — তাই প্রথমে কাটো।</li><li>সবচেয়ে ছোট না-কাটা সংখ্যাটা মৌলিক (গোল দাগ)। তার সব গুণিতক কেটে দাও।</li><li>৭-এর পরে আর কাটতে হয় না, কারণ ১১ × ১১ = ১২১ > ১০০। বাকি সবই মৌলিক!</li><li>“নিজে খোঁজো” মোডে তুমি মৌলিক সংখ্যাগুলোয় চাপবে।</li><li>বাস্তবে: অনলাইনে নিরাপদ লেনদেনের কোড (RSA) বিশাল মৌলিক সংখ্যার ওপর চলে।</li></ul>',
+  helpEn: '<p>A <b>prime</b> can only be divided by 1 and itself (2, 3, 5, 7…). About 2200 years ago Eratosthenes found a simple way to sieve them out.</p><ul><li>1 is neither prime nor composite — cross it out first.</li><li>The smallest uncrossed number is prime (circled). Cross out all its multiples.</li><li>After 7 you can stop, since 11 × 11 = 121 > 100. Everything left is prime!</li><li>In “Find them yourself” mode you tap the primes.</li><li>Real life: secure online codes (RSA) rely on huge primes.</li></ul>',
+  mount(root, U) {
+    const t = U.t, COL = { 2: '#e03131', 3: '#1c7ed6', 5: '#2f9e44', 7: '#ae3ec9' }; let st, mode = 'auto', busy = 0, found = 0;
+    const isP = n => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+    root.innerHTML = '<div id="psM"></div><div class="box" id="psQ" style="font-size:18px"></div><div id="psG" class="sieve"></div><div class="row" id="psB" style="justify-content:center"></div>';
+    const G = root.querySelector('#psG');
+    root.querySelector('#psM').append(U.seg([['auto', t('ধাপে ধাপে ছাঁকো', 'Sieve step by step')], ['me', t('নিজে খোঁজো', 'Find them yourself')]], 'auto', v => { mode = v; reset(); }));
+    function reset() { busy++; st = Array(101).fill(null).map(() => ({ s: 0, c: '' })); found = 0; draw(); msg(mode === 'auto' ? t('“পরের ধাপ” চাপো। প্রথমে ১ কাটা হবে।', 'Press “Next step”. First, 1 is crossed out.') : t('১ থেকে ১০০-র সব মৌলিক সংখ্যায় চাপো। মোট ২৫টা আছে।', 'Tap every prime from 1 to 100. There are 25.')); }
+    const msg = h => root.querySelector('#psQ').innerHTML = h;
+    function draw() { G.innerHTML = Array.from({ length: 100 }, (_, i) => { const n = i + 1, s = st[n]; return `<button data-n="${n}" class="${s.s === 1 ? 'pr' : s.s === 2 ? 'x' : ''}" style="${s.c ? '--xc:' + s.c : ''}">${U.bn(n)}</button>`; }).join(''); }
+    function next() {
+      if (mode !== 'auto') return; const my = busy;
+      if (st[1].s === 0) { st[1] = { s: 2, c: '#868e96' }; Snd.play('slide'); draw(); return msg(t('১ মৌলিক নয় (এর একটাই উৎপাদক) — কাটা হলো।', '1 is not prime (only one factor) — crossed out.')); }
+      let p = 2; while (p <= 100 && st[p].s !== 0) p++;
+      if (p > 100) return;
+      if (p * p > 100) { for (let n = 2; n <= 100; n++) if (st[n].s === 0) st[n] = { s: 1, c: '' }; draw(); U.win(t('ছাঁকা শেষ! ১০০-র মধ্যে ২৫টা মৌলিক সংখ্যা।', 'Done! 25 primes below 100.')); return msg(t(`${U.bn(p)} × ${U.bn(p)} = ${U.bn(p * p)} > ১০০, তাই আর কাটার দরকার নেই — বাকি সব মৌলিক।`, `${p} × ${p} = ${p * p} > 100, so no more crossing — the rest are prime.`)); }
+      st[p] = { s: 1, c: '' }; Snd.play('magic'); draw();
+      msg(t(`<b style="color:${COL[p]}">${U.bn(p)}</b> মৌলিক। এবার ${U.bn(p)}-এর গুণিতক কাটছি (${U.bn(p * p)} থেকে শুরু — ছোটগুলো আগেই কাটা!)`, `<b style="color:${COL[p]}">${p}</b> is prime. Crossing its multiples (from ${p * p} — smaller ones are already gone!)`));
+      let m = p * p; const step = () => { if (my !== busy || !G.isConnected) return; if (m > 100) return; if (st[m].s === 0) { st[m] = { s: 2, c: COL[p] }; Snd.play('tick', 1 + m / 200); } m += p; draw(); setTimeout(step, 60); }; step();
+    }
+    G.addEventListener('click', e => {
+      const b = e.target.closest('[data-n]'); if (!b || mode !== 'me') return; const n = +b.dataset.n; if (st[n].s) return;
+      if (isP(n)) { st[n] = { s: 1, c: '' }; found++; Snd.play('pop', 1 + found / 30); draw(); msg(t(`পেয়েছ ${U.bn(found)} / ২৫`, `Found ${found} / 25`)); if (found === 25) U.win(); }
+      else { const d = [2, 3, 5, 7].find(q => n % q === 0) || n; st[n] = { s: 2, c: '#868e96' }; draw(); U.bad(n === 1 ? t('১ মৌলিক নয়', '1 is not prime') : t(`${U.bn(n)} = ${U.bn(d)} × ${U.bn(n / d)} — মৌলিক নয়`, `${n} = ${d} × ${n / d} — not prime`)); }
+    });
+    root.querySelector('#psB').append(U.btn(t('পরের ধাপ ▶', 'Next step ▶'), next, 'pri'), U.btn(t('আবার শুরু', 'Restart'), reset));
+    reset();
   }
 });
 
@@ -4579,6 +5298,120 @@ Lab.register({
 });
 
 </script>
+<script>/* tools/fun/remainder-division.js */
+// ভাগশেষসহ ভাগ (有余数的除法) — চকলেট ভাগ করে দেওয়া
+Lab.register({
+  id: 'remainder-division', order: 13, name: 'ভাগশেষসহ ভাগ', en: 'Division with remainder', zh: '有余数的除法', cat: 'operation', grades: [2, 3, 4],
+  desc: 'চকলেট সমান ভাগ করো — যা বাঁচে সেটাই ভাগশেষ', descEn: 'Share sweets equally — what’s left is the remainder',
+  icon: '<svg viewBox="0 0 64 64"><circle cx="14" cy="44" r="10" fill="#fff" stroke="#d6336c" stroke-width="2"/><circle cx="38" cy="44" r="10" fill="#fff" stroke="#d6336c" stroke-width="2"/><g fill="#e8590c"><circle cx="11" cy="42" r="3"/><circle cx="17" cy="46" r="3"/><circle cx="35" cy="42" r="3"/><circle cx="41" cy="46" r="3"/><circle cx="56" cy="20" r="4"/></g><text x="56" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#e03131">বাকি</text></svg>',
+  help: '<p><b>কী শিখবে:</b> সব জিনিস সবসময় সমান ভাগ হয় না — যা বাকি থাকে তা <b>ভাগশেষ</b>।</p><ul><li>“ভাগ করে দাও” চাপলে চকলেট একে একে প্রত্যেকের প্লেটে যায়, ঠিক যেভাবে তাস বাঁটা হয়।</li><li>ভাজ্য = ভাজক × ভাগফল + ভাগশেষ</li><li><b>ভাগশেষ সবসময় ভাজকের চেয়ে ছোট!</b> নইলে আরেক দফা সবাইকে দেওয়া যেত।</li></ul>',
+  helpEn: '<p>Things don’t always share equally — what’s left over is the <b>remainder</b>.</p><ul><li>“Share them out” deals the sweets one by one, like dealing cards.</li><li>Dividend = divisor × quotient + remainder</li><li><b>The remainder is always smaller than the divisor!</b> Otherwise everyone could get one more.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let N = 17, k = 5, dealt = 0, busy = 0, stage = 0;
+    root.innerHTML = '<div class="box" id="rdQ" style="font-size:20px"></div><svg class="fig" viewBox="0 0 640 300" id="rd" style="max-width:720px"></svg><div class="row" id="rdB"></div><div id="rdA"></div>';
+    const svg = root.querySelector('#rd'), q = () => Math.floor(N / k), r = () => N % k;
+    const pos = i => { const kid = i % k, round = Math.floor(i / k); return [60 + kid * (520 / Math.max(k - 1, 1)) + ((round % 3) - 1) * 16, 220 - Math.floor(round / 3) * 16 - (round % 3 === 1 ? 8 : 0)]; };
+    function draw() {
+      let h = `<rect x="20" y="20" width="600" height="60" rx="14" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/><text x="36" y="56" font-weight="800" fill="#e8590c">${t('বাক্স', 'Box')}</text>`;
+      for (let i = dealt; i < N; i++) h += `<circle cx="${110 + (i - dealt) * 26 % 500}" cy="${40 + Math.floor((i - dealt) * 26 / 500) * 24}" r="10" fill="#e8590c" stroke="#a0410d" stroke-width="2"/>`;
+      for (let j = 0; j < k; j++) { const x = 60 + j * (520 / Math.max(k - 1, 1)); h += `<ellipse cx="${x}" cy="232" rx="44" ry="14" fill="#fff" stroke="#d6336c" stroke-width="3"/><text x="${x}" y="280" text-anchor="middle" font-size="26">${['👦', '👧', '🧒', '👦🏽', '👧🏽', '🧒🏽', '👦🏻'][j]}</text>`; }
+      for (let i = 0; i < Math.min(dealt, q() * k); i++) { const [x, y] = pos(i); h += `<circle cx="${x}" cy="${y}" r="9" fill="#e8590c" stroke="#a0410d" stroke-width="2"/>`; }
+      svg.innerHTML = h;
+      root.querySelector('#rdQ').innerHTML = t(`<b>${U.bn(N)}</b>টা চকলেট <b>${U.bn(k)}</b> জনকে সমান ভাগে দাও।`, `Share <b>${N}</b> sweets equally among <b>${k}</b> children.`) + (stage ? `<div class="formula" style="margin-top:6px">${U.bn(N)} ÷ ${U.bn(k)} = ${U.bn(q())} ${t('ভাগশেষ', 'remainder')} ${U.bn(r())} &nbsp;→&nbsp; ${U.bn(N)} = ${U.bn(k)} × ${U.bn(q())} + ${U.bn(r())}</div>` : '');
+    }
+    function deal() { const my = ++busy; dealt = 0; stage = 0; const step = () => { if (my !== busy || !svg.isConnected) return; if (dealt < q() * k) { dealt++; Snd.play('pop', 1 + (dealt % k) / k * .5); draw(); setTimeout(step, Math.max(80, 340 - N * 6)); } else { stage = 1; draw(); Snd.play('magic'); ask(); } }; step(); }
+    function ask() { const A = root.querySelector('#rdA'); A.innerHTML = ''; U.ask(A, t('প্রত্যেকে কয়টা পেল?', 'How many does each child get?'), q(), () => { A.innerHTML = ''; U.ask(A, t('কয়টা বাকি রইল (ভাগশেষ)?', 'How many are left (remainder)?'), r(), () => U.win(r() ? t(`ভাগশেষ ${U.bn(r())} — যা ${U.bn(k)}-এর চেয়ে ছোট ✓`, `Remainder ${r()} — smaller than ${k} ✓`) : t('কোনো ভাগশেষ নেই — পুরো সমান ভাগ!', 'No remainder — a perfect share!'))); }); }
+    function newQ() { busy++; k = U.rand(2, 6); N = U.rand(k + 1, k * 7); dealt = 0; stage = 0; root.querySelector('#rdA').innerHTML = ''; draw(); }
+    root.querySelector('#rdB').append(U.btn(t('🍫 ভাগ করে দাও', '🍫 Share them out'), deal, 'pri'), U.btn(t('নতুন প্রশ্ন', 'New question'), newQ));
+    draw();
+  }
+});
+
+</script>
+<script>/* tools/fun/repeating-decimal.js */
+// আবৃত্ত দশমিক (循环小数) — দীর্ঘ ভাগে ভাগশেষ ফিরে এলেই চক্র শুরু
+Lab.register({
+  id: 'repeating-decimal', order: 25, name: 'আবৃত্ত দশমিক', en: 'Repeating decimals', zh: '循环小数', cat: 'fraction', grades: [6, 7, 8, 9],
+  desc: '১/৭ = ০.১৪২৮৫৭১৪২৮৫৭… কেন ঘুরে ঘুরে আসে?', descEn: 'Why does 1/7 = 0.142857142857… repeat?',
+  icon: '<svg viewBox="0 0 64 64"><text x="4" y="30" font-size="15" font-weight="900" fill="#1d2340">0.1̇42</text><path d="M12 40a20 12 0 1 0 40 0" fill="none" stroke="#7048e8" stroke-width="3"/><path d="M52 40l-5-4M52 40l4-5" stroke="#7048e8" stroke-width="3"/></svg>',
+  help: '<p><b>কী শিখবে:</b> ভগ্নাংশকে দশমিকে নিলে কখনো শেষ হয় (১/৪ = ০.২৫), কখনো চিরকাল ঘুরে ঘুরে চলে (১/৩ = ০.৩৩৩…)।</p><ul><li>দীর্ঘ ভাগে প্রতি ধাপে একটা ভাগশেষ থাকে। ভাগশেষ ০ হলে দশমিক শেষ।</li><li>ভাজক b হলে ভাগশেষ হতে পারে মাত্র ১ থেকে b − ১। তাই কোনো এক সময় একটা ভাগশেষ <b>আবার ফিরে আসবেই</b> — তখন থেকে অঙ্কগুলোও আবার একই হবে!</li><li>হর-এর মৌলিক উৎপাদক শুধু ২ আর ৫ হলে দশমিক শেষ হয়; নইলে আবৃত্ত হয়।</li><li>চক্রের অঙ্কের ওপর বিন্দু বা দাগ দিয়ে লেখা হয়।</li></ul>',
+  helpEn: '<p>Some fractions end as decimals (1/4 = 0.25); others repeat forever (1/3 = 0.333…).</p><ul><li>Each long-division step leaves a remainder. Remainder 0 → the decimal ends.</li><li>Dividing by b, the remainder can only be 1 to b − 1, so some remainder <b>must come back</b> — and from then on the digits repeat!</li><li>If the denominator’s prime factors are only 2 and 5, it ends; otherwise it repeats.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let a = 1, b = 7, steps = [], k = 0, busy = 0;
+    root.innerHTML = '<div class="row" id="rdS"></div><div class="box" id="rdR" style="font-size:30px;font-weight:800;text-align:center;word-break:break-all"></div><div class="col2"><div class="box" id="rdL" style="font-family:monospace;font-size:17px;max-height:340px;overflow:auto"></div><svg class="fig" viewBox="0 0 300 300" id="rdC"></svg></div><div class="row" id="rdB"></div>';
+    const svg = root.querySelector('#rdC');
+    function plan() { steps = []; const seen = {}; let r = a % b, i = 0; while (r && !(r in seen) && i < 60) { seen[r] = i; const d = Math.floor(r * 10 / b); steps.push({ r, d, nr: (r * 10) % b }); r = (r * 10) % b; i++; } return r ? seen[r] : -1; }
+    let start = -1;
+    function draw() {
+      const ip = Math.floor(a / b), ds = steps.slice(0, k).map(s => s.d), done = k >= steps.length;
+      let s = U.bn(ip) + '.';
+      if (done && start >= 0) s += ds.slice(0, start).map(U.bn).join('') + `<span style="text-decoration:overline;color:#7048e8">${ds.slice(start).map(U.bn).join('')}</span>` + `<span class="hint">${ds.slice(start).map(U.bn).join('')}…</span>`;
+      else s += ds.map(U.bn).join('') + (done ? '' : '…');
+      root.querySelector('#rdR').innerHTML = `${U.bn(a)}/${U.bn(b)} = ${k ? s : '?'}`;
+      root.querySelector('#rdL').innerHTML = steps.slice(0, k).map((st, i) => `<div style="${start >= 0 && i >= start ? 'background:#f3f0ff' : ''}">${U.bn(st.r)}0 ÷ ${U.bn(b)} = <b>${U.bn(st.d)}</b>, ${t('ভাগশেষ', 'rem')} <b style="color:${start >= 0 && st.nr === steps[start].r && i === steps.length - 1 && done ? '#e03131' : 'inherit'}">${U.bn(st.nr)}</b></div>`).join('') + (done ? `<p><b>${start < 0 ? t('ভাগশেষ ০ — দশমিক শেষ!', 'Remainder 0 — it ends!') : t(`ভাগশেষ ${U.bn(steps[start].r)} আবার এসেছে → চক্র শুরু! চক্রের দৈর্ঘ্য ${U.bn(steps.length - start)}`, `Remainder ${steps[start].r} is back → it repeats! Cycle length ${steps.length - start}`)}</b></p>` : '');
+      // ভাগশেষের চক্র: বৃত্তে ০..b-1
+      let h = `<circle cx="150" cy="150" r="115" fill="none" stroke="var(--line)" stroke-width="2"/>`, P = r => { const q = -Math.PI / 2 + r * 2 * Math.PI / b; return [150 + 115 * Math.cos(q), 150 + 115 * Math.sin(q)]; };
+      for (let i = 0; i < k; i++) { const [x1, y1] = P(steps[i].r), [x2, y2] = P(steps[i].nr); h += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#7048e8" stroke-width="2.5" opacity=".7"/>`; }
+      for (let r = 0; r < b; r++) { const [x, y] = P(r), used = steps.slice(0, k).some(s => s.r === r); h += `<circle cx="${x}" cy="${y}" r="${b > 20 ? 8 : 12}" fill="${used ? '#7048e8' : r === 0 ? '#2f9e44' : '#fff'}" stroke="#1d2340"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${b > 20 ? 8 : 11}" font-weight="800" fill="${used || r === 0 ? '#fff' : '#1d2340'}">${U.bn(r)}</text>`; }
+      svg.innerHTML = h;
+    }
+    function reset() { busy++; start = plan(); k = 0; draw(); }
+    root.querySelector('#rdS').append(U.slider(t('লব', 'Numerator'), 1, 20, a, 1, v => { a = v; reset(); }), U.slider(t('হর', 'Denominator'), 2, 30, b, 1, v => { b = v; reset(); }));
+    root.querySelector('#rdB').append(U.btn(t('পরের অঙ্ক ▶', 'Next digit ▶'), () => { if (k < steps.length) { k++; Snd.play('tick', 1 + k / 20); draw(); if (k === steps.length) Snd.play(start >= 0 ? 'magic' : 'good'); } }, 'pri'), U.btn(t('▶▶ পুরোটা', '▶▶ All'), () => { const my = ++busy; const step = () => { if (my !== busy || !svg.isConnected || k >= steps.length) { if (k >= steps.length) Snd.play('magic'); return; } k++; Snd.play('tick', 1 + k / 20); draw(); setTimeout(step, 250); }; step(); }), U.btn(t('মজার উদাহরণ', 'Fun examples'), () => { const E = [[1, 7], [1, 3], [3, 8], [1, 11], [1, 13], [2, 27], [1, 17], [5, 12]]; [a, b] = E[U.rand(0, E.length - 1)]; root.querySelectorAll('#rdS input')[0].value = a; root.querySelectorAll('#rdS input')[1].value = b; root.querySelectorAll('#rdS b')[0].textContent = U.bn(a); root.querySelectorAll('#rdS b')[1].textContent = U.bn(b); reset(); }));
+    reset();
+  }
+});
+
+</script>
+<script>/* tools/fun/running-track.js */
+// দৌড়ের ট্র্যাকে শুরুর দাগ (确定起跑线) — বাইরের লেন কেন আগে থেকে শুরু করে?
+Lab.register({
+  id: 'running-track', order: 34, name: 'দৌড়ের শুরুর দাগ', en: 'Staggered start lines', zh: '确定起跑线', cat: 'geometry', grades: [6, 7, 8, 9],
+  desc: 'বাইরের লেনের দৌড়বিদ কতটা আগে থেকে শুরু করবে?', descEn: 'How far ahead should the outer lanes start?',
+  icon: '<svg viewBox="0 0 64 64"><rect x="4" y="14" width="56" height="36" rx="18" fill="#e8590c"/><rect x="12" y="22" width="40" height="20" rx="10" fill="#2f9e44"/><path d="M8 32h4M4 26l8 2M4 38l8-2" stroke="#fff" stroke-width="2"/><rect x="4" y="14" width="56" height="36" rx="18" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 2"/></svg>',
+  help: '<p><b>কী শিখবে:</b> বৃত্তের পরিধি = ২πr। বাইরের লেনের বাঁক বড়, তাই সবাই একই দাগ থেকে শুরু করলে বাইরের জন বেশি দৌড়াবে।</p><ul><li>সোজা অংশ সব লেনে সমান — পার্থক্য শুধু দুই মাথার অর্ধবৃত্তে।</li><li>দুই অর্ধবৃত্ত মিলে একটা পূর্ণ বৃত্ত। পাশের লেনের ব্যাসার্ধ লেনের চওড়া (w) পরিমাণ বেশি।</li><li>তাই এক চক্করে পার্থক্য = ২π(r + w) − ২πr = <b>২πw</b>। লেনের চওড়া ১.২২ মিটার হলে প্রায় ৭.৬৭ মিটার!</li><li>২০০ মিটার দৌড়ে একটাই বাঁক, তাই পার্থক্য অর্ধেক: πw।</li><li>“দৌড় শুরু” চাপো — সবাই একই গতিতে দৌড়ে একসাথে শেষ করবে।</li></ul><p class="hint">আসল প্রতিযোগিতায় দাগ মাপার নিয়ম আরও একটু সূক্ষ্ম, তবে মূল হিসাব এটাই।</p>',
+  helpEn: '<p>Circumference = 2πr. Outer lanes have bigger bends, so they would run further from the same line.</p><ul><li>The straights are equal in every lane — only the two half-circle bends differ.</li><li>Two bends make one full circle; the next lane’s radius is bigger by the lane width w.</li><li>Difference per lap = 2π(r + w) − 2πr = <b>2πw</b>. With w = 1.22 m that’s about 7.67 m!</li><li>A 200 m race has one bend, so the stagger is half: πw.</li><li>Press “Start the race” — equal speeds, equal finish.</li></ul><p class="hint">Official measuring rules are slightly more detailed, but this is the core idea.</p>',
+  mount(root, U) {
+    const t = U.t; let race = 400, w = 1.22, lanes = 6, run = 0, raf, t0 = 0;
+    const r0 = 36.5, S = 84.39; // ভেতরের লেনের ব্যাসার্ধ ও সোজা অংশ (মিটার), এক চক্কর ≈ ৪০০ m
+    root.innerHTML = '<div id="rtM"></div><svg class="fig" viewBox="0 0 640 330" id="rt" style="max-width:740px"></svg><div class="row" id="rtS"></div><div class="box" id="rtO" style="font-size:18px"></div><div class="row" id="rtB"></div>';
+    const svg = root.querySelector('#rt'), K = 2.7, cx1 = 320 - S / 2 * K, cx2 = 320 + S / 2 * K, cy = 165;
+    root.querySelector('#rtM').append(U.seg([[400, t('৪০০ মিটার (এক চক্কর)', '400 m (one lap)')], [200, t('২০০ মিটার (এক বাঁক)', '200 m (one bend)')]], 400, v => { race = +v; run = 0; draw(0); }));
+    const stagger = i => (race === 400 ? 2 : 1) * Math.PI * w * i;
+    // ট্র্যাকের ওপর দূরত্ব d (ফিনিশ থেকে ঘড়ির কাঁটার বিপরীতে) → বিন্দু; লেন i
+    function at(i, d) {
+      const R = r0 + w * (i + .5), L = 2 * S + 2 * Math.PI * R; d = ((d % L) + L) % L;
+      if (d < S) return [cx2 - d * K, cy + R * K];
+      d -= S; if (d < Math.PI * R) { const a = Math.PI / 2 + d / R; return [cx1 + R * K * Math.cos(a), cy + R * K * Math.sin(a)]; }
+      d -= Math.PI * R; if (d < S) return [cx1 + d * K, cy - R * K];
+      d -= S; const a = -Math.PI / 2 + d / R; return [cx2 + R * K * Math.cos(a), cy + R * K * Math.sin(a)];
+    }
+    function draw(tm) {
+      let h = '';
+      const Ro = r0 + w * lanes;
+      h += `<rect x="${cx1 - Ro * K}" y="${cy - Ro * K}" width="${(cx2 - cx1) + 2 * Ro * K}" height="${2 * Ro * K}" rx="${Ro * K}" fill="#e8590c"/><rect x="${cx1 - r0 * K}" y="${cy - r0 * K}" width="${cx2 - cx1 + 2 * r0 * K}" height="${2 * r0 * K}" rx="${r0 * K}" fill="#2f9e44"/>`;
+      for (let i = 1; i < lanes; i++) { const R = r0 + w * i; h += `<rect x="${cx1 - R * K}" y="${cy - R * K}" width="${cx2 - cx1 + 2 * R * K}" height="${2 * R * K}" rx="${R * K}" fill="none" stroke="#fff" stroke-width="1"/>`; }
+      const fin = (race === 400 ? 0 : S + Math.PI * (r0 + w * 3)) ; void fin;
+      // ফিনিশ লাইন: সবার জন্য একই (নিচের সোজা অংশের ডান মাথা)
+      h += `<path d="M${cx2} ${cy + r0 * K}V${cy + Ro * K}" stroke="#fff" stroke-width="4"/>`;
+      const COL = ['#1c7ed6', '#fab005', '#e03131', '#7048e8', '#0ca678', '#f783ac'];
+      for (let i = 0; i < lanes; i++) {
+        const R = r0 + w * (i + .5), L = 2 * S + 2 * Math.PI * R, startD = L - race - 0 + (race === 400 ? 0 : 0); void startD;
+        // ফিনিশ থেকে পেছনের দিকে race মিটার = শুরুর বিন্দু; d চলে পেছনের দিকে
+        const st = at(i, race), [sx, sy] = st; h += `<circle cx="${sx}" cy="${sy}" r="3" fill="#fff"/>`;
+        const done = Math.min(race, tm * 10), [x, y] = at(i, race - done);
+        h += `<circle cx="${x}" cy="${y}" r="5.5" fill="${COL[i]}" stroke="#fff" stroke-width="1.5"/>`;
+      }
+      svg.innerHTML = h;
+      root.querySelector('#rtO').innerHTML = `<div class="kv"><span>${t('লেনের চওড়া', 'Lane width')} w</span><b>${U.num(w, 2)} m</b><span>${t('পাশের লেনের পার্থক্য', 'Stagger per lane')} = ${race === 400 ? '2πw' : 'πw'}</span><b style="color:#e8590c">${U.num(stagger(1), 2)} m</b>${Array.from({ length: lanes - 1 }, (_, i) => `<span>${t('লেন', 'Lane')} ${U.bn(i + 2)} ${t('আগে থেকে শুরু', 'starts ahead by')}</span><b>${U.num(stagger(i + 1), 2)} m</b>`).join('')}</div>`;
+    }
+    root.querySelector('#rtS').append(U.slider(t('লেনের চওড়া (m)', 'Lane width (m)'), .8, 1.6, w, .02, v => { w = v; draw(0); }, v => U.num(v, 2)));
+    root.querySelector('#rtB').append(U.btn(t('🏃 দৌড় শুরু', '🏃 Start the race'), () => { cancelAnimationFrame(raf); t0 = performance.now(); Snd.play('whoosh'); const step = now => { if (!svg.isConnected) return; const tm = (now - t0) / 1000 * (race / 40); draw(tm); if (tm * 10 < race) raf = requestAnimationFrame(step); else { Snd.play('win'); U.good(t('সবাই একসাথে শেষ! কেউ বেশি দৌড়ায়নি।', 'Everyone finished together! Nobody ran further.')); } }; raf = requestAnimationFrame(step); }, 'pri'));
+    draw(0);
+  }
+});
+
+</script>
 <script>/* tools/fun/set-squares.js */
 // সেট স্কয়ার দিয়ে কোণ (用三角尺画角) — ৩০°-৬০°-৯০° আর ৪৫°-৪৫°-৯০° জুড়ে নতুন কোণ
 Lab.register({
@@ -4718,8 +5551,8 @@ Lab.register({
   id: 'unit-convert', order: 44, name: 'একক রূপান্তর', en: 'Unit conversion', zh: '单位换算', cat: 'measure', grades: [2, 3, 4, 5, 6],
   desc: 'কিমি↔মিটার, কেজি↔গ্রাম, ঘণ্টা↔মিনিট, টাকা↔পয়সা', descEn: 'km↔m, kg↔g, hours↔minutes, taka↔poisha',
   icon: '<svg viewBox="0 0 64 64"><rect x="4" y="22" width="56" height="18" rx="3" fill="#ffd43b" stroke="#e67700" stroke-width="2"/><path d="M12 22v8M20 22v5M28 22v8M36 22v5M44 22v8M52 22v5" stroke="#1d2340" stroke-width="2"/><path d="M14 52h36M44 46l6 6-6 6M20 46l-6 6 6 6" stroke="#0ca678" stroke-width="3" fill="none" stroke-linecap="round"/><text x="32" y="15" text-anchor="middle" font-size="11" font-weight="800">km m cm</text></svg>',
-  help: '<p><b>কী শিখবে:</b> বড় একক থেকে ছোট এককে গেলে <b>গুণ</b>, ছোট থেকে বড়তে গেলে <b>ভাগ</b>।</p><ul><li>১ কিলোমিটার = ১০০০ মিটার, ১ মিটার = ১০০ সেন্টিমিটার, ১ সেমি = ১০ মিলিমিটার।</li><li>১ কেজি = ১০০০ গ্রাম, ১ লিটার = ১০০০ মিলিলিটার।</li><li>১ ঘণ্টা = ৬০ মিনিট, ১ মিনিট = ৬০ সেকেন্ড, ১ দিন = ২৪ ঘণ্টা।</li><li>১ টাকা = ১০০ পয়সা।</li><li>সিঁড়ির ছবিতে দেখো: ধাপ নামলে গুণ, ধাপ উঠলে ভাগ।</li></ul>',
-  helpEn: '<p>Going from a big unit to a small one, <b>multiply</b>; from small to big, <b>divide</b>.</p><ul><li>1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm.</li><li>1 kg = 1000 g, 1 L = 1000 mL.</li><li>1 hour = 60 min, 1 min = 60 s, 1 day = 24 h.</li><li>1 taka = 100 poisha.</li><li>On the staircase: step down → multiply, step up → divide.</li></ul>',
+  help: '<p><b>কী শিখবে:</b> বড় একক থেকে ছোট এককে গেলে <b>গুণ</b>, ছোট থেকে বড়তে গেলে <b>ভাগ</b>।</p><ul><li>১ কিলোমিটার = ১০০০ মিটার, ১ মিটার = ১০০ সেন্টিমিটার, ১ সেমি = ১০ মিলিমিটার।</li><li>১ কেজি = ১০০০ গ্রাম, ১ লিটার = ১০০০ মিলিলিটার।</li><li>১ ঘণ্টা = ৬০ মিনিট, ১ মিনিট = ৬০ সেকেন্ড, ১ দিন = ২৪ ঘণ্টা।</li><li>১ টাকা = ১০০ পয়সা।</li><li>১ হেক্টর = ১০,০০০ বর্গমিটার (১০০ m × ১০০ m), ১ বর্গকিলোমিটার = ১০০ হেক্টর।</li><li>সিঁড়ির ছবিতে দেখো: ধাপ নামলে গুণ, ধাপ উঠলে ভাগ।</li></ul>',
+  helpEn: '<p>Going from a big unit to a small one, <b>multiply</b>; from small to big, <b>divide</b>.</p><ul><li>1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm.</li><li>1 kg = 1000 g, 1 L = 1000 mL.</li><li>1 hour = 60 min, 1 min = 60 s, 1 day = 24 h.</li><li>1 taka = 100 poisha.</li><li>1 hectare = 10,000 m² (100 m × 100 m); 1 km² = 100 hectares.</li><li>On the staircase: step down → multiply, step up → divide.</li></ul>',
   mount(root, U) {
     const t = U.t; let cat = 'len', score = 0;
     const C = {
@@ -4727,11 +5560,12 @@ Lab.register({
       mass: { u: [['kg', t('কেজি', 'kilogram')], ['g', t('গ্রাম', 'gram')]], f: [1000] },
       vol: { u: [['L', t('লিটার', 'litre')], ['mL', t('মিলিলিটার', 'millilitre')]], f: [1000] },
       time: { u: [['d', t('দিন', 'day')], ['h', t('ঘণ্টা', 'hour')], ['min', t('মিনিট', 'minute')], ['s', t('সেকেন্ড', 'second')]], f: [24, 60, 60] },
+      area: { u: [['km²', t('বর্গকিলোমিটার', 'square km')], ['ha', t('হেক্টর', 'hectare')], ['m²', t('বর্গমিটার', 'square metre')]], f: [100, 10000] },
       money: { u: [['৳', t('টাকা', 'taka')], ['p', t('পয়সা', 'poisha')]], f: [100] }
     };
     root.innerHTML = '<div id="ucC"></div><div class="col2"><svg class="fig" viewBox="0 0 420 260" id="uc"></svg><div><div class="box" id="ucQ" style="font-size:22px"></div><div id="ucA"></div><p class="hint" id="ucS"></p></div></div><div class="row" id="ucB"></div>';
     const svg = root.querySelector('#uc');
-    root.querySelector('#ucC').append(U.seg([['len', t('দৈর্ঘ্য', 'Length')], ['mass', t('ভর', 'Mass')], ['vol', t('আয়তন', 'Volume')], ['time', t('সময়', 'Time')], ['money', t('টাকা', 'Money')]], 'len', v => { cat = v; newQ(); }));
+    root.querySelector('#ucC').append(U.seg([['len', t('দৈর্ঘ্য', 'Length')], ['mass', t('ভর', 'Mass')], ['vol', t('আয়তন', 'Volume')], ['time', t('সময়', 'Time')], ['area', t('ক্ষেত্রফল', 'Area')], ['money', t('টাকা', 'Money')]], 'len', v => { cat = v; newQ(); }));
     let hi = -1, lo = -1;
     function stairs() {
       const c = C[cat], n = c.u.length, sw = 400 / n, sh = 200 / n; let h = '';
@@ -4751,6 +5585,38 @@ Lab.register({
     }
     root.querySelector('#ucB').append(U.btn(t('নতুন প্রশ্ন', 'New question'), newQ, 'pri'));
     newQ();
+  }
+});
+
+</script>
+<script>/* tools/fun/water-jugs.js */
+// পানির মগের ধাঁধা (水桶问题) — ৩ আর ৫ লিটারের মগে ৪ লিটার মাপো
+Lab.register({
+  id: 'water-jugs', order: 90, name: 'পানির মগের ধাঁধা', en: 'Water jug puzzle', zh: '水桶问题', cat: 'puzzle', grades: [4, 5, 6, 7, 8, 9, 10],
+  desc: 'দাগ ছাড়া দুটো মগ দিয়ে ঠিক মাপের পানি বের করো', descEn: 'Measure an exact amount with two unmarked jugs',
+  icon: '<svg viewBox="0 0 64 64"><path d="M6 20h20v36H6z" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="3"/><path d="M6 40h20v16H6z" fill="#4dabf7"/><path d="M34 8h24v48H34z" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="3"/><path d="M34 26h24v30H34z" fill="#4dabf7"/><text x="16" y="16" text-anchor="middle" font-size="10" font-weight="800">3L</text><text x="46" y="6" text-anchor="middle" font-size="9" font-weight="800">5L</text></svg>',
+  help: '<p><b>কী শিখবে:</b> পরিকল্পনা আর যুক্তি। মগে কোনো দাগ নেই, তাই শুধু “পুরো ভরা” বা “পুরো খালি” জানা যায়।</p><ul><li>যা করতে পারো: কল থেকে মগ ভরো, মগ খালি করো, এক মগ থেকে আরেক মগে ঢালো (যতক্ষণ না একটা খালি বা অন্যটা ভরা হয়)।</li><li>লক্ষ্যের মাপ যেকোনো একটা মগে এলেই জিতবে।</li><li>কৌশল: বড় মগ ভরে ছোটটায় ঢালো, ছোটটা খালি করো, আবার ঢালো…</li><li>কম্পিউটার এমন ধাঁধা “BFS” নামের খোঁজার পদ্ধতিতে সবচেয়ে কম চালে সমাধান করে — নিচে সেই সংখ্যা দেখাবে।</li></ul>',
+  helpEn: '<p>Planning and logic. The jugs have no markings, so you only know “full” or “empty”.</p><ul><li>You can fill a jug from the tap, empty it, or pour one into the other (until one is empty or the other is full).</li><li>Get the target amount in either jug to win.</li><li>Tip: fill the big jug, pour into the small one, empty the small one, pour again…</li><li>A computer solves this with a search called BFS — the minimum number of steps is shown.</li></ul>',
+  mount(root, U) {
+    const t = U.t, PZ = [[3, 5, 4], [4, 9, 6], [5, 7, 6], [3, 7, 5], [6, 11, 8], [7, 10, 2]]; let pi = 0, A, B, T, a, b, moves, wa = 0, wb = 0, raf;
+    root.innerHTML = '<div id="wjP"></div><div class="box" id="wjQ" style="font-size:19px"></div><svg class="fig" viewBox="0 0 640 300" id="wj" style="max-width:620px"></svg><div class="row" id="wjB" style="justify-content:center"></div>';
+    const svg = root.querySelector('#wj');
+    root.querySelector('#wjP').append(U.seg(PZ.map(([x, y, z], i) => [i, `${U.bn(x)}+${U.bn(y)}→${U.bn(z)}`]), 0, v => { pi = +v; load(); }));
+    function bfs() { const seen = new Set(['0,0']); let q = [[0, 0, 0]]; while (q.length) { const [x, y, d] = q.shift(); if (x === T || y === T) return d; const nx = [[A, y], [x, B], [0, y], [x, 0], [x - Math.min(x, B - y), y + Math.min(x, B - y)], [x + Math.min(y, A - x), y - Math.min(y, A - x)]]; for (const [p, r] of nx) { const k = p + ',' + r; if (!seen.has(k)) { seen.add(k); q.push([p, r, d + 1]); } } } return -1; }
+    let best;
+    function load() { [A, B, T] = PZ[pi]; a = b = 0; wa = wb = 0; moves = 0; best = bfs(); draw(); }
+    function draw() {
+      const jug = (x, cap, w, lab, cx) => { const u = 200 / B, H = cap * u, y0 = 260 - H, lvl = w * u; return `<path d="M${x} ${y0}V260H${x + 110}V${y0}" fill="#f8f9fa" stroke="#1c7ed6" stroke-width="4"/><rect x="${x + 2}" y="${260 - lvl}" width="106" height="${lvl}" fill="#4dabf7" opacity=".85"/><text x="${x + 55}" y="${y0 - 12}" text-anchor="middle" font-weight="800" font-size="18">${lab} (${U.bn(cap)} L)</text><text x="${x + 55}" y="${250 - Math.max(lvl, 0) + (lvl > 30 ? 28 : 0)}" text-anchor="middle" font-weight="900" font-size="24" fill="${lvl > 30 ? '#fff' : '#1c7ed6'}">${U.num(w, 0)} L</text>`; };
+      svg.innerHTML = `<path d="M40 30h80v20h-20v20" stroke="#868e96" stroke-width="8" fill="none"/><text x="60" y="24" font-size="13" fill="var(--mute)">${t('কল', 'Tap')}</text>` + jug(170, A, wa, t('মগ ক', 'Jug A')) + jug(360, B, wb, t('মগ খ', 'Jug B'));
+      root.querySelector('#wjQ').innerHTML = t(`<b>${U.bn(T)} লিটার</b> পানি মেপে বের করো। চাল: <b>${U.bn(moves)}</b> · সবচেয়ে কম: ${U.bn(best)}`, `Measure exactly <b>${T} litres</b>. Moves: <b>${moves}</b> · Minimum: ${best}`);
+    }
+    function act(f) { f(); moves++; Snd.play('water'); cancelAnimationFrame(raf); const step = () => { if (!svg.isConnected) return; wa += (a - wa) * .2; wb += (b - wb) * .2; draw(); if (Math.abs(a - wa) + Math.abs(b - wb) > .02) raf = requestAnimationFrame(step); else { wa = a; wb = b; draw(); if (a === T || b === T) U.win(moves <= best ? t(`নিখুঁত! মাত্র ${U.bn(moves)} চালে`, `Perfect! Only ${moves} moves`) : t(`পেরেছ! ${U.bn(moves)} চাল (${U.bn(best)} চালেও সম্ভব)`, `Done in ${moves} moves (${best} is possible)`)); } }; step(); }
+    root.querySelector('#wjB').append(
+      U.btn(t('ক ভরো', 'Fill A'), () => act(() => a = A)), U.btn(t('খ ভরো', 'Fill B'), () => act(() => b = B)),
+      U.btn(t('ক খালি', 'Empty A'), () => act(() => a = 0)), U.btn(t('খ খালি', 'Empty B'), () => act(() => b = 0)),
+      U.btn(t('ক → খ ঢালো', 'Pour A → B'), () => act(() => { const m = Math.min(a, B - b); a -= m; b += m; }), 'pri'), U.btn(t('খ → ক ঢালো', 'Pour B → A'), () => act(() => { const m = Math.min(b, A - a); b -= m; a += m; }), 'pri'),
+      U.btn(t('আবার শুরু', 'Restart'), load));
+    load();
   }
 });
 

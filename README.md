@@ -22,6 +22,9 @@
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
+### 📲 Install it like an app
+Open the website in any browser and tap the **📲 Install app** button (bottom right). Chrome, Edge, Samsung Internet and Opera install in one tap; for iPhone/iPad, Firefox, Mac Safari and in-app browsers (WeChat, Facebook) the app shows step-by-step instructions. Once installed it opens full-screen from the home screen, works offline, and long-pressing the icon gives shortcuts.
+
 ### 🏛️ New: History of science — the House of Wisdom
 An original, levelled section (Class 1–3, 4–6, 7–10, 11–12+) on scholars of the Muslim world from about 750 to 1600: al-Khwarizmi, al-Kindi, the Banu Musa, Hunayn ibn Ishaq, Thabit ibn Qurra, al-Battani, al-Razi, Mariam al-Asturlabi, al-Zahrawi, Ibn al-Haytham, al-Biruni, Ibn Sina, Omar Khayyam, al-Idrisi, al-Jazari, al-Tusi, Ibn al-Nafis, Ibn Battuta (who visited Bengal), Ibn Khaldun, Ulugh Beg, Piri Reis, Taqi al-Din, Fatima al-Fihri and Abbas ibn Firnas — what they made, when, how it was new, and where we see it today. Includes a story, a timeline, a quiz and five hands-on demos (completing the square, camera obscura, frequency analysis, measuring the Earth, the crank). Contested claims are clearly marked. The book *1001 Inventions* is copyrighted, so it is described with links rather than reproduced.
 
@@ -92,6 +95,9 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ১২১টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
+
+### 📲 অ্যাপের মতো ইনস্টল করো
+যেকোনো ব্রাউজারে ওয়েবসাইট খুলে নিচে ডানে **📲 অ্যাপ হিসেবে ইনস্টল** বোতামে চাপো। Chrome, Edge, Samsung Internet, Opera-তে এক চাপে ইনস্টল হয়; iPhone/iPad, Firefox, Mac Safari আর WeChat-Facebook-এর ভেতরের ব্রাউজারে ধাপে ধাপে নির্দেশনা দেখায়। ইনস্টলের পর হোম স্ক্রিন থেকে পুরো পর্দায় খোলে, নেট ছাড়াও চলে, আর আইকনে চেপে ধরলে শর্টকাট আসে।
 
 ### 🏛️ নতুন: বিজ্ঞানের ইতিহাস — জ্ঞানের ঘর (বায়তুল হিকমাহ)
 লেভেল অনুযায়ী (শ্রেণি ১–৩, ৪–৬, ৭–১০, ১১–১২+) প্রায় ৭৫০–১৬০০ সালের মুসলিম সভ্যতার ২৪ জন বিজ্ঞানী ও পণ্ডিত — কে, কবে, কোথায়, কী বানিয়েছেন, কেন নতুন ছিল, আজ কোথায় দেখি। সাথে গল্প, সময়রেখা, কুইজ আর ৫টা “করে দেখো” (বর্গ পূর্ণ করা, অন্ধকার ঘরের ক্যামেরা, কোড ভাঙা, পৃথিবী মাপা, ক্র্যাঙ্ক)। বিতর্কিত দাবি ⚠️ দিয়ে চিহ্নিত। *1001 Inventions* বইটা কপিরাইট-সুরক্ষিত, তাই বইয়ের তথ্য আর লিংক দেওয়া হয়েছে, বই কপি করা হয়নি।

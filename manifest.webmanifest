@@ -87,5 +87,100 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "shortcuts": [
+    {
+      "name": "জ্ঞানের ঘর",
+      "short_name": "জ্ঞানের ঘর",
+      "description": "মুসলিম সভ্যতার বিজ্ঞানীরা",
+      "url": "./#house-of-wisdom",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "২৪-এর খেলা",
+      "short_name": "২৪-এর খেলা",
+      "description": "চার সংখ্যায় ২৪",
+      "url": "./#game-24",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "পিথাগোরাস",
+      "short_name": "পিথাগোরাস",
+      "description": "ছবিতে উপপাদ্য",
+      "url": "./#pythagoras",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "পাইথনের প্রথম পাঠ",
+      "short_name": "পাইথনের প্রথম পাঠ",
+      "description": "ব্রাউজারেই কোড",
+      "url": "./#python-first",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/narrow-1.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "খেলাঘর"
+    },
+    {
+      "src": "screenshots/narrow-2.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "খেলাঘর"
+    },
+    {
+      "src": "screenshots/narrow-3.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "খেলাঘর"
+    },
+    {
+      "src": "screenshots/wide-2.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "খেলাঘর"
+    },
+    {
+      "src": "screenshots/wide-3.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "খেলাঘর"
+    }
+  ],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
 }

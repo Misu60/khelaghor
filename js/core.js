@@ -19,7 +19,8 @@
     { id: 'life', bn: 'জীবন ও নৈতিকতা', sub: 'ভালো সিদ্ধান্ত, সততা, টাকার হিসাব', en: 'Life skills & values', subEn: 'Good choices, honesty, money sense', c: '#f08c00', icon: '🤝' },
     { id: 'energy', bn: 'নবায়নযোগ্য শক্তি', sub: 'সৌরবিদ্যুৎ, বায়ুশক্তি, বিদ্যুৎ সাশ্রয়', en: 'Renewable energy', subEn: 'Solar, wind, saving electricity', c: '#f59f00', icon: '☀️' },
     { id: 'lang', bn: 'ভাষা: বাংলা ও ইংরেজি', sub: 'সন্ধি, ইংরেজি ফোনিক্স', en: 'Languages: Bangla & English', subEn: 'Sandhi, English phonics', c: '#7048e8', icon: 'অ' },
-    { id: 'bd', bn: 'আমার বাংলাদেশ', sub: 'ইতিহাস, ভূগোল, জাতীয় প্রতীক', en: 'My Bangladesh', subEn: 'History, geography, national symbols', c: '#2b8a3e', icon: '🇧🇩' }
+    { id: 'bd', bn: 'আমার বাংলাদেশ', sub: 'ইতিহাস, ভূগোল, জাতীয় প্রতীক', en: 'My Bangladesh', subEn: 'History, geography, national symbols', c: '#2b8a3e', icon: '🇧🇩' },
+    { id: 'heritage', bn: 'বিজ্ঞানের ইতিহাস', sub: 'জ্ঞানের ঘর ও মুসলিম সভ্যতার বিজ্ঞানীরা', en: 'History of science', subEn: 'House of Wisdom & Muslim-era scientists', c: '#b8860b', icon: '🏛️' },
   ];
   const CATS = [
     { id: 'number', s: 'math', bn: 'সংখ্যা ও গণনা', en: 'Numbers & counting', c: '#e8590c' },
@@ -61,7 +62,8 @@
     { id: 'bangla', s: 'lang', bn: 'বাংলা ব্যাকরণ', en: 'Bangla grammar', c: '#7048e8' },
     { id: 'english', s: 'lang', bn: 'ইংরেজি', en: 'English', c: '#1c7ed6' },
     { id: 'history', s: 'bd', bn: 'ইতিহাস', en: 'History', c: '#2b8a3e' },
-    { id: 'geo', s: 'bd', bn: 'ভূগোল ও প্রতীক', en: 'Geography & symbols', c: '#0ca678' }
+    { id: 'geo', s: 'bd', bn: 'ভূগোল ও প্রতীক', en: 'Geography & symbols', c: '#0ca678' },
+    { id: 'heritage', s: 'heritage', bn: 'জ্ঞানের ঘর', en: 'House of Wisdom', c: '#b8860b' }
   ];
   const BANDS = [[T('সব শ্রেণি', 'All classes'), 0, 99], [T('১–৫', '1–5'), 1, 5], [T('৬–৮', '6–8'), 6, 8], [T('৯–১০', '9–10'), 9, 10], [T('১১–১২', '11–12'), 11, 12], [T('বিশ্ববিদ্যালয়+', 'University+'), 13, 20]];
   const tools = [];
@@ -193,6 +195,8 @@
   function home() {
     const fav = store.get('fav', []), recent = store.get('recent', []), [, g0, g1] = BANDS[band];
     $('#subjects').innerHTML = [{ id: 'all', bn: 'সব বিষয়', en: 'All subjects', sub: N(tools.length), c: '#1d2340', icon: '★' }].concat(SUBJECTS).map(s => { const n = s.id === 'all' ? tools.length : tools.filter(t => catOf(t).s === s.id).length; return `<button data-s="${s.id}" class="subj ${subj === s.id ? 'on' : ''}" style="--c:${s.c}"><span class="sIc">${s.icon}</span><span><b>${esc(nm(s))}</b><small>${s.id === 'all' ? esc(s.sub) : N(n) + ' · ' + esc(T(s.sub, s.subEn))}</small></span></button>`; }).join('');
+    { let w = document.getElementById('subjWhy'); if (!w) { w = document.createElement('div'); w.id = 'subjWhy'; $('#subjects').after(w); } const sw = subj !== 'all' && (window.LAB_WHY_SUBJ || {})[subj], sj = SUBJECTS.find(x => x.id === subj);
+      w.innerHTML = sw ? `<div class="whyCard sm"><div><h4>🎯 ${esc(nm(sj))} — ${T('কেন শিখব?', 'why learn it?')}</h4><p>${esc(LANG === 'en' ? sw[2] : sw[0])}</p></div><div><h4>🌍 ${T('কোথায় কাজে লাগে?', 'Where is it used?')}</h4><p>${esc(LANG === 'en' ? sw[3] : sw[1])}</p></div></div>` : ''; }
     const cats = CATS.filter(c => subj === 'all' || c.s === subj);
     if (cat !== 'all' && cat !== 'fav' && !cats.some(c => c.id === cat)) cat = 'all';
     $('#chips').innerHTML = [['all', T('সব', 'All')], ['fav', T('★ প্রিয়', '★ Favourites')]].concat(cats.filter(c => tools.some(t => t.cat === c.id)).map(c => [c.id, nm(c)])).map(([id, t]) => { const c = CATS.find(c => c.id === id); return `<button data-c="${id}" class="${cat === id ? 'on' : ''}" style="${c ? '--c:' + c.c : ''}">${esc(t)}</button>`; }).join('');
@@ -221,7 +225,16 @@
     $('#help').innerHTML = LANG === 'en' ? (t.helpEn || ((window.LAB_HELP_EN || {})[t.id] ? '<p>' + esc(window.LAB_HELP_EN[t.id]) + '</p>' + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '') : '') || `<p><b>${esc(tName(t))}:</b> ${esc(tDesc(t))}.</p>` + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '')) : (t.help || '<p>এই টুলের নির্দেশনা এখনো লেখা হয়নি।</p>'); $('#help').hidden = !store.get('helpOpen', true);
     const st = $('#stage'); st.innerHTML = ''; st.className = 'stage';
     try { cleanup = t.mount(st, U) || null; } catch (err) { console.error(err); st.innerHTML = '<p class="empty">' + T('দুঃখিত, এই টুলটা চালু করা যায়নি। (', 'Sorry, this tool could not start. (') + esc(err.message) + ')</p>'; }
+    whyBox(t, sj);
     Snd.play('whoosh');
+  }
+  // “কেন শিখব? কোথায় কাজে লাগে?” — প্রতিটা টুলের নিচে
+  function whyBox(t, sj) {
+    let w = document.getElementById('why'); if (!w) { w = document.createElement('section'); w.id = 'why'; w.className = 'why'; $('#stage').after(w); }
+    const a = (window.LAB_WHY || {})[t.id], b = sj && (window.LAB_WHY_SUBJ || {})[sj.id];
+    if (!a && !b) { w.innerHTML = ''; return; }
+    const E = LANG === 'en', W = a || b;
+    w.innerHTML = `<div class="whyCard"><div><h4>🎯 ${T('কেন শিখব?', 'Why learn this?')}</h4><p>${esc(E ? W[2] : W[0])}</p></div><div><h4>🌍 ${T('বাস্তব জীবনে কোথায় কাজে লাগে?', 'Where is it used in real life?')}</h4><p>${esc(E ? W[3] : W[1])}</p></div>${a && b ? `<details><summary>${esc(T('পুরো বিষয়টা কেন জরুরি', 'Why the whole subject matters'))}: ${esc(nm(sj))}</summary><p>${esc(E ? b[2] : b[0])}</p><p>${esc(E ? b[3] : b[1])}</p></details>` : ''}</div>`;
   }
   $('#tFav').onclick = () => { const id = location.hash.slice(1); let f = store.get('fav', []); f = f.includes(id) ? f.filter(x => x !== id) : f.concat(id); store.set('fav', f); $('#tFav').textContent = f.includes(id) ? '★' : '☆'; Snd.play(f.includes(id) ? 'magic' : 'click'); };
   $('#tHelp').onclick = () => { const h = $('#help'); h.hidden = !h.hidden; store.set('helpOpen', !h.hidden); Snd.play('click'); };

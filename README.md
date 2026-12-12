@@ -18,11 +18,17 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **120 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **121 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
-### What’s inside (120 tools)
+### 🏛️ New: History of science — the House of Wisdom
+An original, levelled section (Class 1–3, 4–6, 7–10, 11–12+) on scholars of the Muslim world from about 750 to 1600: al-Khwarizmi, al-Kindi, the Banu Musa, Hunayn ibn Ishaq, Thabit ibn Qurra, al-Battani, al-Razi, Mariam al-Asturlabi, al-Zahrawi, Ibn al-Haytham, al-Biruni, Ibn Sina, Omar Khayyam, al-Idrisi, al-Jazari, al-Tusi, Ibn al-Nafis, Ibn Battuta (who visited Bengal), Ibn Khaldun, Ulugh Beg, Piri Reis, Taqi al-Din, Fatima al-Fihri and Abbas ibn Firnas — what they made, when, how it was new, and where we see it today. Includes a story, a timeline, a quiz and five hands-on demos (completing the square, camera obscura, frequency analysis, measuring the Earth, the crank). Contested claims are clearly marked. The book *1001 Inventions* is copyrighted, so it is described with links rather than reproduced.
+
+### 🎯 New: “Why learn this?” for every tool
+Every tool and every subject now ends with two short notes — **why learn it** and **where it’s used in real life** — in Bangla and English.
+
+### What’s inside (121 tools)
 
 | Subject | Tools |
 |---|---|
@@ -83,11 +89,17 @@ New tools, translations (especially English text inside older tools via `U.t('�
 
 ## 🇧🇩 বাংলা
 
-ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ১২০টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
+ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ১২১টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
 
-### বিষয় ও টুলসমূহ (মোট ১২০টি)
+### 🏛️ নতুন: বিজ্ঞানের ইতিহাস — জ্ঞানের ঘর (বায়তুল হিকমাহ)
+লেভেল অনুযায়ী (শ্রেণি ১–৩, ৪–৬, ৭–১০, ১১–১২+) প্রায় ৭৫০–১৬০০ সালের মুসলিম সভ্যতার ২৪ জন বিজ্ঞানী ও পণ্ডিত — কে, কবে, কোথায়, কী বানিয়েছেন, কেন নতুন ছিল, আজ কোথায় দেখি। সাথে গল্প, সময়রেখা, কুইজ আর ৫টা “করে দেখো” (বর্গ পূর্ণ করা, অন্ধকার ঘরের ক্যামেরা, কোড ভাঙা, পৃথিবী মাপা, ক্র্যাঙ্ক)। বিতর্কিত দাবি ⚠️ দিয়ে চিহ্নিত। *1001 Inventions* বইটা কপিরাইট-সুরক্ষিত, তাই বইয়ের তথ্য আর লিংক দেওয়া হয়েছে, বই কপি করা হয়নি।
+
+### 🎯 নতুন: প্রতিটা টুলে “কেন শিখব?”
+প্রতিটা টুল আর প্রতিটা বিষয়ের সাথে এখন দুটো ছোট অংশ — **কেন শিখব** আর **বাস্তব জীবনে কোথায় কাজে লাগে** — বাংলা ও ইংরেজিতে।
+
+### বিষয় ও টুলসমূহ (মোট ১২১টি)
 
 #### প্রাথমিক গণিত (শ্রেণি ১–৬) — ৫৯টি
 **নতুন (v1.7):** মৌলিক সংখ্যার ছাঁকনি, উৎপাদক গাছ ও গসাগু-লসাগু, বড় সংখ্যা (লক্ষ-কোটি), ভাগশেষসহ ভাগ, দৌড়ের শুরুর দাগ, চাকা গড়িয়ে π, কোণক বনাম বেলন, কেটে-জুড়ে ক্ষেত্রফল, বহুভুজের কোণ, আবৃত্ত দশমিক, পানির মগের ধাঁধা, স্থানাঙ্কে গুপ্তধন, নিয়ম-রোবট, পরোটা ভাজার অপটিমাইজেশন, কে আগে ২১ বলবে, ঝটপট অঙ্ক ও দুজনের লড়াই, দণ্ড মডেল, ঋণাত্মক সংখ্যার লিফট, চোখের ধাঁধা জাদুঘর, বছর-মাস-দিন। কোন চীনা টুল থেকে কোনটার ধারণা এসেছে, তা আছে `docs/INSPIRATION.md`-এ।

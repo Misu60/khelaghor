@@ -157,3 +157,6 @@ body.proj #stage{zoom:1.3}body.proj .help{font-size:1.25em}body.proj .tTitle b{f
 .duel .dq{font-size:clamp(28px,8vw,44px);font-weight:900;text-align:center;color:#1d2340}.duel .dopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .duel .dopts button{font-size:28px;font-weight:900;padding:14px 0;border-radius:14px;border:3px solid #fff;background:#fff;color:#1d2340;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 rgba(0,0,0,.12)}.duel .dopts button.ok{background:#2f9e44;color:#fff}.duel .dopts button.no{background:#e03131;color:#fff}
 .duel .mid{text-align:center;font-weight:900;font-size:18px}
+
+/* কণ্ঠ সেটিংস */
+.kvPanel{border:0;border-radius:20px;padding:18px;width:min(92vw,440px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}.kvPanel::backdrop{background:rgba(0,0,0,.35)}.kvRow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;font-weight:700}.kvRow select{max-width:60%;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.kvRow input[type=range]{width:55%}

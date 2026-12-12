@@ -112,12 +112,12 @@
       const t = U.el('div', { class: 'toast ' + (kind || 'good'), role: 'status' }, text); document.body.appendChild(t);
       requestAnimationFrame(() => t.classList.add('on')); setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, kind === 'bad' ? 1800 : 1400);
     },
-    good(text) { Snd.play('good'); U.toast(text || U.shuffle(T(['দারুণ!', 'একদম ঠিক!', 'চমৎকার!', 'বাহ, তুমি পারো!', 'অসাধারণ!'], ['Great!', 'Exactly right!', 'Brilliant!', 'You can do it!', 'Amazing!']))[0], 'good'); U.confetti(24); },
+    good(text) { Snd.play(U.shuffle(['good', 'good2', 'good3'])[0]); const m = text || U.shuffle(T(['দারুণ!', 'একদম ঠিক!', 'চমৎকার!', 'বাহ, তুমি পারো!', 'অসাধারণ!', 'শাবাশ!', 'খুব ভালো!'], ['Great!', 'Exactly right!', 'Brilliant!', 'You can do it!', 'Amazing!', 'Well done!', 'Super!']))[0]; U.toast(m, 'good'); U.confetti(24); if (!text || m.length < 40) setTimeout(() => U.say(m, null, 'cheer'), 250); },
     bad(text) { Snd.play('bad'); U.toast(text || U.shuffle(T(['আবার চেষ্টা করো!', 'প্রায় হয়েছে!', 'হাল ছেড়ো না!', 'ভুল থেকেই শেখা হয়!'], ['Try again!', 'Almost there!', 'Don’t give up!', 'Mistakes help us learn!']))[0], 'bad'); },
-    win(text) { Snd.play('win'); U.toast(text || T('জিতে গেছ! 🎉', 'You did it! 🎉'), 'win'); U.confetti(140); },
-    say(text, lang) { // টেক্সট-টু-স্পিচ (ডিভাইসে বাংলা ভয়েস থাকলে বাংলায় পড়ে)
-      try { if (!window.speechSynthesis || !Lab.voiceOn) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang || 'bn-BD'; u.rate = .9;
-        const vs = speechSynthesis.getVoices(), v = vs.find(v => v.lang.replace('_', '-').toLowerCase().startsWith((lang || 'bn').slice(0, 2))); if (v) u.voice = v; else if (!lang) return; speechSynthesis.speak(u); } catch (e) {}
+    win(text) { Snd.play('win'); const m = text || T('জিতে গেছ! 🎉', 'You did it! 🎉'); U.toast(m, 'win'); U.confetti(140); setTimeout(() => U.say(m, null, 'cheer'), 900); },
+    say(text, lang, mood) { // টেক্সট-টু-স্পিচ — kvoice.js সবচেয়ে স্বাভাবিক ভয়েস বেছে প্রাণবন্তভাবে পড়ে
+      try { if (!Lab.voiceOn) return false; if (window.KVOICE) return KVOICE.speak(text, lang || (LANG === 'en' ? 'en-US' : 'bn-BD'), mood);
+        if (!window.speechSynthesis) return false; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang || 'bn-BD'; u.rate = .95; u.pitch = 1.1; speechSynthesis.speak(u); return true; } catch (e) { return false; }
     },
     confetti(n) {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -228,9 +228,14 @@
   $('#tFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : $('#tool').requestFullscreen(); } catch (e) {} };
   const sBtn = $('#sound'); const sDraw = () => { sBtn.textContent = Snd.isOn() ? '🔊' : '🔇'; sBtn.setAttribute('aria-label', Snd.isOn() ? T('সাউন্ড বন্ধ করো', 'Sound off') : T('সাউন্ড চালু করো', 'Sound on')); };
   Snd.setOn(store.get('sound', true)); sDraw();
-  sBtn.onclick = () => { Snd.setOn(!Snd.isOn()); store.set('sound', Snd.isOn()); sDraw(); Snd.play('pop'); };
+  // সাউন্ড চালু হলে “টিং-টিং” আর কণ্ঠে “সাউন্ড চালু”; বন্ধের আগে নরম নেমে যাওয়া শব্দ
+  sBtn.onclick = () => {
+    if (!Snd.isOn()) { Snd.setOn(true); store.set('sound', true); sDraw(); Snd.play('on'); U.toast(T('🔊 সাউন্ড চালু', '🔊 Sound on'), 'good'); setTimeout(() => U.say(T('সাউন্ড চালু', 'Sound on'), null, 'cheer'), 450); }
+    else { Snd.play('off'); U.toast(T('🔇 সাউন্ড বন্ধ', '🔇 Sound off'), 'bad'); store.set('sound', false); setTimeout(() => { Snd.setOn(false); sDraw(); }, 380); try { window.KVOICE && KVOICE.cancel(); } catch (e) {} }
+  };
   const vBtn = $('#voice'); const vDraw = () => { vBtn.textContent = Lab.voiceOn ? '🗣️' : '🤐'; vBtn.title = Lab.voiceOn ? T('কণ্ঠে বলা চালু', 'Voice on') : T('কণ্ঠে বলা বন্ধ', 'Voice off'); };
-  vDraw(); vBtn.onclick = () => { Lab.voiceOn = !Lab.voiceOn; store.set('voice', Lab.voiceOn); vDraw(); Snd.play('click'); };
+  const vToggle = () => { Lab.voiceOn = !Lab.voiceOn; store.set('voice', Lab.voiceOn); vDraw(); Snd.play(Lab.voiceOn ? 'on' : 'off'); if (Lab.voiceOn) setTimeout(() => U.say(T('কণ্ঠ চালু। চলো শিখি!', 'Voice on. Let’s learn!'), null, 'cheer'), 300); else try { KVOICE.cancel(); } catch (e) {} };
+  vDraw(); vBtn.onclick = () => { Snd.play('click'); window.KVOICE ? KVOICE.panel(T, vToggle, () => Lab.voiceOn) : vToggle(); };
 
   // ভাষা বদল (বাংলা ⇄ English)
   const STATIC = { '#heroT': ['ছুঁয়ে, টেনে, খেলে — শেখো', 'Touch, drag, play — learn'], '#heroL': [null, 'From class 1 to higher secondary and beyond: maths, geometry, algebra, trigonometry, calculus, physics, chemistry, technology, cyber security and memory skills — hands-on interactive tools with sound and animation. Free and open source.'], '#footA': [null, '<b>Open source (MIT)</b> — anyone can add a new tool. Each tool is one file in <code>tools/subject/</code>. Guide: <code>CONTRIBUTING.md</code>. Privacy: no ads, no tracking, nothing leaves your device — <a href="privacy.html">privacy policy</a>.'] };

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.11.0">
+<meta name="app-version" content="1.12.0">
 <meta name="application-name" content="খেলাঘর">
 <meta name="apple-mobile-web-app-title" content="খেলাঘর">
 <meta name="pwa-site" content="https://misu60.github.io/khelaghor/">
@@ -214,6 +214,21 @@ body.proj #stage{zoom:1.3}body.proj .help{font-size:1.25em}body.proj .tTitle b{f
 .arLine.arOn,.ar.arOn{outline:3px solid #0ca678;border-radius:10px}
 .arSpk{font-size:18px}
 bdi.arIn{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","Traditional Arabic",serif;font-size:1.15em}
+/* কীভাবে খেলবে + আজই করে দেখো */
+.howPlay,.howToday{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.howPlay h4,.howToday h4{margin:4px 0}
+.howSteps{margin:6px 0 0;padding-inline-start:22px}.howSteps li{margin:5px 0;opacity:0;animation:howIn .5s ease forwards}
+@keyframes howIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.howToday{border-left:5px solid #2f9e44}.howToday ul{list-style:none;padding:0;margin:6px 0}.howToday li{margin:6px 0}.howToday input{transform:scale(1.25);margin-inline-end:6px}
+.tourHand{position:fixed;z-index:9999;font-size:40px;pointer-events:none;transform:translate(-30%,-10%);transition:left .6s cubic-bezier(.4,1.4,.5,1),top .6s cubic-bezier(.4,1.4,.5,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.tourHand.tap{animation:tourTap .7s ease-in-out infinite}
+@keyframes tourTap{50%{transform:translate(-30%,-10%) scale(.82)}}
+.tourTip{position:fixed;z-index:9999;max-width:280px;background:#1d2340;color:#fff;padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.45;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.tourTip.on{opacity:1;transform:none}
+.tourStop{position:fixed;z-index:10000;right:12px;top:70px;background:#e03131;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800}
+.tourGlow{outline:4px solid #fab005!important;outline-offset:3px;border-radius:10px;box-shadow:0 0 0 8px rgba(250,176,5,.25);transition:outline .2s}
+.arBn{color:#0b7285;font-weight:600;margin:0 8px}
+@media (prefers-reduced-motion:reduce){.howSteps li{animation:none;opacity:1}.tourHand{transition:none}}
 
 </style>
 </head>
@@ -705,7 +720,345 @@ window.LAB_WHY = {
   'transform': ['আকার না বদলে জায়গা বদলানো — নকশা আর অ্যানিমেশনের ভাষা।', 'নকশিকাঁথা ও ইসলামি জ্যামিতিক নকশা, গেম অ্যানিমেশন, রোবটের চলাচল।', 'Moving shapes without changing them.', 'Islamic patterns, nakshi kantha, game animation, robots.'],
   'binary-tree': ['কম্পিউটার কীভাবে লাখো তথ্যে মুহূর্তে খোঁজে — তার মূল কৌশল।', 'ডেটাবেস, ফাইল-ফোল্ডার, অভিধান অ্যাপ, গেমের সিদ্ধান্ত, কম্পাইলার।', 'How computers search millions of records instantly.', 'Databases, folders, dictionary apps, compilers.'],
   'arabic': ['আরবি জানলে কুরআন ও হাদিস নিজে বোঝা যায়, আর ২২টা দেশের ৪০ কোটির বেশি মানুষের সাথে কথা বলা যায়। আরবির মূল-ধাতু পদ্ধতি ভাষা শেখার সবচেয়ে মজার কাঠামোগুলোর একটা।', 'মধ্যপ্রাচ্যে চাকরি ও প্রবাসজীবন, হজ-উমরাহ, ইসলামি শিক্ষা, অনুবাদ, পর্যটন, কূটনীতি — আর বাংলায় ঢুকে পড়া শত শত আরবি শব্দ (কিতাব, আদালত, হিসাব, খবর) চেনা।', 'Read the Qur’an and hadith yourself, and talk with 400+ million people in 22 countries.', 'Jobs in the Middle East, Hajj and Umrah, Islamic studies, translation, diplomacy — and recognising hundreds of Arabic words in Bangla.'],
+  'schulte': ['মনোযোগ ধরে রাখা সব পড়াশোনার ভিত্তি — এই ব্যায়াম চোখ আর মনকে একসাথে কাজ করায়।', 'পরীক্ষায় দ্রুত প্রশ্ন খোঁজা, বই দ্রুত পড়া, খেলাধুলা, গাড়ি চালানোর সতর্কতা।', 'Focus is the base of all study.', 'Scanning exam papers, fast reading, sports, driving awareness.'],
+  'daily-english': ['ইংরেজি বই পড়ে নয়, রোজ বলেই মুখে আসে।', 'চাকরির সাক্ষাৎকার, বিদেশে পড়া বা কাজ, অনলাইন কোর্স, পর্যটকের সাথে কথা।', 'English comes by speaking it daily.', 'Job interviews, study or work abroad, online courses.'],
 };
+
+</script>
+<script>/* js/do.js */
+/*
+ * do.js — “আজই করে দেখো”: শেখার পরপরই বাস্তব জীবনে প্রয়োগ করার ছোট ছোট কাজ।
+ * গঠন: id: [বাংলা কাজগুলো ('|' দিয়ে আলাদা), English tasks ('|' separated)]
+ */
+window.LAB_DO_SUBJ = {
+  math: ['আজ বাজারের ফর্দের মোট দাম মুখে মুখে হিসাব করো, তারপর ক্যালকুলেটরে মিলিয়ে দেখো।|ঘরের কোনো একটা জিনিস (টেবিল, দরজা) মেপে খাতায় লেখো।', 'Add up a shopping list in your head, then check with a calculator.|Measure one thing at home and write it down.'],
+  hmath: ['আজ যা শিখলে তা দিয়ে একটা নিজের প্রশ্ন বানাও আর বন্ধুকে সমাধান করতে দাও।|সূত্রটা ছোট কার্ডে লিখে পড়ার টেবিলে লাগিয়ে রাখো।', 'Make up your own problem and give it to a friend.|Write the formula on a card and stick it by your desk.'],
+  physics: ['ঘরের কোন জিনিসে এই নীতি কাজ করছে খুঁজে তিনটা উদাহরণ লেখো।|পরিবারের কাউকে ২ মিনিটে ব্যাপারটা বুঝিয়ে বলো।', 'Find three things at home that use this idea.|Explain it to a family member in 2 minutes.'],
+  chem: ['রান্নাঘরে এই বিক্রিয়া বা ধারণার একটা উদাহরণ খুঁজে বের করো (বড়দের সাথে, নিরাপদে)।|খাতায় সমীকরণটা লিখে প্রতিটা অংশের নাম লেখো।', 'Find an example in the kitchen (safely, with an adult).|Write the equation and label each part.'],
+  tech: ['আজ নিজের ফোন বা কম্পিউটারে শেখা জিনিসটা কোথায় আছে খুঁজে দেখো।|পরিবারের কাউকে একটা নিরাপত্তা টিপ শেখাও।', 'Find where this idea lives in your phone or computer.|Teach one family member a safety tip.'],
+  learn: ['আজকের পড়ায় এই কৌশলটা একবার সত্যি ব্যবহার করো।|রাতে ঘুমানোর আগে ১ মিনিটে লিখে রাখো কতটা কাজে দিল।', 'Use this technique on today’s homework.|Before bed, note how well it worked.'],
+  bio: ['আজ খাবার খাওয়ার সময় ভাবো শরীরের কোন অংশ কী কাজ করছে।|বাড়ির আশেপাশে একটা গাছ বা প্রাণী দেখে খাতায় আঁকো।', 'Think about which organs work while you eat.|Draw one plant or animal near your home.'],
+  life: ['আজ একটা ছোট ভালো কাজ করো আর কাউকে না বলে খাতায় লেখো।|পরিবারের সাথে কথা বলে একটা নিয়ম ঠিক করো।', 'Do one quiet good deed and note it.|Agree one family rule together.'],
+  energy: ['আজ ঘরের অপ্রয়োজনীয় একটা বাতি বা পাখা বন্ধ করো।|মিটারের রিডিং আজ আর এক সপ্তাহ পরে লিখে তুলনা করো।', 'Switch off one unneeded light or fan.|Note the meter reading today and in a week.'],
+  lang: ['আজ শেখা তিনটা শব্দ বা বাক্য দিনে অন্তত একবার কথায় ব্যবহার করো।|রাতে সেগুলো খাতায় লিখে নিজের একটা বাক্য বানাও।', 'Use three new words or sentences in conversation today.|Write them tonight in a sentence of your own.'],
+  bd: ['পরিবারের বড়দের কাছে এ বিষয়ে একটা গল্প শোনো।|ম্যাপে নিজের জেলা খুঁজে আশেপাশের জেলার নাম লেখো।', 'Ask an elder for a story about this.|Find your district on a map.'],
+  heritage: ['একজন বিজ্ঞানীর আবিষ্কার আজকের কোন জিনিসে কাজে লাগে খুঁজে বের করো।|বন্ধুকে একটা মজার তথ্য বলো।', 'Find where one scientist’s idea is used today.|Tell a friend one fun fact.']
+};
+window.LAB_DO = {
+  'clock': ['আজ প্রতিটা খাবারের সময় দেয়ালের ঘড়ি দেখে সময় বলো।|সকাল-বিকাল মিলিয়ে নিজের দিনের রুটিন ঘড়ি এঁকে লেখো।', 'Read the wall clock at every meal today.|Draw your daily routine on a clock face.'],
+  'clock-quiz': ['এলার্ম ছাড়া ৫ মিনিট পরপর ঘড়ি দেখে সময় বলো।|“২০ মিনিট পর কয়টা বাজবে?” — নিজেকে প্রশ্ন করো।', 'Tell the time every 5 minutes without help.|Ask: what time will it be in 20 minutes?'],
+  'balance': ['রান্নাঘরে দুটো জিনিস হাতে নিয়ে কোনটা ভারী অনুমান করো, তারপর পাল্লায় মাপো।|সমীকরণ মানে দুই পাশ সমান — খাতায় একটা দাঁড়িপাল্লা এঁকে লেখো।', 'Guess which of two items is heavier, then weigh.|Draw an equation as a balance.'],
+  'abacus': ['বোতাম বা ডাল দিয়ে নিজের অ্যাবাকাস বানিয়ে বাড়ির নম্বর দেখাও।|৫০০-র নিচে একটা দাম পড়ে শতক-দশক-একক বলো।', 'Make a button abacus and show your house number.|Read a price and name hundreds, tens and ones.'],
+  'hundred-chart': ['ক্যালেন্ডারে ৫-এর ঘরের সব তারিখে দাগ দাও।|সিঁড়ি গোনার সময় ১০ করে লাফিয়ে গোনো।', 'Mark every 5th date on a calendar.|Count stairs in tens.'],
+  'bar-chart': ['পরিবারের সবার প্রিয় ফল জিজ্ঞেস করে দণ্ডলেখ আঁকো।|সপ্তাহে প্রতিদিন কত ঘণ্টা পড়লে লিখে লেখচিত্র বানাও।', 'Survey favourite fruits at home and draw a bar chart.|Chart your study hours for a week.'],
+  'times-match': ['দোকানে ৩টা একই দামের জিনিসের মোট দাম গুণ করে বের করো।|ঘুমানোর আগে একটা নামতা উল্টো দিক থেকে বলো।', 'Multiply to price 3 identical items.|Say one times table backwards at bedtime.'],
+  'chicken-rabbit': ['উঠানে মুরগি-ছাগল গুনে পা কতগুলো অনুমান করো।|গরু আর হাঁস মিলিয়ে নিজের একটা ধাঁধা বানাও।', 'Count animals and guess total legs.|Invent your own cow-and-duck puzzle.'],
+  'circle-area': ['একটা থালার ব্যাস মেপে ক্ষেত্রফল বের করো।|রুটি বা পিঠার মাপ দিয়ে কার ভাগে বেশি পড়ল হিসাব করো।', 'Measure a plate and find its area.|Compare the areas of two rotis.'],
+  'water-tank': ['এক লিটারের বোতল দিয়ে বালতিতে কত লিটার ধরে মেপে দেখো।|পানির ট্যাংক ভরতে কত সময় লাগে, ঘড়ি ধরে দেখো।', 'Measure a bucket using a 1-litre bottle.|Time how long a tank takes to fill.'],
+  'area-perimeter': ['নিজের ঘরের মেঝে পা দিয়ে মেপে আনুমানিক ক্ষেত্রফল বের করো।|খাতার এক পৃষ্ঠার পরিসীমা মাপো।', 'Pace out your room and estimate its area.|Measure a page’s perimeter.'],
+  'thermometer': ['আবহাওয়ার খবরে আজকের সর্বোচ্চ-সর্বনিম্ন তাপমাত্রা লেখো।|জ্বর মাপার থার্মোমিটার কীভাবে পড়তে হয় বড়দের কাছে শেখো।', 'Write today’s high and low temperatures.|Learn to read a fever thermometer.'],
+  'symmetry': ['ঘরে ৫টা প্রতিসম জিনিস খুঁজে বের করো (জানালা, পাতা, প্রজাপতির ছবি)।|কাগজ ভাঁজ করে কেটে প্রতিসম নকশা বানাও।', 'Find 5 symmetric things at home.|Fold and cut a symmetric paper design.'],
+  'number-bonds': ['১০ টাকার নোট দিয়ে কত রকম খুচরা জোড়া হয় লেখো।|খেলনা ভাগ করার সময় ভাঙা-জোড়া মুখে বলো।', 'List ways to make 10 taka with coins.|Say number bonds while sharing toys.'],
+  'magic-square': ['বন্ধুকে ৩×৩ জাদুর বর্গ বানাতে চ্যালেঞ্জ দাও।|ক্যালেন্ডারের যেকোনো ৩×৩ অংশে কোণাকুণি যোগফল মিলিয়ে দেখো।', 'Challenge a friend to a 3×3 magic square.|Check diagonal sums on a calendar block.'],
+  'triangle-sides': ['তিনটা কাঠি দিয়ে ত্রিভুজ বানাও — কোন মাপে হয় না দেখো।|বাড়ির কোথায় ত্রিভুজ আকার শক্তি জোগায় (ছাদ, ব্রিজ) খোঁজো।', 'Try making triangles from three sticks.|Find triangles that give strength (roofs, bridges).'],
+  'slide-puzzle': ['আজ কোনো কাজ ধাপে ধাপে পরিকল্পনা করে শেষ করো।|বন্ধুর সাথে কে কম চালে পারে প্রতিযোগিতা করো।', 'Plan a task step by step today.|Race a friend in fewer moves.'],
+  'geoboard': ['রাবার ব্যান্ড আর পেরেক দিয়ে নিজের পেরেক বোর্ড বানাও।|বিভিন্ন আকারের ক্ষেত্রফল গুনে খাতায় লেখো।', 'Make a real geoboard with nails and bands.|Count areas of shapes you make.'],
+  'meeting': ['বাড়ি থেকে স্কুলের দূরত্ব আর হাঁটার সময় দিয়ে নিজের গতি বের করো।|দুই বন্ধু দুই দিক থেকে হাঁটলে কোথায় দেখা হবে অনুমান করো।', 'Work out your walking speed to school.|Predict where two friends walking towards each other meet.'],
+  'sketch': ['আজকের শেখা একটা বিষয় ছবি এঁকে বুঝিয়ে দাও।|নিজের ঘরের নকশা (প্ল্যান) আঁকো।', 'Explain today’s topic with a drawing.|Draw a plan of your room.'],
+  'pie-chart': ['তোমার ২৪ ঘণ্টা কীভাবে কাটে — পাই চার্টে আঁকো।|পরিবারের মাসিক খরচ কোন খাতে কত, বড়দের সাথে পাই চার্ট বানাও।', 'Draw your 24 hours as a pie chart.|Make a pie chart of family spending with an adult.'],
+  'decimal-grid': ['দোকানের দামের দশমিক অংশ (পয়সা) পড়ে বলো।|নিজের উচ্চতা মিটারে দশমিক দিয়ে লেখো।', 'Read decimal prices.|Write your height in metres with decimals.'],
+  'ten-frame': ['ডিমের ট্রেতে জিনিস সাজিয়ে ১০ বানাতে কত লাগে বলো।|খেলনা গোনার সময় ১০-এর দল বানাও।', 'Use an egg tray as a ten frame.|Group toys in tens when counting.'],
+  'fractions': ['পিঠা বা রুটি সমান ভাগ করে ভগ্নাংশের নাম বলো।|রেসিপিতে “আধা কাপ”, “এক-চতুর্থাংশ চামচ” মেপে দেখো।', 'Cut a roti into equal parts and name the fractions.|Measure half and quarter amounts in a recipe.'],
+  'cube-builder': ['ম্যাচের বাক্স বা ইট দিয়ে আকৃতি বানিয়ে কয়টা লাগল গোনো।|তিন দিক থেকে দেখে আঁকো।', 'Build with matchboxes and count them.|Draw it from three sides.'],
+  'cube-net': ['একটা পুরনো বাক্স খুলে সমতল জাল দেখো।|কাগজে জাল এঁকে কেটে নিজের ঘনক বানাও।', 'Unfold an old box to see its net.|Cut out a net and fold your own cube.'],
+  'hanoi': ['বড় কাজকে ছোট ধাপে ভাগ করার অভ্যাস করো — আজ একটা বড় পড়া ৩ ভাগে ভাগ করো।|বাটি বা কয়েন দিয়ে আসল টাওয়ার খেলো।', 'Split one big task into 3 small ones today.|Play it with real bowls or coins.'],
+  'calendar': ['পরিবারের সবার জন্মদিন কোন বারে পড়বে বের করো।|পরের পরীক্ষা কত দিন পর গুনে লেখো।', 'Find which weekday each birthday falls on.|Count days until your next exam.'],
+  'proverbs': ['আজ কথায় একটা প্রবাদ ঠিক জায়গায় ব্যবহার করো।|একটা প্রবাদের গল্প বানিয়ে লেখো।', 'Use one proverb correctly today.|Write a short story for a proverb.'],
+  'prime-sieve': ['বাড়ির নম্বর, তারিখ — আজ দেখা সংখ্যাগুলো মৌলিক কি না বলো।|১০০ পর্যন্ত মৌলিক সংখ্যা খাতায় লিখে মুখস্থ করো।', 'Decide whether numbers you see are prime.|Write primes to 100.'],
+  'probability': ['একটা কয়েন ২০ বার ছুড়ে কয়বার হেড এল গুনে লেখো।|“আজ বৃষ্টি হবে ৭০%” — আবহাওয়ার খবরের মানে বড়দের বুঝিয়ে বলো।', 'Toss a coin 20 times and record heads.|Explain “70% chance of rain”.'],
+  'nim': ['পরিবারের কাউকে খেলায় হারানোর কৌশল শিখিয়ে দাও।|দেশলাই কাঠি দিয়ে আসল খেলা খেলো।', 'Teach someone the winning trick.|Play it with real matchsticks.'],
+  'negative-numbers': ['লিফটে বা সিঁড়িতে মাটির নিচের তলাকে ঋণাত্মক ধরে গোনো।|ফ্রিজের তাপমাত্রা (শূন্যের নিচে) কত দেখো।', 'Count basement floors as negatives.|Check the freezer temperature below zero.'],
+  'check-digit': ['একটা বইয়ের ISBN নিয়ে চেক ডিজিট মিলিয়ে দেখো।|পণ্যের বারকোডের শেষ অঙ্ক যাচাই করো।', 'Verify a book’s ISBN check digit.|Check a product barcode’s last digit.'],
+  'running-track': ['মাঠে বাঁকা পথে দৌড়ের দাগ কেন আগে-পিছে দেওয়া হয়, বন্ধুকে বোঝাও।|গোল টেবিলের চারপাশে দুই জন হেঁটে দূরত্ব তুলনা করো।', 'Explain staggered starts to a friend.|Compare inner and outer paths round a table.'],
+  'game-24': ['বাসের টিকিট বা গাড়ির নম্বরের ৪ অঙ্ক দিয়ে ২৪ বানাও।|পরিবারের সাথে তাস দিয়ে ২৪ খেলো।', 'Make 24 from digits on a ticket or number plate.|Play 24 with cards at home.'],
+  'bicycle-gears': ['সাইকেলে কোন গিয়ারে চড়াই সহজ দেখো।|প্যাডেল একবার ঘুরালে চাকা কতবার ঘোরে গুনে দেখো।', 'Try which gear makes hills easy.|Count wheel turns per pedal turn.'],
+  'factor-tree': ['২৪টা চকলেট কত রকম সমান দলে ভাগ করা যায় লেখো।|দুটো ঘণ্টার সময়সূচি কখন মেলে লসাগু দিয়ে বের করো।', 'Find all ways to share 24 sweets equally.|Use LCM to see when two schedules meet.'],
+  'set-squares': ['জ্যামিতি বক্সের সেট স্কয়ার দিয়ে ৭৫° আর ১০৫° আঁকো।|ঘরের কোণগুলো ৯০° কি না সেট স্কয়ারে যাচাই করো।', 'Draw 75° and 105° with set squares.|Check if room corners are 90°.'],
+  'coordinates': ['নিজের পাড়ার ম্যাপ গ্রিডে এঁকে বন্ধুর জন্য গুপ্তধন লুকাও।|দাবার বোর্ডে ঘরের নাম (e4) দিয়ে চাল বলো।', 'Draw a grid map and hide treasure.|Name chess squares like e4.'],
+  'column-math': ['বাজারের দুটো দাম খাতায় কলাম করে যোগ করো।|দোকানে খুচরা ফেরত কত পাবে বিয়োগ করে আগেই বলো।', 'Add two prices in columns.|Work out your change before paying.'],
+  'unit-convert': ['নিজের উচ্চতা সেমি, মিটার আর ফুটে লেখো।|রান্নার রেসিপিতে গ্রামকে কেজিতে বদলাও।', 'Write your height in cm, m and feet.|Convert grams to kg in a recipe.'],
+  'polygon-angles': ['টাইলস বা মৌচাকে কোন বহুভুজ ফাঁক ছাড়া বসে খোঁজো।|খাতায় ষড়ভুজ এঁকে কোণ মেপে যোগ করো।', 'Find polygons that tile without gaps.|Draw a hexagon and add its angles.'],
+  'repeating-decimal': ['ক্যালকুলেটরে ১÷৩, ১÷৭ চাপিয়ে কোন অঙ্ক ঘুরে আসে দেখো।|৩ জনে ১০০ টাকা ভাগ করলে কত হয় হিসাব করো।', 'Try 1÷3 and 1÷7 on a calculator.|Split 100 taka among 3.'],
+  'mental-math': ['আজ দোকানে ক্যালকুলেটর ছাড়া মোট দাম বলো।|পরিবারের সাথে ৫ মিনিটের মুখে-অঙ্ক প্রতিযোগিতা করো।', 'Total a purchase without a calculator.|Hold a 5-minute mental maths contest at home.'],
+  'water-jugs': ['রান্নাঘরে দুটো মগ দিয়ে নির্দিষ্ট পরিমাণ পানি মাপার চেষ্টা করো।|সীমিত জিনিস দিয়ে কাজ সারার একটা উপায় ভাবো।', 'Measure water with two cups.|Solve a problem with limited tools.'],
+  'nonogram': ['খাতায় নিজের ছক-ধাঁধা বানিয়ে বন্ধুকে দাও।|ক্রস-স্টিচ নকশা এভাবেই পড়া হয় — দেখো।', 'Make your own grid puzzle.|See how cross-stitch patterns work.'],
+  'illusions': ['বন্ধুদের একটা চোখের ধাঁধা দেখিয়ে কেন হয় বুঝিয়ে বলো।|“চোখে দেখা সব সত্য নয়” — মাপজোখে যাচাই করার অভ্যাস করো।', 'Show friends an illusion and explain it.|Measure instead of trusting your eyes.'],
+  'cone-cylinder': ['কাগজ দিয়ে সমান উচ্চতার কোণক আর বেলন বানিয়ে চাল ভরে মিলাও।|আইসক্রিম কোন আর গ্লাসের আয়তন তুলনা করো।', 'Fill a paper cone and cylinder with rice.|Compare an ice-cream cone and a glass.'],
+  'pi-wheel': ['সাইকেলের চাকা একবার গড়িয়ে দূরত্ব মেপে ব্যাস দিয়ে ভাগ করো।|কয়েক রকম গোল জিনিসে π মিলিয়ে দেখো।', 'Roll a wheel once and divide by its diameter.|Find π with several round things.'],
+  'big-numbers': ['খবরের কাগজে বড় সংখ্যা (জনসংখ্যা, বাজেট) কথায় পড়ো।|নিজের জেলার জনসংখ্যা লক্ষ-কোটিতে লেখো।', 'Read big numbers aloud from the news.|Write your district’s population.'],
+  'bar-model': ['ভাই-বোনের বয়সের পার্থক্য দিয়ে দণ্ড এঁকে অঙ্ক বানাও।|গল্পের অঙ্ক পড়েই আগে ছবি আঁকার অভ্যাস করো।', 'Draw bars for siblings’ ages.|Always sketch before solving a word problem.'],
+  'protractor': ['ঘড়ির কাঁটার মাঝের কোণ চাঁদা দিয়ে মাপো।|দরজা কতটা খোলা — কোণ অনুমান করে মাপো।', 'Measure the angle between clock hands.|Estimate then measure how far a door opens.'],
+  'remainder-division': ['২৫টা লজেন্স ৪ জনে ভাগ করলে কয়টা বাঁচে হাতে-কলমে দেখো।|বাসে ৪০ জন, প্রতি সারিতে ৩ জন — কয় সারি লাগে বলো।', 'Share 25 sweets among 4 and see the remainder.|Seats: 40 people, 3 per row — how many rows?'],
+  'elephant-weigh': ['বড় কিছু মাপতে ছোট ছোট অংশে ভাগ করার বুদ্ধি আজ কাজে লাগাও।|বালতিতে পানি দিয়ে একটা পাথরের আয়তন মাপো।', 'Measure something big in small parts.|Find a stone’s volume using water.'],
+  'optimize': ['সকালের কাজগুলো একসাথে করে কত মিনিট বাঁচল দেখো।|পরিবারের রান্নায় একসাথে চলা কাজগুলো খুঁজে বলো।', 'Overlap morning jobs and time the saving.|Spot parallel jobs in cooking.'],
+  'sudoku': ['দিনে একটা সুডোকু করে মনোযোগ বাড়াও।|পত্রিকার সুডোকু সমাধান করো।', 'Do one sudoku a day.|Solve the newspaper sudoku.'],
+  'fake-coin': ['৯টা একই রকম জিনিস থেকে ভারীটা কম মাপে খোঁজার পরিকল্পনা লেখো।|দাঁড়িপাল্লা থাকলে সত্যি করে দেখো।', 'Plan how to find the heavy one of 9 items.|Try it with a real balance.'],
+  'density': ['পানিতে লেবু, ডিম, প্লাস্টিক ফেলে কোনটা ভাসে দেখো।|লবণ গুলিয়ে ডিম ভাসানোর পরীক্ষা করো।', 'Drop a lemon, egg and plastic into water.|Make an egg float with salt.'],
+  'area-derivation': ['কাগজের সামান্তরিক কেটে আয়ত বানাও।|জমির নকশা দেখে ক্ষেত্রফল ভাগে ভাগে হিসাব করো।', 'Cut a parallelogram into a rectangle.|Split a plot plan to find its area.'],
+  'pendulum': ['সুতায় চাবি বেঁধে দোলক বানাও, ১০ দোলায় কত সেকেন্ড গুনে দেখো।|সুতা ছোট করে আবার মাপো।', 'Make a key pendulum and time 10 swings.|Shorten the string and time again.'],
+  'tree-planting': ['বাড়ির সামনে কয়টা খুঁটি লাগলে বেড়া হবে হিসাব করো।|একটা গাছ লাগাও আর যত্ন নাও।', 'Work out posts for a fence.|Plant a tree and care for it.'],
+  'wave-sound': ['গ্লাসে বিভিন্ন পরিমাণ পানি দিয়ে চামচে বাজিয়ে সুর শোনো।|বজ্রপাতের আলো আর শব্দের সময় পার্থক্য গুনে দূরত্ব বের করো।', 'Play notes on glasses of water.|Count seconds between lightning and thunder.'],
+  'function-machine': ['বন্ধুকে একটা গোপন নিয়ম দাও, সে ইনপুট দিয়ে নিয়ম খুঁজুক।|দোকানের দাম × পরিমাণ = মোট — এটাও একটা ফাংশন।', 'Give a friend a secret rule to discover.|Price × quantity = total is a function too.'],
+  'force-motion': ['খালি আর ভরা ব্যাগ একই জোরে ঠেলে কোনটা বেশি দ্রুত যায় দেখো।|সাইকেলের ব্রেক কেন আগে চাপতে হয় ভাবো।', 'Push an empty and a full bag equally.|Think why you brake early on a bicycle.'],
+  'projectile': ['বল ছুড়ে কোন কোণে সবচেয়ে দূরে যায় দেখো।|পাইপের পানির ধারা কোন বাঁকে পড়ে লক্ষ করো।', 'Throw a ball at different angles.|Watch the curve of a hose jet.'],
+  'lens': ['আতশ কাচ দিয়ে জানালার উল্টো প্রতিবিম্ব দেয়ালে ফেলো।|চশমা কোন লেন্সের, বড়দের কাছে জেনে নাও।', 'Project an upside-down window image with a magnifier.|Ask which lens someone’s glasses use.'],
+  'ohm-circuit': ['টর্চের ব্যাটারি, বাল্ব আর তার দিয়ে বর্তনী দেখো (শুধু ব্যাটারি, কখনো দেয়ালের সকেট নয়)।|বাড়ির বাতিগুলো শ্রেণি না সমান্তরালে লাগানো, ভাবো।', 'Explore a torch circuit (batteries only, never mains).|Are home lights in series or parallel?'],
+  'periodic-table': ['রান্নাঘরের জিনিসে কোন মৌল আছে খোঁজো (লবণে Na, Cl)।|প্রতিদিন ৫টা মৌলের প্রতীক মুখস্থ করো।', 'Find elements in kitchen items (salt: Na, Cl).|Learn 5 symbols a day.'],
+  'ph-scale': ['লেবু, সাবান পানি, ভিনেগার কোনটা অম্ল কোনটা ক্ষার অনুমান করো।|লাল বাঁধাকপির রস দিয়ে ঘরে নির্দেশক বানাও (বড়দের সাথে)।', 'Guess acid or base for lemon, soap, vinegar.|Make red-cabbage indicator with an adult.'],
+  'atom-builder': ['পানির অণু (H₂O) কাগজের বল দিয়ে বানাও।|পরিবারকে বোঝাও পরমাণু কত ছোট।', 'Build H₂O from paper balls.|Explain how tiny atoms are.'],
+  'balance-equation': ['রান্নায় মাপ ঠিক রাখা আর সমীকরণ সমতা — মিলটা লেখো।|প্রতিদিন একটা সমীকরণ সমতা করো।', 'Compare recipe ratios with balancing equations.|Balance one equation daily.'],
+  'states-of-matter': ['বরফ গলা, পানি ফোটা আর বাষ্প জমা — রান্নাঘরে তিনটাই দেখো।|ঢাকনার নিচে পানির ফোঁটা কেন জমে বুঝিয়ে বলো।', 'Watch ice melt, water boil, steam condense.|Explain drops under a lid.'],
+  'gas-law': ['ফোলানো বেলুন ফ্রিজে রেখে কী হয় দেখো।|সাইকেলের চাকায় রোদে চাপ বাড়ে কেন ভাবো।', 'Put a balloon in the fridge.|Why do tyres harden in the sun?'],
+  'food-chain': ['আজকের খাবারের প্রতিটা জিনিস কোথা থেকে শক্তি পেল পেছনে খুঁজে লেখো।|বাড়ির আশেপাশে একটা খাদ্যশৃঙ্খল খুঁজে আঁকো।', 'Trace today’s food back to the Sun.|Draw a food chain near your home.'],
+  'body-organs': ['এক মিনিটে নিজের নাড়ির স্পন্দন গুনে লেখো, দৌড়ানোর পর আবার গুনো।|আজ কত গ্লাস পানি খেলে লেখো।', 'Count your pulse before and after running.|Count glasses of water today.'],
+  'binary': ['আঙুল দিয়ে ০–৩১ পর্যন্ত বাইনারিতে গোনো।|নিজের বয়স বাইনারিতে লেখো।', 'Count to 31 in binary on your fingers.|Write your age in binary.'],
+  'logic-gates': ['ঘরের দুই-সুইচের বাতি কোন গেটের মতো ভাবো।|“বৃষ্টি না হলে AND ছুটি হলে খেলব” — দৈনন্দিন যুক্তি লেখো।', 'Which gate is a two-way switch?|Write everyday AND/OR rules.'],
+  'multimeter': ['শুধু বড়দের তত্ত্বাবধানে ব্যাটারির ভোল্টেজ মাপো, দেয়ালের লাইনে কখনো নয়।|নষ্ট ব্যাটারি আলাদা করার অভ্যাস করো।', 'With an adult, measure a battery (never mains).|Sort out dead batteries.'],
+  'electronics-bench': ['পুরনো খেলনা খুলে (বড়দের সাথে) ভেতরের LED, রেজিস্টর চেনো।|কেন সব যন্ত্রে ফিউজ থাকে, জেনে নাও।', 'Open an old toy with an adult and spot parts.|Learn why devices have fuses.'],
+  'python-first': ['খাতায় তোমার দিনের রুটিন if-else আকারে লেখো।|একটা ছোট প্রোগ্রাম লিখে নামতা ছাপাও।', 'Write your routine as if-else.|Print a times table in code.'],
+  'sorting': ['বইয়ের তাক উচ্চতা অনুযায়ী সাজাও — কোন পদ্ধতি দ্রুত লাগল?|তাস সাজানোর সময় কোন কৌশল ব্যবহার করো খেয়াল করো।', 'Sort a bookshelf by height.|Notice how you sort playing cards.'],
+  'phishing-spot': ['পরিবারের সবার ফোনে সন্দেহজনক SMS-লিংকে চাপ না দেওয়ার নিয়ম শেখাও।|কেউ OTP চাইলে কখনো দেবে না — বড়দের মনে করিয়ে দাও।', 'Teach family not to tap suspicious SMS links.|Never share an OTP — remind the adults.'],
+  'binary-search': ['অভিধানে শব্দ খোঁজার সময় অর্ধেক করে খোঁজো।|“১ থেকে ১০০-র মধ্যে সংখ্যা ভাবো” খেলায় ৭ প্রশ্নে জেতো।', 'Search a dictionary by halving.|Win the 1–100 guessing game in 7 questions.'],
+  'subnet': ['বাড়ির রাউটারের সাথে যুক্ত যন্ত্রগুলোর IP দেখো (বড়দের অনুমতি নিয়ে)।|ফোনের Wi-Fi সেটিংসে নিজের IP খুঁজে দেখো।', 'With permission, list devices on the home router.|Find your phone’s IP in Wi-Fi settings.'],
+  'code-robot': ['বন্ধুকে চোখ বেঁধে নির্দেশ দিয়ে ঘরের এক কোণে নিয়ে যাও।|রান্নার রেসিপিকে ধাপের তালিকা (অ্যালগরিদম) হিসেবে লেখো।', 'Guide a blindfolded friend with commands.|Write a recipe as an algorithm.'],
+  'packet-journey': ['একটা ওয়েবসাইট খুলতে কোন কোন ধাপ লাগে, বড়দের বোঝাও।|ধীর নেট হলে কোথায় জট লাগে ভাবো।', 'Explain what happens when a website opens.|Guess where slow internet gets stuck.'],
+  'cipher-lab': ['বন্ধুকে সিজার সংকেতে একটা চিঠি পাঠাও।|“পাসওয়ার্ড কেন গোপন” — পরিবারের সাথে আলাপ করো।', 'Send a friend a Caesar-coded note.|Talk about why passwords are secret.'],
+  'password': ['নিজের একটা পাসওয়ার্ড শক্তিশালী বাক্য-পাসওয়ার্ডে বদলাও।|গুরুত্বপূর্ণ অ্যাকাউন্টে দুই-ধাপের যাচাই (2FA) চালু করো (বড়দের সাথে)।', 'Change one password to a strong passphrase.|Turn on 2-factor sign-in with an adult.'],
+  'rsa': ['তালা-চাবির উদাহরণে পাবলিক-প্রাইভেট চাবি বড়দের বোঝাও।|ব্রাউজারের 🔒 চিহ্ন কী বোঝায় দেখো।', 'Explain public/private keys with a padlock.|See what the browser 🔒 means.'],
+  'electricity-bill': ['বাড়ির বিদ্যুৎ বিলে কত ইউনিট খরচ হলো পড়ো।|সব বাতি LED হলে মাসে কত বাঁচত হিসাব করো।', 'Read the units on your electricity bill.|Estimate savings if all bulbs were LED.'],
+  'wind-turbine': ['কাগজের ঘূর্ণি বানিয়ে পাখার বাতাসে ঘোরাও।|বাতাস কোন দিক থেকে বেশি আসে লক্ষ করো।', 'Make a paper pinwheel.|Notice the usual wind direction.'],
+  'solar-panel': ['দিনের বিভিন্ন সময়ে রোদ কোথায় পড়ে দেখে প্যানেলের সেরা দিক বলো।|সোলার চার্জার থাকলে রোদে আর ছায়ায় তুলনা করো।', 'Find the sunniest direction for a panel.|Compare a solar charger in sun and shade.'],
+  'study-timer': ['আজ ২৫ মিনিট মন দিয়ে পড়ে ৫ মিনিট বিশ্রাম নাও।|ফ্ল্যাশকার্ড বানিয়ে লাইটনার বাক্সে রাখো।', 'Do one 25-minute focus session.|Start a Leitner box of flashcards.'],
+  'feynman': ['আজকের একটা পড়া ছোট ভাই-বোনকে সহজ ভাষায় বোঝাও।|যেখানে আটকে গেলে, সেটা আবার পড়ো।', 'Teach today’s lesson to a younger sibling.|Re-read where you got stuck.'],
+  'memory-doctor': ['ঘুমানোর আগে আজকের পড়া ২ মিনিট মনে করে বলো।|পর্যাপ্ত ঘুম আর পানি — আজ মেনে চলো।', 'Recall today’s lesson for 2 minutes before bed.|Get enough sleep and water.'],
+  'techniques': ['একটা নতুন কৌশল বেছে এক সপ্তাহ ব্যবহার করো।|কোন কৌশল তোমার জন্য সবচেয়ে কাজের, লিখে রাখো।', 'Try one new technique for a week.|Note which works best for you.'],
+  'memory-match': ['ছোটদের সাথে তাস উল্টে জোড়া মেলানোর খেলা খেলো।|দোকানের তালিকা না দেখে মনে রাখার চেষ্টা করো।', 'Play pairs with cards.|Memorise a shopping list.'],
+  'chunking': ['ফোন নম্বর ৩-৪ অঙ্কের দলে ভাগ করে মুখস্থ করো।|পড়ার অধ্যায়কে ছোট অংশে ভাগ করো।', 'Learn a phone number in chunks.|Split a chapter into parts.'],
+  'forgetting-curve': ['আজকের পড়া কাল, ৩ দিন পর আর ১ সপ্তাহ পর আবার দেখো — ক্যালেন্ডারে দাগ দাও।|প্রতি রাতে ৫ মিনিট পুনরাবৃত্তি করো।', 'Review today’s lesson tomorrow, in 3 days and in a week.|Revise 5 minutes nightly.'],
+  'memory-palace': ['নিজের ঘরের ১০টা জায়গায় ১০টা পড়ার বিষয় বসিয়ে মনে রাখো।|এ পদ্ধতিতে সূরা বা কবিতার লাইন মনে রাখো।', 'Place 10 facts around your home.|Use it for verses or poems.'],
+  'peg-system': ['ঘরের কাজের তালিকা পেগ দিয়ে মনে রাখো।|১–১০ পেগ ছবি খাতায় এঁকে রাখো।', 'Remember a chore list with pegs.|Draw your 1–10 peg pictures.'],
+  'phonics': ['বাড়ির জিনিসের ইংরেজি নাম শব্দে শব্দে ভেঙে পড়ো।|প্রতিদিন একটা নতুন ইংরেজি শব্দ বানান করে লেখো।', 'Sound out English names of things at home.|Spell one new word daily.'],
+  'sandhi': ['বই পড়ার সময় ৩টা সন্ধিযুক্ত শব্দ খুঁজে বিচ্ছেদ করো।|নিজের নামে সন্ধি আছে কি না খোঁজো।', 'Find and split 3 sandhi words in a book.|Check if your name has a sandhi.'],
+  'arabic': ['আজ শেখা ৩টা আরবি বাক্য ঘরের কাজে বলো (যেমন খাওয়ার সময় “বিসমিল্লাহ”, পানি চাইতে “আ’তিনিল মা”)।|ঘরের ৫টা জিনিসে আরবি নাম লিখে চিরকুট লাগাও।|রাতে আজকের দিনটা ৩টা আরবি বাক্যে খাতায় লেখো।', 'Use 3 Arabic sentences in your day (e.g. bismillah before eating).|Label 5 things at home with Arabic names.|Write 3 Arabic sentences about your day tonight.'],
+  'my-bangladesh': ['নিজের জেলার একটা ঐতিহাসিক জায়গার নাম জেনে নাও।|জাতীয় প্রতীকগুলো পরিবারকে চিনিয়ে দাও।', 'Learn one historic place in your district.|Show your family the national symbols.'],
+  'triangle-angles': ['কাগজের ত্রিভুজের তিন কোণ ছিঁড়ে পাশাপাশি রাখো — সরলরেখা হয়!|ছাদের কাঠামোর কোণ লক্ষ করো।', 'Tear off a paper triangle’s corners — they make a line!|Notice angles in roof frames.'],
+  'linear-graph': ['প্রতি মাসে জমানো টাকার লেখচিত্র আঁকো।|মোবাইল প্যাকের দাম আর ডেটার সম্পর্ক রেখায় দেখাও।', 'Graph your monthly savings.|Plot data-pack price vs data.'],
+  'height-distance': ['ছায়া মেপে বাড়ির উচ্চতা বের করো।|মোবাইলের কোণ-মাপক অ্যাপ দিয়ে গাছের উচ্চতা অনুমান করো।', 'Find your house’s height from shadows.|Estimate a tree’s height with an angle app.'],
+  'algebra-identity': ['বর্গাকার কাগজ কেটে (a+b)² নিজে প্রমাণ করো।|মুখে ১০৩² বের করতে সূত্রটা ব্যবহার করো।', 'Prove (a+b)² with paper squares.|Use it to find 103² mentally.'],
+  'derivative': ['গাড়ির স্পিডোমিটার যে “মুহূর্তের গতি” দেখায়, সেটাই অন্তরজ — বড়দের বোঝাও।|দিনে কখন সবচেয়ে দ্রুত গরম পড়ে, তাপমাত্রা দেখে বলো।', 'A speedometer shows a derivative — explain it.|Find when temperature rises fastest.'],
+  'integral': ['প্রতি ঘণ্টার গতি জানলে মোট দূরত্ব কীভাবে বের হয়, যোগ করে দেখো।|বৃষ্টির হার থেকে মোট বৃষ্টি হিসাব করো।', 'Add speeds per hour to get distance.|Total rainfall from hourly rates.'],
+  'circle-theorem': ['গোল টেবিলের কেন্দ্র খুঁজতে উপপাদ্য ব্যবহার করো।|দুই দিক থেকে স্টেডিয়ামে একই কোণে দেখা যায় কেন ভাবো।', 'Find a round table’s centre with a theorem.|Think about equal viewing angles.'],
+  'pythagoras': ['৩-৪-৫ মাপে দড়ি বেঁধে মাটিতে সমকোণ বানাও (রাজমিস্ত্রির কৌশল)।|টিভির পর্দার কোণাকুণি মাপ যাচাই করো।', 'Make a right angle with a 3-4-5 rope (a builder’s trick).|Check a TV’s diagonal size.'],
+  'quadratic': ['ঝরনার পানি বা ছোড়া বলের পথে অধিবৃত্ত খোঁজো।|নির্দিষ্ট ক্ষেত্রফলের বাগানের মাপ বের করো।', 'Spot parabolas in fountains and throws.|Find garden sizes for a given area.'],
+  'solids': ['রান্নাঘরের কৌটার আয়তন মেপে কত চাল ধরবে বলো।|বলের তলের ক্ষেত্রফল সূত্রে বের করো।', 'Find how much rice a tin holds.|Compute a ball’s surface area.'],
+  'constructions': ['কম্পাস দিয়ে কোণ সমদ্বিখণ্ডিত করো।|কাগজে নিখুঁত ষড়ভুজ আঁকো।', 'Bisect an angle with a compass.|Construct a perfect hexagon.'],
+  'unit-circle': ['ঘড়ির কাঁটার ডগার উচ্চতা সময়ের সাথে কীভাবে বদলায় ভাবো।|নাগরদোলার আসন কখন সবচেয়ে উঁচুতে, sin দিয়ে বোঝো।', 'How does a clock hand tip’s height change?|Model a Ferris wheel with sine.'],
+  'money-shop': ['আজ দোকানে নিজে দাম দিয়ে খুচরা গুনে নাও।|একটা ছোট সঞ্চয়ের লক্ষ্য ঠিক করো।', 'Pay and count your change today.|Set a small savings goal.'],
+  'good-choices': ['আজ একটা কঠিন মুহূর্তে থেমে ভাবো, তারপর সিদ্ধান্ত নাও।|কাউকে ধন্যবাদ বা দুঃখিত বলো।', 'Pause and think before one hard choice.|Say thank you or sorry to someone.'],
+  'safety': ['পরিবারের সাথে বিপদে কী করবে তার পরিকল্পনা ঠিক করো।|জরুরি নম্বর ৯৯৯ কাগজে লিখে রাখো।', 'Make a family emergency plan.|Write 999 somewhere visible.'],
+  'house-of-wisdom': ['আজকের কোন জিনিসে মুসলিম বিজ্ঞানীদের অবদান আছে খোঁজো (বীজগণিত, ক্যামেরা, হাসপাতাল)।|একজন বিজ্ঞানীর জীবনী পড়ে বন্ধুকে বলো।', 'Find today’s inventions that trace back to Muslim scholars.|Tell a friend about one scientist.'],
+  'lever': ['বড়দের সাথে দরজার কবজার কাছে আর হাতলের কাছে ঠেলে পার্থক্য দেখো।|কাঁচি, ঠেলাগাড়ি — কোনটা কোন শ্রেণির লিভার বলো।', 'Push a door near the hinge, then near the handle.|Classify scissors and a wheelbarrow as levers.'],
+  'pressure': ['সুঁই আর পেন্সিলের পেছন দিয়ে একই জোরে মাটিতে চাপ দিয়ে তুলনা করো।|প্লাস্টিক বোতলে উপর-নিচে ছিদ্র করে পানির ধারা দেখো।', 'Press with a needle point and a pencil end.|Poke holes in a bottle at different heights.'],
+  'refraction': ['গ্লাসের পানিতে পেন্সিল ডুবিয়ে বাঁকা দেখাও।|পানিতে কয়েন রেখে দূরে সরে আবার পানি ঢেলে দেখো।', 'Show a “bent” pencil in water.|Make a hidden coin reappear with water.'],
+  'prism': ['রোদে পানির গ্লাস বা সিডি দিয়ে দেয়ালে রংধনু বানাও।|বৃষ্টির পর সূর্যের উল্টো দিকে রংধনু খোঁজো।', 'Make a rainbow with a glass of water or a CD.|Look for rainbows opposite the Sun.'],
+  'interference': ['সাবানের বুদবুদে রঙিন ডোরা দেখো।|পুকুরে দুটো ঢিল একসাথে ফেলে ঢেউয়ের মিলন দেখো।', 'Look at colours on soap bubbles.|Drop two stones in a pond together.'],
+  'fission': ['রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র সম্পর্কে একটা খবর পড়ো।|ডমিনো সাজিয়ে শৃঙ্খল বিক্রিয়ার মডেল বানাও।', 'Read a news story about Rooppur.|Model a chain reaction with dominoes.'],
+  'photoelectric': ['সোলার ক্যালকুলেটর আলো ঢেকে কী হয় দেখো।|স্বয়ংক্রিয় দরজা বা রাস্তার বাতির আলো-সেন্সর খোঁজো।', 'Cover a solar calculator’s panel.|Find light sensors on doors or streetlights.'],
+  'planet-age': ['পরিবারের সবার “মঙ্গল-বয়স” বের করো।|রাতের আকাশে একটা গ্রহ (শুক্র/বৃহস্পতি) খুঁজে দেখো।', 'Work out everyone’s Mars age.|Spot a planet in the night sky.'],
+  'reactivity': ['লোহার জিনিসে মরিচা কোথায় বেশি, কেন — খুঁজে দেখো।|গ্যালভানাইজড টিনের চালে দস্তার প্রলেপের কাজ বোঝো।', 'Look for rust and think why.|See why roof sheets are zinc-coated.'],
+  'fire-triangle': ['বাড়ির গ্যাসের রেগুলেটর কোথায় আর কীভাবে বন্ধ করতে হয়, বড়দের সাথে দেখে নাও।|রান্নাঘরে একটা ঢাকনা সবসময় হাতের কাছে রাখার নিয়ম করো।', 'Learn where the gas regulator is and how to close it.|Keep a lid within reach in the kitchen.'],
+  'solubility': ['ঠান্ডা আর গরম পানিতে চিনি গলিয়ে তুলনা করো।|সুতা ঝুলিয়ে চিনির কেলাস বানানোর পরীক্ষা করো (বড়দের সাথে)।', 'Dissolve sugar in cold and hot water.|Grow sugar crystals on a string with an adult.'],
+  'inequality': ['“প্রতি মাসে খরচ ≤ ৫০০ টাকা” — নিজের বাজেট অসমতায় লেখো।|রাস্তার গতিসীমা চিহ্ন দেখে অসমতা বলো।', 'Write your budget as an inequality.|Read a speed sign as an inequality.'],
+  'inverse-prop': ['বাড়িতে ২ জন ১ ঘণ্টায় ঘর গোছালে ৪ জনে কত সময় — করে দেখো।|গতি বাড়লে স্কুলে পৌঁছাতে সময় কমে — হিসাব করো।', 'If 2 tidy a room in 1 hour, try it with 4.|Faster speed, less time — calculate.'],
+  'like-terms': ['বাজারের ফর্দে আম আর আম, কলা আর কলা যোগ করে সরল করো।|খাতায় নিজের ৩টা সরল করার অঙ্ক বানাও।', 'Simplify a shopping list like terms.|Make 3 simplifying problems.'],
+  'parallel-angles': ['রেললাইন বা খাতার রেখায় ছেদক টেনে কোণ মাপো।|জানালার গ্রিলে অনুরূপ কোণ খোঁজো।', 'Draw a transversal across ruled lines and measure.|Find corresponding angles in a window grill.'],
+  'similar-triangles': ['বিকেলে লাঠির ছায়া মেপে একটা গাছের উচ্চতা বের করো।|ম্যাপের স্কেল দিয়ে দুই শহরের দূরত্ব বের করো।', 'Measure a tree using a stick’s shadow.|Use a map scale to find a distance.'],
+  'conics': ['টর্চের আলো দেয়ালে কাত করে ফেলে বৃত্ত-উপবৃত্ত-পরাবৃত্ত বানাও।|দুটো পিন আর সুতায় উপবৃত্ত আঁকো।', 'Tilt a torch on a wall to make conics.|Draw an ellipse with two pins and string.'],
+  'statistics': ['গত ৭ দিনের পরীক্ষার নম্বর বা তাপমাত্রার গড় আর মধ্যক বের করো।|দুই খেলোয়াড়ের রান তুলনা করে কে ধারাবাহিক বলো।', 'Find the mean and median of a week’s marks or temperatures.|Compare two players’ consistency.'],
+  'gcd-lcm': ['মেঝেতে সবচেয়ে বড় কোন বর্গ টাইলস ফাঁক ছাড়া বসবে, গসাগু দিয়ে বের করো।|দুই বাসের সময়সূচি থেকে কখন একসাথে ছাড়বে বের করো।', 'Find the largest square tile for a floor with HCF.|When do two buses leave together?'],
+  'train-bridge': ['ট্রেনে চড়লে সেতু পার হতে কত সেকেন্ড লাগে গুনে বেগ অনুমান করো।|রাস্তা পার হওয়ার আগে গাড়ির দূরত্ব আর গতি ভাবো।', 'Time a train crossing a bridge and estimate speed.|Judge distance and speed before crossing a road.'],
+  'wheat-chess': ['প্রতিদিন ১ টাকা দ্বিগুণ করে জমালে ৩০ দিনে কত হয় হিসাব করো।|ঋণের সুদ কেন দ্রুত বাড়ে বড়দের সাথে আলাপ করো।', 'Double 1 taka daily for 30 days — how much?|Talk about how debt interest grows.'],
+  'three-views': ['একটা কাপ সামনে, পাশে, ওপর থেকে আঁকো।|বাড়ির প্ল্যান (ওপরের দৃশ্য) আঁকো।', 'Draw a cup from front, side and top.|Draw your home’s floor plan.'],
+  'painted-cube': ['রুবিকস কিউবে কোণ, ধার আর মাঝের টুকরো গোনো।|চিনির কিউব দিয়ে ২×২×২ বানিয়ে দেখো।', 'Count corners, edges and centres on a Rubik’s cube.|Build a 2×2×2 from sugar cubes.'],
+  'tetromino': ['ব্যাগ বা আলমারিতে জিনিস ফাঁক ছাড়া সাজাও।|কাগজ কেটে টেট্রোমিনো বানিয়ে খেলো।', 'Pack a bag or shelf without gaps.|Cut paper tetrominoes and play.'],
+  'logic-grid': ['পরিবারের কে কোন কাজ করবে তা ছক কেটে ঠিক করো।|নিজে একটা ৩×৩ রহস্য বানিয়ে বন্ধুকে দাও।', 'Assign family chores with a grid.|Write your own 3×3 mystery.'],
+  'schedule': ['আজ ভাত রান্নার সময় অন্য কাজ সেরে কত মিনিট বাঁচল দেখো।|কাল সকালের রুটিন সময়রেখায় আঁকো।', 'Do other jobs while rice cooks and time the saving.|Draw tomorrow morning as a timeline.'],
+  'directions': ['সকালে সূর্য দেখে নিজের ঘরের পূর্ব-পশ্চিম ঠিক করো।|বাড়ি থেকে স্কুল কোন দিকে, ম্যাপে মিলিয়ে দেখো।', 'Find east from the morning Sun.|Check on a map which way school is.'],
+  'shadow-sun': ['দুপুর ১২টায় একটা লাঠির ছায়া মাপো, এক মাস পর আবার মাপো।|সোলার প্যানেল কোন দিকে ঝুঁকানো উচিত বলো।', 'Measure a stick’s noon shadow now and in a month.|Say which way solar panels should tilt.'],
+  'pattern-finder': ['নকশিকাঁথা বা টাইলসের নকশায় নিয়ম খুঁজে বলো।|নিজের পুঁতির মালার নকশা বানাও।', 'Find the rule in a quilt or tile pattern.|Design your own bead pattern.'],
+  'dog-leash': ['উঠানে দড়ি বেঁধে খুঁটির চারপাশে বৃত্ত আঁকো।|ঘোরানো স্প্রিংকলার কতটা জায়গা ভেজায় হিসাব করো।', 'Draw a circle with a rope and peg.|Work out a sprinkler’s wet area.'],
+  'transform': ['আয়নায় নিজের হাত দেখে প্রতিফলন বোঝো।|নকশিকাঁথা বা মসজিদের নকশায় ঘূর্ণন খুঁজে দেখো।', 'Study reflection in a mirror.|Find rotations in quilt or mosque patterns.'],
+  'binary-tree': ['পরিবারের বংশতালিকা গাছের মতো আঁকো।|ফোনের ফাইল-ফোল্ডার কীভাবে গাছের মতো সাজানো, দেখো।', 'Draw your family tree.|See how phone folders form a tree.'],
+  'schulte': ['প্রতিদিন সকালে ১টা ছক করে মনোযোগ শুরু করো।|পড়ার আগে ২ মিনিট খেলে দেখো পড়ায় মন বসে কি না।', 'Do one grid each morning.|Play 2 minutes before studying.'],
+  'daily-english': ['আজ দোকানে বা বাসায় ৩টা ইংরেজি বাক্য বলো।|রাতে আজকের দিনটা ৩টা ইংরেজি বাক্যে লেখো।', 'Say 3 English sentences today.|Write 3 English sentences about your day.']
+};
+
+</script>
+<script>/* js/tour.js */
+/*
+ * tour.js — যেকোনো টুলে “🎬 কীভাবে খেলবে” অ্যানিমেশন।
+ * একটা হাত (👆) পর্দায় ঘুরে ঘুরে প্রতিটা নিয়ন্ত্রণ দেখায়: স্লাইডার সত্যি সত্যি সরে (টুলটাও সাথে সাথে বদলায়),
+ * বোতাম আর বিকল্পগুলো ঝলমল করে, ছবিতে কোথায় চাপ দিতে হবে দেখায় — সাথে বাংলা/ইংরেজিতে ছোট নির্দেশ।
+ * কিছু বদলে গেলে শেষে আগের অবস্থায় ফিরিয়ে দেয়। যেকোনো জায়গায় চাপ দিলে থামে।
+ */
+(function () {
+  let run = 0;
+  const T = (b, e) => (document.documentElement.lang === 'en' ? e : b);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function label(el) {
+    if (el.matches('input[type=range]')) { const s = el.closest('.sl'); return s && s.querySelector('span') ? s.querySelector('span').textContent.trim() : ''; }
+    return (el.innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  }
+  function targets(stage) {
+    const vis = el => { const r = el.getBoundingClientRect(); return r.width > 8 && r.height > 8 && getComputedStyle(el).visibility !== 'hidden'; };
+    const out = [], seen = new Set(), add = (el, kind) => { if (!el || seen.has(el) || !vis(el) || out.length >= 7) return; seen.add(el); out.push({ el, kind }); };
+    stage.querySelectorAll('.seg').forEach(s => add(s, 'seg'));
+    stage.querySelectorAll('input[type=range]').forEach(s => add(s, 'range'));
+    const fig = stage.querySelector('svg.fig, canvas, .arGrid, .grid, table'); if (fig) add(fig, 'fig');
+    stage.querySelectorAll('form.ask input').forEach(s => add(s, 'ask'));
+    stage.querySelectorAll('button.btn.pri, button.btn').forEach(b => { if (!b.closest('.seg')) add(b, 'btn'); });
+    return out.slice(0, 7);
+  }
+  function text(t) {
+    const l = label(t.el);
+    return { range: T(`স্লাইডারটা টানো${l ? ` — “${l}”` : ''}। দেখো ছবিটা কীভাবে বদলায়।`, `Drag the slider${l ? ` — “${l}”` : ''} and watch the picture change.`),
+      seg: T('এখান থেকে একটা বিকল্প বেছে নাও — মোড বা মাত্রা বদলায়।', 'Pick an option here — it switches mode or level.'),
+      fig: T('ছবি বা ছকে চাপ দাও, কোথাও কোথাও টেনেও দেখা যায়।', 'Tap the picture or grid — some parts can be dragged.'),
+      ask: T('উত্তর এখানে লিখে “যাচাই” চাপো।', 'Type your answer here and press Check.'),
+      btn: T(`“${l}” বোতাম চাপলে কাজটা শুরু হয়।`, `Press “${l}” to make it happen.`) }[t.kind];
+  }
+  async function moveHand(hand, el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); await wait(450);
+    const r = el.getBoundingClientRect(); hand.style.left = (r.left + Math.min(r.width / 2, 120)) + 'px'; hand.style.top = (r.top + r.height / 2) + 'px'; await wait(650);
+  }
+  async function start(stage) {
+    const my = ++run, ts = targets(stage); if (!ts.length) return;
+    const hand = document.createElement('div'); hand.className = 'tourHand'; hand.textContent = '👆';
+    const tip = document.createElement('div'); tip.className = 'tourTip';
+    const veil = document.createElement('button'); veil.className = 'tourStop'; veil.textContent = T('⏹ থামাও', '⏹ Stop');
+    document.body.append(hand, tip, veil); const stop = () => { run++; }; veil.onclick = stop; addEventListener('hashchange', stop, { once: true }); document.addEventListener('pointerdown', stop, { once: true, capture: true });
+    const r0 = stage.getBoundingClientRect(); hand.style.left = (r0.left + 20) + 'px'; hand.style.top = (r0.top + 20) + 'px';
+    const restore = [];
+    try {
+      for (let i = 0; i < ts.length && my === run; i++) {
+        const t = ts[i]; await moveHand(hand, t.el); if (my !== run) break;
+        const r = t.el.getBoundingClientRect(); tip.innerHTML = `<b>${i + 1}/${ts.length}</b> ${text(t)}`; tip.style.left = Math.max(8, Math.min(innerWidth - 290, r.left)) + 'px'; tip.style.top = (r.bottom + 10 + 70 > innerHeight ? r.top - 80 : r.bottom + 10) + 'px'; tip.classList.add('on');
+        t.el.classList.add('tourGlow'); hand.classList.add('tap');
+        if (t.kind === 'range') { const el = t.el, v0 = +el.value, mn = +el.min, mx = +el.max, st = +el.step || 1; restore.push(() => { if (!el.isConnected) return; el.value = v0; el.dispatchEvent(new Event('input', { bubbles: true })); });
+          const go = async to => { const n = 14; for (let k = 1; k <= n && my === run && el.isConnected; k++) { const v = Math.round((+el.value + (to - +el.value) * k / n) / st) * st; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); const rr = el.getBoundingClientRect(); hand.style.left = (rr.left + (v - mn) / (mx - mn || 1) * rr.width) + 'px'; await wait(60); } };
+          await go(mn + (mx - mn) * .8); await go(mn + (mx - mn) * .25); await go(v0); }
+        else await wait(1900);
+        hand.classList.remove('tap'); t.el.classList.remove('tourGlow'); tip.classList.remove('on'); await wait(200);
+      }
+      if (my === run) { tip.innerHTML = '🎉 ' + T('এবার তুমি নিজে চেষ্টা করো!', 'Now you try!'); tip.classList.add('on'); await wait(1600); }
+    } finally { restore.forEach(f => { try { f(); } catch (e) {} }); ts.forEach(t => t.el.classList.remove('tourGlow')); hand.remove(); tip.remove(); veil.remove(); }
+  }
+  window.LabTour = { start };
+})();
+
+</script>
+<script>/* js/ar-bn.js */
+/*
+ * ar-bn.js — হরকতসহ আরবি লেখা থেকে বাংলা হরফে উচ্চারণ (প্রতিবর্ণীকরণ)
+ * নিয়ম: যবর = আ-কার, যের = ই-কার, পেশ = উ-কার, মদ্দ = দীর্ঘ স্বর, তাশদিদ = যুক্তবর্ণ,
+ * সূর্য হরফের আগে “আল”-এর ল নীরব, বাক্যের মাঝে হামযাতুল ওয়াসল উচ্চারিত হয় না।
+ * বাংলায় সব আরবি ধ্বনি হুবহু লেখা যায় না (ع, ح, ق, ض…), তাই আসল উচ্চারণ অডিও/শিক্ষকের কাছে শুনে নেওয়া জরুরি।
+ * window.AR2BN(text) → বাংলা উচ্চারণ
+ */
+(function () {
+  const F = 'َ', K = 'ِ', D = 'ُ', S = 'ْ', SH = 'ّ', TF = 'ً', TK = 'ٍ', TD = 'ٌ', DAG = 'ٰ';
+  const C = { 'ب': 'ব', 'ت': 'ত', 'ث': 'ছ', 'ج': 'জ', 'ح': 'হ', 'خ': 'খ', 'د': 'দ', 'ذ': 'য', 'ر': 'র', 'ز': 'য', 'س': 'স', 'ش': 'শ', 'ص': 'স', 'ض': 'দ', 'ط': 'ত', 'ظ': 'য', 'غ': 'গ', 'ف': 'ফ', 'ق': 'ক', 'ك': 'ক', 'ل': 'ল', 'م': 'ম', 'ن': 'ন', 'ه': 'হ', 'ة': 'ত', 'و': 'ও', 'ي': 'য়' };
+  const SUN = 'تثدذرزسشصضطظلن';
+  const GUT = 'ءأإآؤئعا'; // স্বর বহনকারী (হামযা, আইন, আলিফ)
+  const VS = { [F]: 'া', [K]: 'ি', [D]: 'ু' }, VI = { [F]: 'আ', [K]: 'ই', [D]: 'উ' }, VL = { [F]: 'া', [K]: 'ী', [D]: 'ূ' }, VIL = { [F]: 'আ', [K]: 'ঈ', [D]: 'ঊ' };
+  const isL = c => /[ء-يٱ]/.test(c), isM = c => /[ً-ْٰ]/.test(c);
+  const SPECIAL = [[/^اللَّه([ُِ َ]?)$/, m => 'আল্লাহ' + ({ 'ُ': 'ু', 'ِ': 'ি', 'َ': 'া' }[m[1]] || '')], [/^لِلَّهِ$/, () => 'লিল্লাহি'], [/^بِاللَّهِ$/, () => 'বিল্লাহি']];
+
+  // একটা শব্দকে [অক্ষর, চিহ্ন] ইউনিটে ভাঙো
+  function units(w) { const u = []; for (const ch of w) { if (isL(ch)) u.push({ c: ch, m: '' }); else if (isM(ch) && u.length) u[u.length - 1].m += ch; } u.forEach(x => { if (x.m.includes(SH)) x.m = SH + x.m.replace(SH, ''); }); return u; }
+
+  function word(w, first, last) {
+    for (const [re, f] of SPECIAL) { const m = w.match(re); if (m) { const r = f(m); return /^আল্লাহ/.test(r) && !first ? { s: r.slice(1), allah: true } : { s: r, art: null }; } }
+    let u = units(w); if (!u.length) return { s: w, art: null };
+    if (u.length > 3 && (u[0].c === 'ا') && u[1].c === 'ل' && u[1].m.includes(K) && u[2].c === 'ا' && !u[2].m) return { s: (first ? 'আলি' : 'লি') + core(u.slice(3)), art: first ? null : 'raw' };
+    if (u.length > 2 && u[0].c === 'و' && u[0].m === F && 'عأإا'.includes(u[1].c) && !(u[1].c === 'ا' && !u[1].m)) return { s: 'ওয়া ' + core(u.slice(1)), art: null };
+    let art = null; // "আল" নির্দেশক
+    if ((u[0].c === 'ا' || u[0].c === 'ٱ') && u[1] && u[1].c === 'ل' && u.length > 2 && !/[َُِ]/.test(u[1].m.replace(SH, ''))) {
+      const nx = u[2].c, sun = SUN.includes(nx) && u[2].m.includes(SH); art = sun ? 'sun' : 'moon'; u = u.slice(2); if (sun) u[0] = { c: u[0].c, m: u[0].m.replace(SH, '') };
+      return { s: core(u), art, sunC: sun ? C[nx] : null };
+    }
+    let wasl = false; if ((u[0].c === 'ا' || u[0].c === 'ٱ') && !/[َُِ]/.test(u[0].m) && u[1]) { wasl = true; u = u.slice(1); }
+    const s = core(u, wasl && first);
+    return { s, art: null, wasl: wasl && !first };
+  }
+
+  function core(u, waslStart) {
+    let out = '', pend = ''; // pend = আগের অক্ষরের ব্যঞ্জন (স্বর অপেক্ষায়)
+    for (let i = 0; i < u.length; i++) {
+      const { c, m } = u[i], nx = u[i + 1], sh = m.includes(SH), v = [F, K, D].find(x => m.includes(x)) || '', tan = [TF, TK, TD].find(x => m.includes(x)) || '', sk = m.includes(S), dag = m.includes(DAG);
+      // মদ্দের অক্ষর: আগের স্বর লম্বা করো
+      const prevV = i ? ([F, K, D].find(x => u[i - 1].m.includes(x)) || '') : '';
+      if (c === 'ا' && !v && !tan && i) { if (prevV === F || u[i - 1].m.includes(DAG)) { out = out.replace(/া$/, '') + 'া'; continue; } if (u[i - 1].m.includes(TF) || prevV === D || !prevV) continue; }
+      if (c === 'ى' && !v) { out = out.replace(/া$/, '') + 'া'; continue; }
+      if (c === 'و' && !v && !sh && i && prevV === D && !sk) { out = out.replace(/ু$/, '') + 'ূ'; continue; }
+      if (c === 'ي' && !v && !sh && i && prevV === K && !sk) { out = out.replace(/ি$/, '') + 'ী'; continue; }
+      if (c === 'و' && !v && i && prevV === F && (sk || !nx || !m)) { out += 'ও'; continue; } // আও (ইয়াওম)
+      if (c === 'ي' && !v && i && prevV === F && (sk || !nx || !m)) { out += 'ই'; continue; } // আই (বাইত)
+      if (c === 'و' && !v && !tan && i === u.length - 1 && u[i - 1] && u[i - 1].c === 'و') continue;
+      // স্বর বহনকারী অক্ষর (হামযা/আইন/আলিফ)
+      if (GUT.includes(c) || (c === 'ا')) {
+        if (sk) { if (i) out += '\''; continue; }
+        const vv = v || (tan === TF ? F : tan === TK ? K : tan === TD ? D : '') || (c === 'إ' ? K : c === 'أ' || c === 'آ' ? F : '');
+        if (!vv && !tan) { if (i) out += '\''; continue; }
+        const long = nx && ((vv === F && (nx.c === 'ا' || nx.c === 'ى') && !nx.m) || (vv === K && nx.c === 'ي' && !/[َُِّ]/.test(nx.m)) || (vv === D && nx.c === 'و' && !/[َُِّ]/.test(nx.m)));
+        if (c === 'آ') { out += (i ? '\'' : '') + 'আ'; continue; }
+        out += (long ? VIL : VI)[vv || F] + (tan ? 'ন' : ''); if (long) i++; continue;
+      }
+      let b = C[c] || ''; if (c === 'ة' && !v && !tan) { out += 'হ'; continue; }
+      if (c === 'و') b = v ? 'ও' : 'ও'; if (c === 'ي') b = (i === 0 || u[i - 1].m.includes(S) || !prevV) ? 'ই' : 'য়';
+      let s = sh && (v || tan || i < u.length - 1) ? b + '্' + b : b;
+      const tv = v || (tan === TF ? F : tan === TK ? K : tan === TD ? D : '');
+      if (c === 'و' && tv) { s = (sh ? 'ও' : '') + (tv === F ? 'ওয়া' : tv === K ? 'ওয়ি' : 'উ') + (tan ? 'ন' : ''); out += s; continue; }
+      if (c === 'ي' && sh && !v && !tan && i === u.length - 1) { out = out.replace(/ি$/, '') + 'ী'; continue; }
+      if (c === 'ي' && sh && (v || tan)) s = 'ইয়্য' + (v ? VS[v] : '');
+      else if (c === 'ي' && v) { const cl = i === 0 || !prevV || u[i - 1].m.includes(S); s = (sh ? 'ই' : '') + (cl ? (v === F ? 'ইয়া' : v === K ? 'ই' : 'ইউ') : (v === F ? 'য়া' : v === K ? 'য়ি' : 'য়ু')); }
+      else if (c === 'و' && v) { }
+      else if (dag) s += 'া';
+      else if (v) s += VS[v];
+      if (tan) s += (tan === TF ? 'া' : tan === TK ? 'ি' : 'ু') + 'ন';
+      if (c === 'و' && !v && !tan) s = 'ও';
+      out += s;
+    }
+    if (waslStart) out = 'ই' + out;
+    return out;
+  }
+
+  function line(text) {
+    return text.split(/(\s+|[.,،؛؟?!:«»()…\-—])/).reduce((acc, tok, idx, arr) => {
+      if (!tok) return acc; if (!/[ء-ي]/.test(tok)) { acc.push(tok.replace('؟', '?').replace('،', ',').replace('؛', ';')); return acc; }
+      const prevWord = [...acc].reverse().find(x => /\S/.test(x) && !/^\s+$/.test(x)), first = !prevWord || /[.?!:«,]$/.test(prevWord);
+      const r = word(tok, first);
+      if (r.allah || r.wasl) { let k = acc.length - 1; while (k >= 0 && /^\s+$/.test(acc[k])) k--; if (k >= 0 && /[\u0980-\u09ff]$/.test(acc[k])) { acc.length = k + 1; acc[k] = acc[k].replace(/ী$/, 'ি').replace(/ূ$/, 'ু') + r.s; return acc; } }
+      if ((r.art || r.wasl) && !first) { // আগের শব্দের সাথে জুড়ে দাও
+        let k = acc.length - 1; while (k >= 0 && /^\s+$/.test(acc[k])) k--;
+        if (k >= 0 && /[ঀ-৿]$/.test(acc[k])) { if (r.art === 'raw') { acc.length = k + 1; acc[k] += r.s; return acc; } acc[k] = acc[k].replace(/ী$/, 'ি').replace(/ূ$/, 'ু') + (r.art === 'moon' ? 'ল' : r.art === 'sun' ? r.sunC : ''); acc.push(r.s); return acc; }
+      }
+      if (r.art) { acc.push((r.art === 'moon' ? 'আল-' : 'আ' + r.sunC) + r.s); return acc; }
+      acc.push(r.s); return acc;
+    }, []).join('').replace(/\s+/g, ' ').trim();
+  }
+  window.AR2BN = line;
+})();
 
 </script>
 <script>/* js/kvoice.js */
@@ -1010,9 +1363,17 @@ window.LAB_WHY = {
   function whyBox(t, sj) {
     let w = document.getElementById('why'); if (!w) { w = document.createElement('section'); w.id = 'why'; w.className = 'why'; $('#stage').after(w); }
     const a = (window.LAB_WHY || {})[t.id], b = sj && (window.LAB_WHY_SUBJ || {})[sj.id];
-    if (!a && !b) { w.innerHTML = ''; return; }
     const E = LANG === 'en', W = a || b;
-    w.innerHTML = `<div class="whyCard"><div><h4>🎯 ${T('কেন শিখব?', 'Why learn this?')}</h4><p>${esc(E ? W[2] : W[0])}</p></div><div><h4>🌍 ${T('বাস্তব জীবনে কোথায় কাজে লাগে?', 'Where is it used in real life?')}</h4><p>${esc(E ? W[3] : W[1])}</p></div>${a && b ? `<details><summary>${esc(T('পুরো বিষয়টা কেন জরুরি', 'Why the whole subject matters'))}: ${esc(nm(sj))}</summary><p>${esc(E ? b[2] : b[0])}</p><p>${esc(E ? b[3] : b[1])}</p></details>` : ''}</div>`;
+    // কীভাবে খেলবে (অ্যানিমেশন) + আজই করে দেখো
+    const tmp = document.createElement('div'); tmp.innerHTML = (E ? (t.helpEn || ((window.LAB_HELP_EN || {})[t.id] ? '<p>' + esc(window.LAB_HELP_EN[t.id]) + '</p>' : '')) : (t.help || '')) || (t.help || '');
+    let steps = [...tmp.querySelectorAll('li')].map(li => li.textContent.trim()).filter(Boolean).slice(0, 6);
+    if (!steps.length) { const p0 = tmp.querySelector('p'); if (p0) steps = [p0.textContent.trim()]; }
+    const dd = (window.LAB_DO || {})[t.id] || (sj && (window.LAB_DO_SUBJ || {})[sj.id]), todo = dd ? (E ? dd[1] : dd[0]).split('|') : [];
+    const how = `<div class="howPlay"><div class="row" style="justify-content:space-between"><h4>🕹️ ${T('কীভাবে খেলবে / ব্যবহার করবে', 'How to play / use it')}</h4><button class="btn pri" id="tourBtn">🎬 ${T('অ্যানিমেশনে দেখাও', 'Show me')}</button></div>${steps.length ? `<ol class="howSteps">${steps.map((x, i) => `<li style="animation-delay:${i * .12}s">${esc(x)}</li>`).join('')}</ol>` : ''}</div>` +
+      (todo.length ? `<div class="howToday"><h4>✅ ${T('আজই করে দেখো — শেখাটা জীবনে লাগাও', 'Try it today — use what you learned')}</h4><ul>${todo.map(x => `<li><label><input type="checkbox" data-todo="${esc(t.id)}:${esc(x.slice(0, 20))}"> ${esc(x)}</label></li>`).join('')}</ul></div>` : '');
+    w.innerHTML = how + (a || b ? `<div class="whyCard"><div><h4>🎯 ${T('কেন শিখব?', 'Why learn this?')}</h4><p>${esc(E ? W[2] : W[0])}</p></div><div><h4>🌍 ${T('বাস্তব জীবনে কোথায় কাজে লাগে?', 'Where is it used in real life?')}</h4><p>${esc(E ? W[3] : W[1])}</p></div>${a && b ? `<details><summary>${esc(T('পুরো বিষয়টা কেন জরুরি', 'Why the whole subject matters'))}: ${esc(nm(sj))}</summary><p>${esc(E ? b[2] : b[0])}</p><p>${esc(E ? b[3] : b[1])}</p></details>` : ''}</div>` : '');
+    const tb = w.querySelector('#tourBtn'); if (tb) tb.onclick = () => { Snd.play('magic'); window.LabTour && LabTour.start($('#stage')); };
+    const done = store.get('todo', {}); w.querySelectorAll('[data-todo]').forEach(c => { c.checked = !!done[c.dataset.todo]; c.onchange = () => { const d = store.get('todo', {}); if (c.checked) { d[c.dataset.todo] = Date.now(); U.good(T('শাবাশ! শেখাটা কাজে লাগালে 🌟', 'Great — you used it in real life 🌟')); } else delete d[c.dataset.todo]; store.set('todo', d); }; });
   }
   $('#tFav').onclick = () => { const id = location.hash.slice(1); let f = store.get('fav', []); f = f.includes(id) ? f.filter(x => x !== id) : f.concat(id); store.set('fav', f); $('#tFav').textContent = f.includes(id) ? '★' : '☆'; Snd.play(f.includes(id) ? 'magic' : 'click'); };
   $('#tHelp').onclick = () => { const h = $('#help'); h.hidden = !h.hidden; store.set('helpOpen', !h.hidden); Snd.play('click'); };
@@ -2814,6 +3175,7 @@ Lab.register({
 
 
 
+
 <!-- tech -->
 <script>/* tools/tech/binary-search.js */
 // বাইনারি সার্চ — অর্ধেক অর্ধেক করে খোঁজা: ১০০০-এর মধ্যে ১০ বারে!
@@ -4269,9 +4631,9 @@ Lab.register({
 // সব লেখা হরকতসহ (আধুনিক প্রমিত আরবি / ফুসহা)। উচ্চারণ ডিভাইসের আরবি টেক্সট-টু-স্পিচ দিয়ে, কিছু বাইরে পাঠানো হয় না।
 Lab.register({
   id: 'arabic', order: 975, name: 'আরবি শেখো: শুরু থেকে উচ্চতর', en: 'Learn Arabic: beginner to advanced', zh: '阿拉伯语入门到进阶', cat: 'arabic', grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-  desc: 'হরফ, হরকত, শব্দ, ব্যাকরণ, ক্রিয়া, ই\'রাব, কথোপকথন — ৮ ধাপে', descEn: 'Letters, vowels, words, grammar, verbs, case endings, dialogues — 8 stages',
+  desc: 'মাদানী নেসাব ধাঁচে দরস, গল্প, রোজকার বাক্য, বাংলা উচ্চারণসহ — ১০ ধাপে', descEn: 'Madani-style lessons, stories, daily talk with Bangla pronunciation — 10 stages',
   icon: '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0ca678"/><text x="32" y="44" text-anchor="middle" font-size="34" fill="#fff" font-family="serif">ع</text><text x="12" y="20" font-size="12" fill="#fff" font-family="serif">ب</text><text x="50" y="58" font-size="12" fill="#fff" font-family="serif">ت</text></svg>',
-  help: '<p><b>কী শিখবে:</b> আরবি — কুরআনের ভাষা, ২২টা দেশের সরকারি ভাষা আর মধ্যপ্রাচ্যে কাজ করা লাখো বাংলাদেশির কাজের ভাষা। কোর্সটা ৮ ধাপে সাজানো:</p><ol><li><b>হরফ</b> — ২৮টা অক্ষর, উচ্চারণ, চার রকম আকার, লেখা অনুশীলন।</li><li><b>হরকত</b> — যবর, যের, পেশ, সাকিন, তাশদিদ, তানবিন, মদ্দ।</li><li><b>শব্দভান্ডার</b> — ১০টা বিষয়ে ১৩০+ শব্দ।</li><li><b>প্রাথমিক ব্যাকরণ</b> — সর্বনাম, লিঙ্গ, “আল”, বাক্য, প্রশ্ন।</li><li><b>ক্রিয়া</b> — মূল ধাতু, অতীত-বর্তমান-আদেশ, না-বোধক।</li><li><b>উচ্চতর</b> — ই\'রাব (কারক চিহ্ন), ইযাফা, দ্বিবচন-বহুবচন, ক্রিয়ার ১০ রূপ।</li><li><b>পড়া ও কথোপকথন</b> — লাইন ধরে শোনো।</li><li><b>মিশ্র পরীক্ষা</b>।</li></ol><p>আরবি লেখা হয় <b>ডান থেকে বামে</b>। 🔊 চিহ্নে চাপলে উচ্চারণ শোনাবে — এজন্য ফোনে আরবি টেক্সট-টু-স্পিচ ভয়েস থাকতে হবে।</p>',
+  help: '<p><b>কী শিখবে:</b> আরবি — কুরআনের ভাষা, ২২টা দেশের সরকারি ভাষা আর মধ্যপ্রাচ্যে কাজ করা লাখো বাংলাদেশির কাজের ভাষা। কোর্সটা ৮ ধাপে সাজানো:</p><ol><li><b>হরফ</b> — ২৮টা অক্ষর, উচ্চারণ, চার রকম আকার, লেখা অনুশীলন।</li><li><b>হরকত</b> — যবর, যের, পেশ, সাকিন, তাশদিদ, তানবিন, মদ্দ।</li><li><b>শব্দভান্ডার</b> — ১০টা বিষয়ে ১৩০+ শব্দ।</li><li><b>প্রাথমিক ব্যাকরণ</b> — সর্বনাম, লিঙ্গ, “আল”, বাক্য, প্রশ্ন।</li><li><b>ক্রিয়া</b> — মূল ধাতু, অতীত-বর্তমান-আদেশ, না-বোধক।</li><li><b>উচ্চতর</b> — ই\'রাব (কারক চিহ্ন), ইযাফা, দ্বিবচন-বহুবচন, ক্রিয়ার ১০ রূপ।</li><li><b>পড়া ও কথোপকথন</b> — লাইন ধরে শোনো।</li><li><b>মিশ্র পরীক্ষা</b>।</li></ol><p><b>নতুন:</b> ৩ নম্বর ধাপে মাদানী নেসাবের মূলনীতিতে সাজানো ১২টা দরস (উস্তাদের কথা → নতুন শব্দ → বাক্য → হিওয়ার → তামরীন), ৪ নম্বর ধাপে ছোট গল্প আর খাওয়া-ঘর-মাদরাসা-অসুখ-ভ্রমণের রোজকার বাক্য। প্রতিটা আরবি লাইনের পাশে <b>বাংলা হরফে উচ্চারণ</b> (ওপরের তালিকা থেকে ল্যাটিন বা দুটোই বেছে নিতে পারো)।</p><p><b>উচ্চারণ কোথা থেকে:</b> ২৮টা হরফ আর ০–২০ সংখ্যা মাতৃভাষী আরবের রেকর্ড করা কণ্ঠে (GCompris প্রকল্প, মাকনি বাসেম, GPL লাইসেন্স)। শব্দ আর বাক্য ফোনের আরবি টেক্সট-টু-স্পিচে। বাংলা হরফে আরবির কিছু ধ্বনি (ع ح ق ص ض ط ظ ث ذ) হুবহু লেখা যায় না — তাই কানে শুনে আর উস্তাদের কাছে মিলিয়ে নাও। কুরআনের শব্দের নির্ভুল উচ্চারণের জন্য quran.com-এ শব্দে শব্দে কারির তিলাওয়াত শোনা যায়।</p><p>আরবি লেখা হয় <b>ডান থেকে বামে</b>। 🔊 চিহ্নে চাপলে উচ্চারণ শোনাবে — এজন্য ফোনে আরবি টেক্সট-টু-স্পিচ ভয়েস থাকতে হবে।</p>',
   helpEn: '<p>Arabic — language of the Qur’an, official in 22 countries, and the working language of millions of Bangladeshis in the Middle East. 8 stages: letters, vowel marks, vocabulary, basic grammar, verbs, advanced grammar (case endings, idafa, plurals, verb forms), reading & dialogues, mixed test. Arabic is written <b>right to left</b>. 🔊 needs an Arabic text-to-speech voice on your device.</p>',
   mount(root, U) {
     const t = U.t, st = U.store, LAT = U.lang === 'en';
@@ -4279,14 +4641,16 @@ Lab.register({
     let voice = null, warned = false;
     const findV = () => { try { const vs = speechSynthesis.getVoices().filter(v => /^ar/i.test(v.lang)); voice = vs.sort((a, b) => (/google|natural|neural/i.test(b.name) ? 1 : 0) - (/google|natural|neural/i.test(a.name) ? 1 : 0))[0] || null; } catch (e) {} };
     try { findV(); speechSynthesis.addEventListener('voiceschanged', findV); } catch (e) {}
+    let aud = null; const AUDL = c => 'U' + (c === 'ا' ? '0623' : c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'));
+    function playRec(name, onfail) { try { speechSynthesis.cancel(); if (aud) aud.pause(); aud = new Audio('audio/ar/' + name + '.mp3'); aud.onerror = onfail; const p = aud.play(); if (p && p.catch) p.catch(onfail); } catch (e) { onfail(); } }
     function say(s, onend, rate) {
       try { findV(); if (voice) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.voice = voice; u.lang = voice.lang; u.rate = rate || .78; if (onend) u.onend = onend; speechSynthesis.speak(u); return true; } } catch (e) {}
       if (!warned) { warned = true; U.toast(t('এই ডিভাইসে আরবি কণ্ঠ পাওয়া যায়নি। Android: Settings → Text-to-speech → Google → ভাষা যোগ করো → Arabic। ততক্ষণ উচ্চারণ-নির্দেশনা দেখে শেখো।', 'No Arabic voice on this device. Android: Settings → Text-to-speech → Google → add Arabic. Meanwhile, use the pronunciation notes.'), 'bad'); }
       if (onend) U.after(onend, 600); return false;
     }
-    const sp = (ar, big) => `<span class="ar${big ? ' arBig' : ''}" data-say="${U.esc(ar.replace(/…/g, ''))}">${ar}</span>`;
+    const sp = (ar, big, au) => `<span class="ar${big ? ' arBig' : ''}" data-say="${U.esc(ar.replace(/…/g, ''))}"${au ? ` data-aud="${au}"` : ''}>${ar}</span>`;
     const spk = ar => `<button class="iconBtn arSpk" data-say="${U.esc(ar)}" aria-label="${t('শোনো', 'Listen')}">🔊</button>`;
-    const onSay = e => { const el = e.target.closest('[data-say]'); if (!el) return; say(el.getAttribute('data-say')); el.classList.add('arOn'); setTimeout(() => el.classList.remove('arOn'), 600); };
+    const onSay = e => { const el = e.target.closest('[data-say]'); if (!el) return; const a = el.getAttribute('data-aud'); a ? playRec(a, () => say(el.getAttribute('data-say'))) : say(el.getAttribute('data-say')); el.classList.add('arOn'); setTimeout(() => el.classList.remove('arOn'), 600); };
 
     // ---------- হরফ ----------
     // [হরফ, আরবি নাম, বাংলায় নাম, ল্যাটিন, বাংলা কাছাকাছি শব্দ, উচ্চারণের টিপ (বাং), টিপ (ইং), জোড়া লাগে?, সূর্য হরফ?, উদাহরণ শব্দ, অর্থ, ইংরেজি অর্থ]
@@ -4337,6 +4701,7 @@ Lab.register({
       nature: [t('প্রকৃতি', 'Nature'), [['شَمْس', 'shams', 'সূর্য', 'sun'], ['قَمَر', 'qamar', 'চাঁদ', 'moon'], ['نَجْم', 'najm', 'তারা', 'star'], ['سَمَاء', 'samāʾ', 'আকাশ', 'sky'], ['أَرْض', 'arḍ', 'পৃথিবী/মাটি', 'earth / ground'], ['بَحْر', 'baḥr', 'সমুদ্র', 'sea'], ['نَهْر', 'nahr', 'নদী', 'river'], ['جَبَل', 'jabal', 'পাহাড়', 'mountain'], ['شَجَرَة', 'shajara', 'গাছ', 'tree'], ['وَرْدَة', 'warda', 'গোলাপ', 'rose'], ['مَطَر', 'maṭar', 'বৃষ্টি', 'rain'], ['رِيح', 'rīḥ', 'বাতাস', 'wind']]],
       verb: [t('ক্রিয়া (সে করল)', 'Verbs (he did)'), [['ذَهَبَ', 'dhahaba', 'সে গেল', 'he went'], ['جَاءَ', 'jāʾa', 'সে এলো', 'he came'], ['أَكَلَ', 'akala', 'সে খেল', 'he ate'], ['شَرِبَ', 'shariba', 'সে পান করল', 'he drank'], ['كَتَبَ', 'kataba', 'সে লিখল', 'he wrote'], ['قَرَأَ', 'qaraʾa', 'সে পড়ল', 'he read'], ['جَلَسَ', 'jalasa', 'সে বসল', 'he sat'], ['نَامَ', 'nāma', 'সে ঘুমাল', 'he slept'], ['فَتَحَ', 'fataḥa', 'সে খুলল', 'he opened'], ['سَمِعَ', 'samiʿa', 'সে শুনল', 'he heard'], ['فَهِمَ', 'fahima', 'সে বুঝল', 'he understood'], ['لَعِبَ', 'laʿiba', 'সে খেলল', 'he played']]]
     };
+    V.num[1].forEach(w => { const d = w[0].match(/[٠-٩]+$/); if (d) { const n = +[...d[0]].map(c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).join(''); if (n <= 20) w.aud = n < 10 ? 'U003' + n : String(n); } });
     const allV = Object.values(V).flatMap(v => v[1]), mean = w => LAT ? w[3] : w[2];
 
     // ---------- ক্রিয়ার রূপ তৈরি (সহজ ত্রি-অক্ষরী ক্রিয়া) ----------
@@ -4352,29 +4717,30 @@ Lab.register({
     }
 
     // ---------- ধাপগুলো ----------
-    const LV = [['l1', t('১ · হরফ', '1 · Letters')], ['l2', t('২ · হরকত', '2 · Vowels')], ['l3', t('৩ · শব্দ', '3 · Words')], ['l4', t('৪ · ব্যাকরণ', '4 · Grammar')], ['l5', t('৫ · ক্রিয়া', '5 · Verbs')], ['l6', t('৬ · উচ্চতর', '6 · Advanced')], ['l7', t('৭ · পড়া ও কথা', '7 · Reading')], ['l8', t('৮ · পরীক্ষা', '8 · Test')]];
+    const LV = [['l1', t('১ · হরফ', '1 · Letters')], ['l2', t('২ · হরকত', '2 · Vowels')], ['dars', t('৩ · দরস (মাদানী ধাঁচ)', '3 · Lessons (Madani style)')], ['story', t('৪ · গল্প ও রোজকার কথা', '4 · Stories & daily talk')], ['l3', t('৫ · শব্দ', '5 · Words')], ['l4', t('৬ · ব্যাকরণ', '6 · Grammar')], ['l5', t('৭ · ক্রিয়া', '7 · Verbs')], ['l6', t('৮ · উচ্চতর', '8 · Advanced')], ['l7', t('৯ · কথোপকথন', '9 · Dialogues')], ['l8', t('১০ · পরীক্ষা', '10 · Test')]];
     let lv = st.get('ar_lv', 'l1'), xp = st.get('ar_xp', {});
-    root.innerHTML = `<div class="box arIntro"><div class="row" style="justify-content:space-between"><div>${t('আরবি লেখা হয় <b>ডান থেকে বামে ←</b>। যেকোনো আরবি লেখায় চাপ দিলে উচ্চারণ শোনাবে।', 'Arabic runs <b>right to left ←</b>. Tap any Arabic text to hear it.')}</div><label class="hint"><input type="checkbox" id="arTr" ${st.get('ar_tr', true) ? 'checked' : ''}> ${t('উচ্চারণ (ল্যাটিন) দেখাও', 'Show transliteration')}</label></div><div class="chips" id="arLv" style="margin-top:8px"></div></div><div id="arBody"></div>`;
+    root.innerHTML = `<div class="box arIntro"><div class="row" style="justify-content:space-between"><div>${t('আরবি লেখা হয় <b>ডান থেকে বামে ←</b>। যেকোনো আরবি লেখায় চাপ দিলে উচ্চারণ শোনাবে।', 'Arabic runs <b>right to left ←</b>. Tap any Arabic text to hear it.')} <span class="hint">${t('(বাংলা হরফের উচ্চারণ কাছাকাছি — 🔊 শুনে মিলিয়ে নাও)', '(script pronunciation is approximate — listen to check)')}</span></div><label class="hint">${t('উচ্চারণ:', 'Pronunciation:')} <select id="arPr"><option value="bn">${t('বাংলা হরফে', 'Bangla script')}</option><option value="lat">${t('ল্যাটিন (ইংরেজি হরফে)', 'Latin')}</option><option value="both">${t('দুটোই', 'Both')}</option><option value="none">${t('লুকাও (নিজে পড়ি)', 'Hide')}</option></select></label></div><div class="chips" id="arLv" style="margin-top:8px"></div></div><div id="arBody"></div>`;
     root.querySelector('.arIntro').addEventListener('click', onSay); root.querySelector('#arBody').addEventListener('click', onSay);
     // বাংলা লেখার ভেতরে আরবি অংশ উল্টে না যায় — আরবি টুকরোকে <bdi>-তে মোড়াও
     const AR = /[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/, ARRUN = /[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff\u200d]+(?:[ ،\u200d]+[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff\u200d]+)*/g;
     function fixBidi(el) { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => !AR.test(n.data) || !/[^\s\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff\u200d،؟.!…«»()]/.test(n.data) || n.parentElement.closest('.ar,bdi,.arTr,canvas,svg,button.arTile') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }), ns = []; while (tw.nextNode()) ns.push(tw.currentNode);
       ns.forEach(n => { const f = document.createDocumentFragment(); let last = 0; n.data.replace(ARRUN, (m, i) => { f.append(n.data.slice(last, i)); const b = document.createElement('bdi'); b.className = 'arIn'; b.textContent = m; f.append(b); last = i + m.length; return m; }); f.append(n.data.slice(last)); n.replaceWith(f); }); }
     let fbT; new MutationObserver(() => { clearTimeout(fbT); fbT = setTimeout(() => fixBidi(root.querySelector('#arBody') || document.createElement('div')), 30); }).observe(root.querySelector('#arBody'), { childList: true, subtree: true });
-    const body = root.querySelector('#arBody'), showTr = () => root.querySelector('#arTr').checked;
-    root.querySelector('#arTr').onchange = e => { st.set('ar_tr', e.target.checked); go(lv); };
+    let prm = st.get('ar_pr', LAT ? 'lat' : 'bn'); root.querySelector('#arPr').value = prm;
+    const body = root.querySelector('#arBody'), showTr = () => prm === 'lat' || prm === 'both', showBn = () => prm === 'bn' || prm === 'both';
+    root.querySelector('#arPr').onchange = e => { prm = e.target.value; st.set('ar_pr', prm); go(lv); };
     function tabs() { root.querySelector('#arLv').innerHTML = LV.map(([k, n]) => `<button class="btn ${k === lv ? 'pri' : ''}" data-lv="${k}">${n}${xp[k] ? ' ⭐'.repeat(Math.min(3, Math.ceil(xp[k] / 10))) : ''}</button>`).join(''); }
     root.querySelector('#arLv').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) { Snd.play('click'); go(b.dataset.lv); } });
     const gain = n => { xp[lv] = (xp[lv] || 0) + (n || 1); st.set('ar_xp', xp); tabs(); };
-    const trn = s => showTr() ? `<span class="arTr">${s}</span>` : '';
+    const trn = (s, ar) => (showBn() && ar && window.AR2BN ? `<span class="arBn">${AR2BN(ar)}</span>` : '') + (showTr() && s ? `<span class="arTr">${s}</span>` : '');
     const subTabs = (items, cur, on) => { const w = U.el('div', { class: 'row' }); w.append(U.seg(items, cur, on)); return w; };
-    const row = w => `<div class="arRow">${sp(w[0])}${trn(w[1])}<span class="arMean">${mean(w)}</span></div>`;
+    const row = w => `<div class="arRow">${sp(w[0], 0, w.aud)}${trn(w[1], w[0])}<span class="arMean">${mean(w)}</span></div>`;
 
     // সাধারণ বহুনির্বাচনী কুইজ: gen() → {q (html), opts:[html], a (index), say?}
     function mcq(box, gen, after) {
       let n = 0, ok = 0; const nx = () => { const Q = gen(), ord = U.shuffle(Q.opts.map((_, i) => i)); n++;
         box.innerHTML = `<div class="box"><div class="hint">${t('প্রশ্ন', 'Question')} ${U.bn(n)} · ${t('সঠিক', 'correct')} ${U.bn(ok)}</div><div class="arQ">${Q.q}</div><div class="arOpts"></div><div class="hint arWhy"></div></div>`;
-        if (Q.say) U.after(() => say(Q.say), 250);
+        if (Q.rec) U.after(() => playRec(Q.rec, () => Q.say && say(Q.say)), 250); else if (Q.say) U.after(() => say(Q.say), 250);
         ord.forEach(i => { const b = U.el('button', { class: 'btn arOpt' }, Q.opts[i]); b.onclick = () => { if (box._lock) return; if (i === Q.a) { ok++; gain(); U.good(); box._lock = true; b.classList.add('arRight'); if (Q.why) box.querySelector('.arWhy').innerHTML = Q.why; U.after(() => { box._lock = false; nx(); }, Q.why ? 2200 : 900); } else { b.classList.add('arWrong'); U.bad(); if (Q.why) box.querySelector('.arWhy').innerHTML = Q.why; } }; box.querySelector('.arOpts').append(b); });
         after && after(); };
       nx();
@@ -4383,18 +4749,18 @@ Lab.register({
 
     function go(k) {
       lv = k; st.set('ar_lv', k); tabs(); body.innerHTML = ''; try { speechSynthesis.cancel(); } catch (e) {}
-      ({ l1, l2, l3, l4, l5, l6, l7, l8 })[k]();
+      ({ l1, l2, dars: ldars, story: lstory, l3, l4, l5, l6, l7, l8 })[k]();
     }
 
     // ====== ১. হরফ ======
     function l1() {
       let sub = 'grid', sel = 1; const area = U.el('div');
       body.append(subTabs([['grid', t('চেনো', 'Meet')], ['forms', t('চার আকার', '4 shapes')], ['build', t('শব্দ জোড়া দাও', 'Join letters')], ['write', t('লেখো', 'Write')], ['quiz', t('কুইজ', 'Quiz')]], sub, v => { sub = v; draw(); }), area);
-      function detail(i) { const x = L[i], f = forms(x[0]); return `<div class="box arDetail"><div class="row" style="justify-content:space-between;align-items:flex-start"><div>${sp(x[0], 1)}</div><div style="flex:1;min-width:200px"><div style="font-size:22px;font-weight:800">${sp(x[1])} · ${LAT ? x[1] : x[2]} <span class="arTr">${x[3]}</span></div><p>${t('কাছাকাছি বাংলা ধ্বনি', 'Closest sound')}: <b>${LAT ? x[3] : x[4]}</b></p><p>${LAT ? x[6] : x[5]}</p><p class="hint">${x[7] ? t('পরের হরফের সাথে জোড়া লাগে', 'Joins to the next letter') : t('<b>পরের হরফের সাথে জোড়া লাগে না</b> (৬টা হরফ এমন: ا د ذ ر ز و)', '<b>Does not join to the next letter</b> (six letters: ا د ذ ر ز و)')} · ${x[8] ? t('☀️ সূর্য হরফ', '☀️ Sun letter') : t('🌙 চাঁদ হরফ', '🌙 Moon letter')}</p></div></div><div class="arForms">${[t('একা', 'Alone'), t('শুরুতে', 'Start'), t('মাঝে', 'Middle'), t('শেষে', 'End')].map((n, k) => `<div><span class="ar arBig2">${f[k]}</span><small>${n}</small></div>`).join('')}</div><div class="arRow"><small class="hint">${t('উদাহরণ', 'Example')}:</small> ${sp(x[9])}<span class="arMean">${LAT ? x[11] : x[10]}</span></div></div>`; }
+      function detail(i) { const x = L[i], f = forms(x[0]); return `<div class="box arDetail"><div class="row" style="justify-content:space-between;align-items:flex-start"><div>${sp(x[0], 1, AUDL(x[0]))}</div><div style="flex:1;min-width:200px"><div style="font-size:22px;font-weight:800">${sp(x[1], 0, AUDL(x[0]))} · ${LAT ? x[1] : x[2]} <span class="arTr">${x[3]}</span></div><p>${t('কাছাকাছি বাংলা ধ্বনি', 'Closest sound')}: <b>${LAT ? x[3] : x[4]}</b></p><p>${LAT ? x[6] : x[5]}</p><p class="hint">${x[7] ? t('পরের হরফের সাথে জোড়া লাগে', 'Joins to the next letter') : t('<b>পরের হরফের সাথে জোড়া লাগে না</b> (৬টা হরফ এমন: ا د ذ ر ز و)', '<b>Does not join to the next letter</b> (six letters: ا د ذ ر ز و)')} · ${x[8] ? t('☀️ সূর্য হরফ', '☀️ Sun letter') : t('🌙 চাঁদ হরফ', '🌙 Moon letter')}</p></div></div><div class="arForms">${[t('একা', 'Alone'), t('শুরুতে', 'Start'), t('মাঝে', 'Middle'), t('শেষে', 'End')].map((n, k) => `<div><span class="ar arBig2">${f[k]}</span><small>${n}</small></div>`).join('')}</div><div class="arRow"><small class="hint">${t('উদাহরণ', 'Example')}:</small> ${sp(x[9])}<span class="arMean">${LAT ? x[11] : x[10]}</span></div></div>`; }
       function draw() {
         area.innerHTML = '';
         if (sub === 'grid') { area.innerHTML = `<div id="arD"></div><div class="arGrid">${L.map((x, i) => `<button class="arTile ${i === sel ? 'on' : ''}" data-i="${i}"><span class="ar">${x[0]}</span><small>${LAT ? x[3] : x[2]}</small></button>`).join('')}</div><p class="hint">${t('মনে রাখার কৌশল: একই আকারের হরফগুলো শুধু বিন্দুতে আলাদা — ب ت ث (১ নিচে, ২ ওপরে, ৩ ওপরে), ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ।', 'Tip: same-shape letters differ only by dots — ب ت ث, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ.')}</p>`; area.querySelector('#arD').innerHTML = detail(sel);
-          area.querySelector('.arGrid').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; sel = +b.dataset.i; say(L[sel][1]); gain(.2); draw(); }; }
+          area.querySelector('.arGrid').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; sel = +b.dataset.i; playRec(AUDL(L[sel][0]), () => say(L[sel][1])); gain(.2); draw(); }; }
         if (sub === 'forms') area.innerHTML = `<p>${t('আরবি হরফ শব্দের কোথায় বসেছে তার ওপর আকার বদলায় — বাংলার যুক্তাক্ষরের মতো। ব্রাউজার নিজেই জুড়ে দেয়।', 'Letters change shape by position, a bit like Bangla conjuncts. Your browser joins them automatically.')}</p><div style="overflow-x:auto"><table class="arTable"><tr><th>${t('নাম', 'Name')}</th><th>${t('একা', 'Alone')}</th><th>${t('শুরুতে', 'Start')}</th><th>${t('মাঝে', 'Middle')}</th><th>${t('শেষে', 'End')}</th></tr>${L.map(x => { const f = forms(x[0]); return `<tr${x[7] ? '' : ' class="arNo"'}><td>${LAT ? x[3] : x[2]}</td>${f.map(s => `<td class="ar" data-say="${x[1]}">${s}</td>`).join('')}</tr>`; }).join('')}</table></div><p class="hint">${t('হলুদ সারির হরফগুলো বাম দিকে (পরের হরফের সাথে) জোড়া লাগে না।', 'Highlighted rows don’t join to the following letter.')}</p>`;
         if (sub === 'build') { let w = st.get('ar_build', 'كتاب'); area.innerHTML = `<p>${t('হরফে চাপ দাও — ডান থেকে বামে জুড়ে শব্দ তৈরি হবে। দেখো একই হরফের আকার কীভাবে বদলায়।', 'Tap letters — they join right to left. Watch the shapes change.')}</p><div class="box"><div class="ar arWord" id="arW"></div><div class="row"><button class="btn" id="arBk">⌫ ${t('মুছো', 'Delete')}</button><button class="btn" id="arCl">${t('খালি', 'Clear')}</button><button class="btn pri" id="arSay">🔊 ${t('শোনো', 'Listen')}</button></div></div><div class="arGrid arSmall">${[...L.map(x => x[0]), 'ة', 'ى', 'ء', ' '].map(c => `<button class="arTile" data-c="${c}"><span class="ar">${c === ' ' ? '␣' : c}</span></button>`).join('')}</div><p class="hint">${t('চেষ্টা করো: كتاب (বই), مدرسة (স্কুল), بنغلاديش (বাংলাদেশ), شمس (সূর্য)। হরকত ছাড়া লেখায় স্বর আন্দাজ করে পড়তে হয় — খবরের কাগজ এভাবেই লেখা হয়।', 'Try: كتاب (book), مدرسة (school), بنغلاديش (Bangladesh). Newspapers are written without vowel marks.')}</p>`;
           const out = () => { if (!area.querySelector('#arW')) return; area.querySelector('#arW').textContent = w || '…'; st.set('ar_build', w); }; out();
@@ -4402,7 +4768,7 @@ Lab.register({
           area.querySelector('#arBk').onclick = () => { w = [...w].slice(0, -1).join(''); out(); }; area.querySelector('#arCl').onclick = () => { w = ''; out(); }; area.querySelector('#arSay').onclick = () => w.trim() && say(w); }
         if (sub === 'write') writeTab(area);
         if (sub === 'quiz') { const qb = U.el('div'); area.append(qb); mcq(qb, () => { const k = U.rand(0, 3), x = U.shuffle(L)[0], o = pick(L, 3, x), opts = [x, ...o];
-          if (k === 0) return { q: t(`কোনটা <b>${x[2]}</b> (${x[3]})?`, `Which is <b>${x[3]}</b>?`), opts: opts.map(y => `<span class="ar arBig2">${y[0]}</span>`), a: 0, say: x[1] };
+          if (k === 0) return { q: t(`কোনটা <b>${x[2]}</b> (${x[3]})? 🔊`, `Which is <b>${x[3]}</b>? 🔊`), opts: opts.map(y => `<span class="ar arBig2">${y[0]}</span>`), a: 0, rec: AUDL(x[0]), say: x[1] };
           if (k === 1) { const f = forms(x[0])[U.rand(1, 3)]; return { q: t(`এই আকারটা কোন হরফের? <span class="ar arBig2">${f}</span>`, `Which letter is this shape? <span class="ar arBig2">${f}</span>`), opts: opts.map(y => `<span class="ar arBig2">${y[0]}</span>`), a: 0 }; }
           if (k === 2) return { q: t(`<span class="ar arBig2">${x[0]}</span> — এর নাম কী?`, `<span class="ar arBig2">${x[0]}</span> — what is it called?`), opts: opts.map(y => LAT ? y[3] : y[2]), a: 0 };
           const s = U.shuffle(L.filter(y => y[0] !== 'ا'))[0], sun = s[8]; return { q: t(`<span class="ar arBig2">${s[0]}</span> সূর্য হরফ না চাঁদ হরফ?`, `<span class="ar arBig2">${s[0]}</span> — sun or moon letter?`), opts: [t('☀️ সূর্য', '☀️ Sun'), t('🌙 চাঁদ', '🌙 Moon')], a: sun ? 0 : 1, why: t('সূর্য হরফের আগে “আল”-এর ল উচ্চারিত হয় না, হরফটা দ্বিগুণ হয় (اَلشَّمْس = আশ-শামস)।', 'Before a sun letter the l of “al” is silent and the letter doubles (ash-shams).') }; }); }
@@ -4463,7 +4829,7 @@ Lab.register({
           const show = () => { const w = W2[i]; c.innerHTML = flip ? `<div style="font-size:26px;font-weight:800">${mean(w)}</div><div class="arTr" style="font-size:20px">${w[1]}</div>${sp(w[0])}` : `<div>${sp(w[0], 1)}</div><div class="hint">${t('উল্টাতে কার্ডে চাপ দাও', 'Tap the card to flip')} · ${U.bn(i + 1)}/${U.bn(W2.length)}</div>`; if (!flip) say(w[0]); };
           c.onclick = e => { if (e.target.closest('[data-say]')) return; flip = !flip; Snd.play('slide'); show(); };
           nav.append(U.btn('→ ' + t('আগের', 'Prev'), () => { i = (i + W2.length - 1) % W2.length; flip = false; show(); }), U.btn(t('পরের', 'Next') + ' ←', () => { i = (i + 1) % W2.length; flip = false; gain(.2); show(); }, 'pri')); show(); }
-        if (mode === 'quiz') { const qb = U.el('div'); area.append(qb); mcq(qb, () => { const ws = U.shuffle(W), x = ws[0], r = Math.random() < .5; return r ? { q: `${sp(x[0], 1)}${trn(x[1])}`, opts: [x, ...ws.slice(1, 4)].map(mean), a: 0, say: x[0] } : { q: t(`“${mean(x)}” আরবিতে কোনটা?`, `Which is “${mean(x)}”?`), opts: [x, ...ws.slice(1, 4)].map(w => `<span class="ar" style="font-size:26px">${w[0]}</span>`), a: 0 }; }); }
+        if (mode === 'quiz') { const qb = U.el('div'); area.append(qb); mcq(qb, () => { const ws = U.shuffle(W), x = ws[0], r = Math.random() < .5; return r ? { q: `${sp(x[0], 1)}${trn(x[1], x[0])}`, opts: [x, ...ws.slice(1, 4)].map(mean), a: 0, say: x[0] } : { q: t(`“${mean(x)}” আরবিতে কোনটা?`, `Which is “${mean(x)}”?`), opts: [x, ...ws.slice(1, 4)].map(w => `<span class="ar" style="font-size:26px">${w[0]}</span>`), a: 0 }; }); }
       }
       draw();
     }
@@ -4552,7 +4918,7 @@ Lab.register({
         [t('اِسْتَخْدَمَ মানে?', 'اِسْتَخْدَمَ means?'), [t('ব্যবহার করল', 'used'), t('লিখল', 'wrote'), t('ভেঙে গেল', 'broke'), t('শেখাল', 'taught')], 0]
       ], area => { // ই'রাব বাক্য (প্রথম অংশে বসাও)
         const W = [['كَتَبَ', t('ক্রিয়া: লিখল', 'verb: wrote'), '#868e96'], ['الطَّالِبُ', t('কর্তা → মারফু (ـُ)', 'subject → marfūʿ (-u)'), '#1c7ed6'], ['الدَّرْسَ', t('কর্ম → মানসুব (ـَ)', 'object → manṣūb (-a)'), '#e8590c'], ['فِي', t('অব্যয়: -এ / ভেতরে', 'preposition: in'), '#868e96'], ['الْمَدْرَسَةِ', t('অব্যয়ের পরে → মাজরুর (ـِ)', 'after preposition → majrūr (-i)'), '#2f9e44']];
-        const box = U.el('div', { class: 'box' }); box.innerHTML = `<div class="ar arSent">${W.map((w, i) => `<span data-w="${i}" style="color:${w[2]};cursor:pointer">${w[0]}</span>`).join(' ')}</div>${trn('kataba ṭ-ṭālibu d-darsa fi l-madrasati')}<p>${t('ছাত্রটি স্কুলে পাঠ লিখল।', 'The student wrote the lesson at school.')}</p><p id="arWr" style="font-size:18px;font-weight:700">${t('রঙিন শব্দে চাপ দাও', 'Tap a coloured word')}</p>`;
+        const box = U.el('div', { class: 'box' }); box.innerHTML = `<div class="ar arSent">${W.map((w, i) => `<span data-w="${i}" style="color:${w[2]};cursor:pointer">${w[0]}</span>`).join(' ')}</div>${trn('kataba ṭ-ṭālibu d-darsa fi l-madrasati', 'كَتَبَ الطَّالِبُ الدَّرْسَ فِي الْمَدْرَسَةِ')}<p>${t('ছাত্রটি স্কুলে পাঠ লিখল।', 'The student wrote the lesson at school.')}</p><p id="arWr" style="font-size:18px;font-weight:700">${t('রঙিন শব্দে চাপ দাও', 'Tap a coloured word')}</p>`;
         box.querySelector('.arSent').onclick = e => { const s = e.target.closest('[data-w]'); if (!s) return; const w = W[+s.dataset.w]; say(w[0]); box.querySelector('#arWr').innerHTML = `<span class="ar">${w[0]}</span> — ${w[1]}`; };
         const first = area.querySelector('details'); first && first.append(box); });
     }
@@ -4568,7 +4934,7 @@ Lab.register({
       let di = 0, showM = true; const area = U.el('div');
       body.append(subTabs(D.map((d, i) => [i, d[0]]), 0, v => { di = +v; draw(); }), area);
       function draw() {
-        const [, ls] = D[di]; area.innerHTML = `<div class="row"><button class="btn pri" id="arAll">▶ ${t('পুরোটা শোনো', 'Play all')}</button><label class="hint"><input type="checkbox" id="arMn" ${showM ? 'checked' : ''}> ${t('অর্থ দেখাও', 'Show meaning')}</label></div><div class="arDlg">${ls.map((l, i) => `<div class="box arLine" data-i="${i}">${l[0] ? `<div class="ar" style="font-size:16px;font-weight:800;color:#0ca678">${l[0]}:</div>` : ''}${sp(l[1])}${trn(l[2])}${showM ? `<div class="arMean">${LAT ? l[4] : l[3]}</div>` : ''}</div>`).join('')}</div>`;
+        const [, ls] = D[di]; area.innerHTML = `<div class="row"><button class="btn pri" id="arAll">▶ ${t('পুরোটা শোনো', 'Play all')}</button><label class="hint"><input type="checkbox" id="arMn" ${showM ? 'checked' : ''}> ${t('অর্থ দেখাও', 'Show meaning')}</label></div><div class="arDlg">${ls.map((l, i) => `<div class="box arLine" data-i="${i}">${l[0] ? `<div class="ar" style="font-size:16px;font-weight:800;color:#0ca678">${l[0]}:</div>` : ''}${sp(l[1])}${trn(l[2], l[1])}${showM ? `<div class="arMean">${LAT ? l[4] : l[3]}</div>` : ''}</div>`).join('')}</div>`;
         area.querySelector('#arMn').onchange = e => { showM = e.target.checked; draw(); };
         area.querySelector('#arAll').onclick = () => { let i = 0; const nx = () => { if (!area.isConnected || i >= ls.length) { gain(1); return; } area.querySelectorAll('.arLine').forEach((el, k) => el.classList.toggle('arOn', k === i)); say(ls[i][1], () => U.after(nx, 350)); i++; }; nx(); };
       }
@@ -4583,6 +4949,113 @@ Lab.register({
         if (k === 1) { const ws = U.shuffle(allV), x = ws[0]; return { q: `${sp(x[0], 1)}`, opts: [x, ...ws.slice(1, 4)].map(mean), a: 0, say: x[0] }; }
         if (k === 2) { const v = U.shuffle(VB)[0], p = U.rand(0, 7), [ar] = conj(v, 'past', p), o = U.shuffle([0, 1, 2, 3, 4, 5, 6, 7].filter(q => q !== p)).slice(0, 3); return { q: t(`<span class="ar" style="font-size:30px">${ar}</span> — কে করেছে?`, `<span class="ar" style="font-size:30px">${ar}</span> — who did it?`), opts: [p, ...o].map(q => `${PR[q][2]} <span class="ar">${PR[q][0]}</span>`), a: 0 }; }
         const ws = U.shuffle(allV.filter(w => !/[ ؟…]/.test(w[0]))), x = ws[0]; return { q: t(`<span class="ar arBig2">${x[0]}</span> পড়ো:`, `Read <span class="ar arBig2">${x[0]}</span>:`), opts: [x, ...ws.slice(1, 4)].map(w => w[1]), a: 0 }; });
+    }
+
+
+    // ====== মাদানী নেসাব ধাঁচের দরস ======
+    // পদ্ধতি (“এসো আরবী শিখি”-র মূলনীতি অনুসারে, তবে সব লেখা নিজস্ব): আগে ব্যাকরণের নিয়ম নয় — ছোট ছোট বাক্য শুনে, বলে,
+    // পড়ে আর অনুশীলন করে ভাষা আয়ত্ত করা। প্রতিটা দরসে: উস্তাদের কথা → নতুন শব্দ → বাক্য → হিওয়ার (কথোপকথন) → তামরীন (অনুশীলন)।
+    // [আরবি, বাংলা, ইংরেজি]
+    const DARS = [
+      { t: t('هٰذَا — এটা (কাছের জিনিস)', 'هٰذَا — this (masculine)'), n: t('আজ তোমার আরবি শেখার প্রথম দিন। হাতের কাছের কোনো জিনিস দেখিয়ে বলো “হাযা…” — এটা…। আরবিতে “হয়/হচ্ছে” আলাদা শব্দ লাগে না। প্রশ্ন করতে বাক্যের শুরুতে “আ” (أَ) বসাও: أَهٰذَا…؟ = এটা কি…?', 'Point at something near and say “hādhā…” — this is… No word for “is” is needed. Put أَ in front to ask a yes/no question.'),
+        w: [['بَيْتٌ', 'ঘর', 'house'], ['مَسْجِدٌ', 'মসজিদ', 'mosque'], ['كِتَابٌ', 'বই', 'book'], ['قَلَمٌ', 'কলম', 'pen'], ['بَابٌ', 'দরজা', 'door'], ['كُرْسِيٌّ', 'চেয়ার', 'chair'], ['مَكْتَبٌ', 'টেবিল', 'desk'], ['نَعَمْ', 'হ্যাঁ', 'yes'], ['لَا', 'না', 'no']],
+        s: [['هٰذَا بَيْتٌ.', 'এটা একটা ঘর।', 'This is a house.'], ['هٰذَا مَسْجِدٌ.', 'এটা একটা মসজিদ।', 'This is a mosque.'], ['هٰذَا كِتَابٌ.', 'এটা একটা বই।', 'This is a book.'], ['أَهٰذَا قَلَمٌ؟', 'এটা কি একটা কলম?', 'Is this a pen?'], ['نَعَمْ، هٰذَا قَلَمٌ.', 'হ্যাঁ, এটা একটা কলম।', 'Yes, this is a pen.'], ['أَهٰذَا بَابٌ؟', 'এটা কি দরজা?', 'Is this a door?'], ['لَا، هٰذَا مَكْتَبٌ.', 'না, এটা একটা টেবিল।', 'No, this is a desk.'], ['مَا هٰذَا؟', 'এটা কী?', 'What is this?'], ['هٰذَا كُرْسِيٌّ.', 'এটা একটা চেয়ার।', 'This is a chair.']],
+        h: [['مَا هٰذَا؟', 'এটা কী?', 'What is this?'], ['هٰذَا كِتَابٌ.', 'এটা একটা বই।', 'This is a book.'], ['أَهٰذَا قَلَمٌ؟', 'এটা কি কলম?', 'Is this a pen?'], ['لَا، هٰذَا مَكْتَبٌ.', 'না, এটা টেবিল।', 'No, it is a desk.']] },
+      { t: t('هٰذِهِ — এটা (স্ত্রীলিঙ্গ)', 'هٰذِهِ — this (feminine)'), n: t('আরবিতে প্রত্যেক জিনিসের লিঙ্গ আছে। যে শব্দের শেষে গোল “তা” (ة) থাকে, সাধারণত সেটা স্ত্রীলিঙ্গ — তার জন্য বলো “হাযিহি”।', 'Every noun has a gender. Words ending in ة are usually feminine — use “hādhihi”.'),
+        w: [['مَدْرَسَةٌ', 'মাদরাসা/স্কুল', 'school'], ['سَيَّارَةٌ', 'গাড়ি', 'car'], ['حَقِيبَةٌ', 'ব্যাগ', 'bag'], ['سَاعَةٌ', 'ঘড়ি', 'watch'], ['بَقَرَةٌ', 'গরু', 'cow'], ['دَجَاجَةٌ', 'মুরগি', 'hen'], ['نَافِذَةٌ', 'জানালা', 'window'], ['وَ', 'এবং', 'and']],
+        s: [['هٰذِهِ مَدْرَسَةٌ.', 'এটা একটা মাদরাসা।', 'This is a school.'], ['هٰذِهِ سَيَّارَةٌ.', 'এটা একটা গাড়ি।', 'This is a car.'], ['أَهٰذِهِ سَاعَةٌ؟', 'এটা কি ঘড়ি?', 'Is this a watch?'], ['نَعَمْ، هٰذِهِ سَاعَةٌ.', 'হ্যাঁ, এটা ঘড়ি।', 'Yes, this is a watch.'], ['مَا هٰذِهِ؟', 'এটা কী?', 'What is this?'], ['هٰذِهِ بَقَرَةٌ.', 'এটা একটা গরু।', 'This is a cow.'], ['هٰذَا بَيْتٌ وَهٰذِهِ مَدْرَسَةٌ.', 'এটা ঘর আর এটা মাদরাসা।', 'This is a house and this is a school.']],
+        h: [['مَا هٰذِهِ؟', 'এটা কী?', 'What is this?'], ['هٰذِهِ حَقِيبَةٌ.', 'এটা একটা ব্যাগ।', 'This is a bag.'], ['وَمَا هٰذَا؟', 'আর এটা কী?', 'And what is this?'], ['هٰذَا قَلَمٌ.', 'এটা কলম।', 'It is a pen.']] },
+      { t: t('ذٰلِكَ / تِلْكَ — ওটা (দূরের জিনিস)', 'ذٰلِكَ / تِلْكَ — that'), n: t('দূরের জিনিস দেখাতে পুংলিঙ্গে “যালিকা”, স্ত্রীলিঙ্গে “তিলকা”। খেয়াল করো: সূর্য (شَمْسٌ) শব্দে ة নেই, তবু এটা স্ত্রীলিঙ্গ — এমন কিছু শব্দ মুখস্থ রাখতে হয়।', 'Far: ذٰلِكَ (m), تِلْكَ (f). شَمْسٌ is feminine even without ة.'),
+        w: [['نَجْمٌ', 'তারা', 'star'], ['قَمَرٌ', 'চাঁদ', 'moon'], ['جَبَلٌ', 'পাহাড়', 'mountain'], ['شَجَرَةٌ', 'গাছ', 'tree'], ['شَمْسٌ', 'সূর্য', 'sun'], ['نَهْرٌ', 'নদী', 'river'], ['طَائِرَةٌ', 'বিমান', 'aeroplane']],
+        s: [['ذٰلِكَ نَجْمٌ.', 'ওটা একটা তারা।', 'That is a star.'], ['ذٰلِكَ قَمَرٌ.', 'ওটা চাঁদ।', 'That is the moon.'], ['تِلْكَ شَجَرَةٌ.', 'ওটা একটা গাছ।', 'That is a tree.'], ['تِلْكَ شَمْسٌ.', 'ওটা সূর্য।', 'That is the sun.'], ['هٰذَا قَلَمٌ وَذٰلِكَ كِتَابٌ.', 'এটা কলম আর ওটা বই।', 'This is a pen and that is a book.'], ['أَذٰلِكَ جَبَلٌ؟', 'ওটা কি পাহাড়?', 'Is that a mountain?'], ['تِلْكَ طَائِرَةٌ.', 'ওটা একটা বিমান।', 'That is an aeroplane.']],
+        h: [['أَتِلْكَ شَجَرَةٌ؟', 'ওটা কি গাছ?', 'Is that a tree?'], ['نَعَمْ، تِلْكَ شَجَرَةٌ.', 'হ্যাঁ, ওটা গাছ।', 'Yes, that is a tree.'], ['وَمَا ذٰلِكَ؟', 'আর ওটা কী?', 'And what is that?'], ['ذٰلِكَ نَهْرٌ.', 'ওটা নদী।', 'That is a river.']] },
+      { t: t('مَنْ — কে? (মানুষ)', 'مَنْ — who?'), n: t('জিনিসের জন্য “মা” (কী), মানুষের জন্য “মান” (কে)। শিক্ষক, ইমাম, ডাক্তার — চারপাশের মানুষদের আরবিতে পরিচয় দাও।', 'مَا for things, مَنْ for people.'),
+        w: [['طَالِبٌ', 'ছাত্র', 'student'], ['مُدَرِّسٌ', 'শিক্ষক', 'teacher'], ['إِمَامٌ', 'ইমাম', 'imam'], ['طَبِيبٌ', 'ডাক্তার', 'doctor'], ['تَاجِرٌ', 'ব্যবসায়ী', 'trader'], ['وَلَدٌ', 'ছেলে', 'boy'], ['بِنْتٌ', 'মেয়ে', 'girl'], ['فَلَّاحٌ', 'কৃষক', 'farmer']],
+        s: [['مَنْ هٰذَا؟', 'ইনি কে?', 'Who is this?'], ['هٰذَا طَالِبٌ.', 'এ একজন ছাত্র।', 'This is a student.'], ['مَنْ هٰذِهِ؟', 'এ কে (মেয়ে)?', 'Who is she?'], ['هٰذِهِ بِنْتٌ.', 'এ একটা মেয়ে।', 'This is a girl.'], ['هٰذَا مُدَرِّسٌ وَذٰلِكَ إِمَامٌ.', 'ইনি শিক্ষক আর উনি ইমাম।', 'This is a teacher and that is an imam.'], ['أَهٰذَا طَبِيبٌ؟', 'ইনি কি ডাক্তার?', 'Is this a doctor?'], ['لَا، هٰذَا تَاجِرٌ.', 'না, ইনি ব্যবসায়ী।', 'No, he is a trader.'], ['ذٰلِكَ فَلَّاحٌ.', 'উনি একজন কৃষক।', 'That is a farmer.']],
+        h: [['مَنْ ذٰلِكَ؟', 'উনি কে?', 'Who is that?'], ['ذٰلِكَ مُدَرِّسٌ.', 'উনি শিক্ষক।', 'That is a teacher.'], ['وَمَنْ هٰذَا؟', 'আর ইনি কে?', 'And who is this?'], ['هٰذَا طَالِبٌ.', 'এ ছাত্র।', 'This is a student.']] },
+      { t: t('الْ — নির্দিষ্ট করা ও বিশেষণ', 'al- and adjectives'), n: t('“কিতাবুন” মানে একটা বই, “আল-কিতাবু” মানে বইটা। “আল” বসলে শেষের তানবিন চলে যায়। এখন বলতে পারবে “বইটা নতুন”। সূর্য হরফের আগে “আল”-এর ল পড়া হয় না: আশ-শামসু।', 'كِتَابٌ = a book, اَلْكِتَابُ = the book. With al- the tanwīn drops.'),
+        w: [['جَدِيدٌ', 'নতুন', 'new'], ['قَدِيمٌ', 'পুরনো', 'old'], ['كَبِيرٌ', 'বড়', 'big'], ['صَغِيرٌ', 'ছোট', 'small'], ['جَمِيلٌ', 'সুন্দর', 'beautiful'], ['نَظِيفٌ', 'পরিষ্কার', 'clean'], ['وَاسِعٌ', 'প্রশস্ত', 'spacious']],
+        s: [['الْبَيْتُ كَبِيرٌ.', 'ঘরটা বড়।', 'The house is big.'], ['الْقَلَمُ جَدِيدٌ.', 'কলমটা নতুন।', 'The pen is new.'], ['الْكِتَابُ قَدِيمٌ.', 'বইটা পুরনো।', 'The book is old.'], ['الْمَسْجِدُ نَظِيفٌ.', 'মসজিদটা পরিষ্কার।', 'The mosque is clean.'], ['السَّيَّارَةُ جَمِيلَةٌ.', 'গাড়িটা সুন্দর।', 'The car is beautiful.'], ['الْمَدْرَسَةُ وَاسِعَةٌ.', 'মাদরাসাটা প্রশস্ত।', 'The school is spacious.'], ['هٰذَا الْبَيْتُ صَغِيرٌ.', 'এই ঘরটা ছোট।', 'This house is small.']],
+        h: [['أَالْقَلَمُ جَدِيدٌ؟', 'কলমটা কি নতুন?', 'Is the pen new?'], ['نَعَمْ، الْقَلَمُ جَدِيدٌ.', 'হ্যাঁ, কলমটা নতুন।', 'Yes, the pen is new.'], ['وَالْكِتَابُ؟', 'আর বইটা?', 'And the book?'], ['الْكِتَابُ قَدِيمٌ.', 'বইটা পুরনো।', 'The book is old.']] },
+      { t: t('أَيْنَ — কোথায়? (فِي، عَلَى، تَحْتَ)', 'أَيْنَ — where?'), n: t('জিনিস কোথায় আছে বলতে শেখো। “ফী” = ভেতরে, “আলা” = ওপরে, “তাহতা” = নিচে। এদের পরের শব্দের শেষে যের হয়: ফিল বাইতি।', 'فِي in, عَلَى on, تَحْتَ under — the next word takes kasra.'),
+        w: [['غُرْفَةٌ', 'কামরা', 'room'], ['سَرِيرٌ', 'খাট', 'bed'], ['قِطٌّ', 'বিড়াল', 'cat'], ['فَصْلٌ', 'ক্লাসরুম', 'classroom'], ['فِي', 'ভেতরে / -এ', 'in'], ['عَلَى', 'ওপরে', 'on'], ['تَحْتَ', 'নিচে', 'under'], ['هُنَا', 'এখানে', 'here'], ['هُنَاكَ', 'ওখানে', 'there']],
+        s: [['أَيْنَ الْكِتَابُ؟', 'বইটা কোথায়?', 'Where is the book?'], ['الْكِتَابُ عَلَى الْمَكْتَبِ.', 'বইটা টেবিলের ওপরে।', 'The book is on the desk.'], ['أَيْنَ الْقَلَمُ؟', 'কলমটা কোথায়?', 'Where is the pen?'], ['الْقَلَمُ فِي الْحَقِيبَةِ.', 'কলমটা ব্যাগের ভেতরে।', 'The pen is in the bag.'], ['الْقِطُّ تَحْتَ السَّرِيرِ.', 'বিড়ালটা খাটের নিচে।', 'The cat is under the bed.'], ['أَيْنَ الْمُدَرِّسُ؟', 'শিক্ষক কোথায়?', 'Where is the teacher?'], ['الْمُدَرِّسُ فِي الْفَصْلِ.', 'শিক্ষক ক্লাসরুমে।', 'The teacher is in the classroom.'], ['السَّاعَةُ هُنَا وَالْحَقِيبَةُ هُنَاكَ.', 'ঘড়িটা এখানে আর ব্যাগটা ওখানে।', 'The watch is here and the bag is there.']],
+        h: [['أَيْنَ الْقِطُّ؟', 'বিড়ালটা কোথায়?', 'Where is the cat?'], ['الْقِطُّ فِي الْغُرْفَةِ.', 'বিড়ালটা কামরায়।', 'The cat is in the room.'], ['أَعَلَى السَّرِيرِ؟', 'খাটের ওপরে?', 'On the bed?'], ['لَا، تَحْتَ السَّرِيرِ.', 'না, খাটের নিচে।', 'No, under the bed.']] },
+      { t: t('কার? — ইযাফা', 'Whose? — iḍāfa'), n: t('“ছাত্রের বই” আরবিতে “কিতাবুত তালিবি” — আগে বই, পরে ছাত্র। প্রথম শব্দে “আল” বা তানবিন থাকে না, দ্বিতীয় শব্দের শেষে যের হয়।', '“The student’s book” = كِتَابُ الطَّالِبِ: no al- or tanwīn on the first word; kasra on the second.'),
+        w: [['اِسْمٌ', 'নাম', 'name'], ['مِفْتَاحٌ', 'চাবি', 'key'], ['دَفْتَرٌ', 'খাতা', 'notebook'], ['صَدِيقٌ', 'বন্ধু', 'friend'], ['مِنْدِيلٌ', 'রুমাল', 'handkerchief']],
+        s: [['هٰذَا كِتَابُ الطَّالِبِ.', 'এটা ছাত্রের বই।', 'This is the student’s book.'], ['هٰذِهِ سَيَّارَةُ الطَّبِيبِ.', 'এটা ডাক্তারের গাড়ি।', 'This is the doctor’s car.'], ['هٰذَا بَابُ الْمَسْجِدِ.', 'এটা মসজিদের দরজা।', 'This is the mosque’s door.'], ['كِتَابُ مَنْ هٰذَا؟', 'এটা কার বই?', 'Whose book is this?'], ['هٰذَا كِتَابُ حَامِدٍ.', 'এটা হামিদের বই।', 'This is Hamid’s book.'], ['اِسْمُ الْوَلَدِ حَامِدٌ.', 'ছেলেটার নাম হামিদ।', 'The boy’s name is Hamid.'], ['أَيْنَ مِفْتَاحُ السَّيَّارَةِ؟', 'গাড়ির চাবি কোথায়?', 'Where is the car key?']],
+        h: [['دَفْتَرُ مَنْ هٰذَا؟', 'এটা কার খাতা?', 'Whose notebook is this?'], ['هٰذَا دَفْتَرُ صَدِيقِي.', 'এটা আমার বন্ধুর খাতা।', 'It is my friend’s notebook.'], ['مَا اسْمُ صَدِيقِكَ؟', 'তোমার বন্ধুর নাম কী?', 'What is your friend’s name?'], ['اِسْمُهُ خَالِدٌ.', 'ওর নাম খালিদ।', 'His name is Khalid.']] },
+      { t: t('আমি, তুমি, সে — আর “আমার”', 'I, you, he — and “my”'), n: t('নিজের পরিচয় দাও! শব্দের শেষে ـي যোগ করলে “আমার”, ـكَ “তোমার (ছেলে)”, ـكِ “তোমার (মেয়ে)”, ـهُ “তার (ছেলে)”, ـهَا “তার (মেয়ে)”।', 'Introduce yourself! Endings: ـي my, ـكَ your (m), ـكِ your (f), ـهُ his, ـهَا her.'),
+        w: [['أَنَا', 'আমি', 'I'], ['أَنْتَ', 'তুমি (ছেলে)', 'you (m)'], ['أَنْتِ', 'তুমি (মেয়ে)', 'you (f)'], ['هُوَ', 'সে (ছেলে)', 'he'], ['هِيَ', 'সে (মেয়ে)', 'she'], ['أَبٌ', 'বাবা', 'father'], ['أُمٌّ', 'মা', 'mother'], ['أَخٌ', 'ভাই', 'brother']],
+        s: [['أَنَا طَالِبٌ.', 'আমি একজন ছাত্র।', 'I am a student.'], ['أَنْتَ مُدَرِّسٌ.', 'আপনি একজন শিক্ষক।', 'You are a teacher.'], ['هُوَ إِمَامٌ.', 'তিনি ইমাম।', 'He is an imam.'], ['هِيَ طَبِيبَةٌ.', 'তিনি একজন ডাক্তার (মহিলা)।', 'She is a doctor.'], ['هٰذَا كِتَابِي.', 'এটা আমার বই।', 'This is my book.'], ['أَيْنَ قَلَمُكَ؟', 'তোমার কলম কোথায়?', 'Where is your pen?'], ['قَلَمِي فِي الْحَقِيبَةِ.', 'আমার কলম ব্যাগে।', 'My pen is in the bag.'], ['مَا اسْمُكَ؟', 'তোমার নাম কী?', 'What is your name?'], ['اِسْمِي حَامِدٌ.', 'আমার নাম হামিদ।', 'My name is Hamid.']],
+        h: [['السَّلَامُ عَلَيْكُمْ، مَا اسْمُكَ؟', 'আসসালামু আলাইকুম, তোমার নাম কী?', 'Peace be upon you, what is your name?'], ['وَعَلَيْكُمُ السَّلَامُ، اِسْمِي حَامِدٌ.', 'ওয়া আলাইকুমুস সালাম, আমার নাম হামিদ।', 'And upon you peace, my name is Hamid.'], ['مَنْ هٰذَا؟', 'ইনি কে?', 'Who is this?'], ['هٰذَا أَخِي.', 'এ আমার ভাই।', 'This is my brother.']] },
+      { t: t('কী করল? — অতীত কাল', 'What did he do? — past tense'), n: t('এবার কাজের কথা! “যাহাবা” = সে গেল। নিজের জন্য শেষে ـْتُ: “যাহাবতু” = আমি গেলাম। আজ কী কী করেছ, আরবিতে বলার চেষ্টা করো।', 'ذَهَبَ = he went; ذَهَبْتُ = I went. Try telling what you did today.'),
+        w: [['ذَهَبَ', 'সে গেল', 'he went'], ['خَرَجَ', 'সে বের হলো', 'he went out'], ['دَخَلَ', 'সে ঢুকল', 'he entered'], ['جَلَسَ', 'সে বসল', 'he sat'], ['رَجَعَ', 'সে ফিরল', 'he returned'], ['كَتَبَ', 'সে লিখল', 'he wrote'], ['سُوقٌ', 'বাজার', 'market'], ['إِلَى', 'দিকে / -তে', 'to'], ['مِنْ', 'থেকে', 'from']],
+        s: [['ذَهَبَ حَامِدٌ إِلَى الْمَدْرَسَةِ.', 'হামিদ মাদরাসায় গেল।', 'Hamid went to school.'], ['دَخَلَ الْمُدَرِّسُ الْفَصْلَ.', 'শিক্ষক ক্লাসে ঢুকলেন।', 'The teacher entered the class.'], ['جَلَسَ الطَّالِبُ عَلَى الْكُرْسِيِّ.', 'ছাত্রটি চেয়ারে বসল।', 'The student sat on the chair.'], ['خَرَجَ الْإِمَامُ مِنَ الْمَسْجِدِ.', 'ইমাম মসজিদ থেকে বের হলেন।', 'The imam came out of the mosque.'], ['رَجَعَ أَخِي مِنَ السُّوقِ.', 'আমার ভাই বাজার থেকে ফিরল।', 'My brother came back from the market.'], ['ذَهَبْتُ إِلَى الْمَسْجِدِ.', 'আমি মসজিদে গেলাম।', 'I went to the mosque.'], ['أَيْنَ ذَهَبْتَ؟', 'তুমি কোথায় গিয়েছিলে?', 'Where did you go?'], ['ذَهَبْتُ إِلَى السُّوقِ.', 'আমি বাজারে গিয়েছিলাম।', 'I went to the market.']],
+        h: [['مِنْ أَيْنَ رَجَعْتَ؟', 'কোথা থেকে ফিরলে?', 'Where did you come back from?'], ['رَجَعْتُ مِنَ الْمَدْرَسَةِ.', 'মাদরাসা থেকে ফিরলাম।', 'From school.'], ['مَاذَا كَتَبْتَ الْيَوْمَ؟', 'আজ কী লিখেছ?', 'What did you write today?'], ['كَتَبْتُ الدَّرْسَ.', 'পাঠ লিখেছি।', 'I wrote the lesson.']] },
+      { t: t('কী করে? — বর্তমান কাল', 'What does he do? — present'), n: t('রোজকার কাজ বলতে বর্তমান কাল: “ইয়াযহাবু” = সে যায়, “আযহাবু” = আমি যাই। শুরুর অক্ষর দেখেই বোঝা যায় কে করছে।', 'يَذْهَبُ he goes, أَذْهَبُ I go — the first letter shows who.'),
+        w: [['يَذْهَبُ', 'সে যায়', 'he goes'], ['يَقْرَأُ', 'সে পড়ে', 'he reads'], ['يَكْتُبُ', 'সে লেখে', 'he writes'], ['يَأْكُلُ', 'সে খায়', 'he eats'], ['يَشْرَبُ', 'সে পান করে', 'he drinks'], ['يَنَامُ', 'সে ঘুমায়', 'he sleeps'], ['كُلَّ يَوْمٍ', 'প্রতিদিন', 'every day'], ['مَاذَا', 'কী', 'what']],
+        s: [['يَذْهَبُ الطَّالِبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ.', 'ছাত্রটি প্রতিদিন মাদরাসায় যায়।', 'The student goes to school every day.'], ['أَنَا أَقْرَأُ الْقُرْآنَ.', 'আমি কুরআন পড়ি।', 'I read the Qur’an.'], ['هِيَ تَكْتُبُ الدَّرْسَ.', 'সে পাঠ লেখে।', 'She writes the lesson.'], ['نَحْنُ نَأْكُلُ الْخُبْزَ.', 'আমরা রুটি খাই।', 'We eat bread.'], ['مَاذَا تَشْرَبُ؟', 'তুমি কী পান করো?', 'What do you drink?'], ['أَشْرَبُ الْمَاءَ.', 'আমি পানি পান করি।', 'I drink water.'], ['مَتَى تَنَامُ؟', 'তুমি কখন ঘুমাও?', 'When do you sleep?'], ['أَنَامُ بَعْدَ صَلَاةِ الْعِشَاءِ.', 'ইশার নামাজের পরে ঘুমাই।', 'I sleep after the Isha prayer.']],
+        h: [['مَاذَا تَفْعَلُ الْآنَ؟', 'এখন কী করছ?', 'What are you doing now?'], ['أَقْرَأُ كِتَابًا.', 'একটা বই পড়ছি।', 'I am reading a book.'], ['وَمَاذَا يَفْعَلُ أَخُوكَ؟', 'আর তোমার ভাই কী করছে?', 'And what is your brother doing?'], ['هُوَ يَكْتُبُ الدَّرْسَ.', 'সে পাঠ লিখছে।', 'He is writing the lesson.']] },
+      { t: t('কত? — দিন, বয়স ও সংখ্যা', 'How many? — days, age, numbers'), n: t('“কাম” (كَمْ) দিয়ে সংখ্যা জিজ্ঞেস করো। ৩ থেকে ১০ পর্যন্ত সংখ্যার লিঙ্গ জিনিসের উল্টো হয় — এটা ধীরে ধীরে অভ্যাসে আসবে।', 'Ask numbers with كَمْ. Numbers 3–10 take the opposite gender.'),
+        w: [['عُمْرٌ', 'বয়স', 'age'], ['سَنَةٌ', 'বছর', 'year'], ['أُسْبُوعٌ', 'সপ্তাহ', 'week'], ['يَوْمٌ', 'দিন', 'day'], ['عِنْدِي', 'আমার কাছে আছে', 'I have'], ['كَمْ', 'কত', 'how many']],
+        s: [['كَمْ عُمْرُكَ؟', 'তোমার বয়স কত?', 'How old are you?'], ['عُمْرِي عَشْرُ سَنَوَاتٍ.', 'আমার বয়স দশ বছর।', 'I am ten years old.'], ['كَمْ كِتَابًا عِنْدَكَ؟', 'তোমার কাছে কয়টা বই?', 'How many books do you have?'], ['عِنْدِي ثَلَاثَةُ كُتُبٍ.', 'আমার কাছে তিনটা বই।', 'I have three books.'], ['فِي الْأُسْبُوعِ سَبْعَةُ أَيَّامٍ.', 'সপ্তাহে সাত দিন।', 'A week has seven days.'], ['الْيَوْمُ يَوْمُ الْجُمُعَةِ.', 'আজ শুক্রবার।', 'Today is Friday.'], ['غَدًا يَوْمُ السَّبْتِ.', 'আগামীকাল শনিবার।', 'Tomorrow is Saturday.']],
+        h: [['كَمْ أَخًا لَكَ؟', 'তোমার কয় ভাই?', 'How many brothers do you have?'], ['لِي أَخَوَانِ.', 'আমার দুই ভাই।', 'I have two brothers.'], ['وَكَمْ عُمْرُكَ؟', 'আর তোমার বয়স কত?', 'And how old are you?'], ['عُمْرِي اثْنَتَا عَشْرَةَ سَنَةً.', 'আমার বয়স বারো বছর।', 'I am twelve.']] },
+      { t: t('আদেশ ও আদব — ক্লাসের ভাষা', 'Commands & manners — class talk'), n: t('ক্লাসে উস্তাদ যেসব কথা বলেন, সেগুলো আরবিতে শিখে নাও। ভদ্রভাবে চাইতে বলো “মিন ফাদলিকা” (দয়া করে), আর শেষে “শুকরান”।', 'Learn what the teacher says in class. Add مِنْ فَضْلِكَ (please) and شُكْرًا.'),
+        w: [['اِجْلِسْ', 'বসো', 'sit'], ['قُمْ', 'দাঁড়াও', 'stand up'], ['اِقْرَأْ', 'পড়ো', 'read'], ['اُكْتُبْ', 'লেখো', 'write'], ['اِسْمَعْ', 'শোনো', 'listen'], ['اُنْظُرْ', 'দেখো', 'look'], ['سَبُّورَةٌ', 'বোর্ড', 'board'], ['أُسْتَاذٌ', 'উস্তাদ/শিক্ষক', 'teacher']],
+        s: [['اِجْلِسْ يَا حَامِدُ.', 'বসো, হামিদ।', 'Sit down, Hamid.'], ['قُمْ يَا خَالِدُ.', 'দাঁড়াও, খালিদ।', 'Stand up, Khalid.'], ['اِقْرَإِ الدَّرْسَ.', 'পাঠটা পড়ো।', 'Read the lesson.'], ['اُكْتُبِ اسْمَكَ.', 'তোমার নাম লেখো।', 'Write your name.'], ['اُنْظُرْ إِلَى السَّبُّورَةِ.', 'বোর্ডের দিকে তাকাও।', 'Look at the board.'], ['لَا تَتَكَلَّمْ فِي الْفَصْلِ.', 'ক্লাসে কথা বলো না।', 'Don’t talk in class.'], ['أَعِدْ مِنْ فَضْلِكَ.', 'দয়া করে আবার বলুন।', 'Please repeat.'], ['شُكْرًا يَا أُسْتَاذُ.', 'ধন্যবাদ, উস্তাদ।', 'Thank you, teacher.']],
+        h: [['هَلْ فَهِمْتَ الدَّرْسَ؟', 'পাঠ বুঝেছ?', 'Did you understand the lesson?'], ['لَمْ أَفْهَمْ، أَعِدْ مِنْ فَضْلِكَ.', 'বুঝিনি, দয়া করে আবার বলুন।', 'I didn’t understand, please repeat.'], ['اِسْمَعْ جَيِّدًا.', 'ভালো করে শোনো।', 'Listen carefully.'], ['فَهِمْتُ الْآنَ، شُكْرًا.', 'এখন বুঝেছি, ধন্যবাদ।', 'Now I understand, thanks.']] }
+    ];
+
+    // ====== গল্প ও দৈনন্দিন জীবন ======
+    const STORY = [
+      [t('📖 আমার দিন', '📖 My day'), [['أَسْتَيْقِظُ مِنَ النَّوْمِ مُبَكِّرًا.', 'আমি ভোরে ঘুম থেকে উঠি।', 'I wake up early.'], ['أَتَوَضَّأُ وَأُصَلِّي الْفَجْرَ.', 'অজু করে ফজরের নামাজ পড়ি।', 'I make wudu and pray Fajr.'], ['ثُمَّ أَقْرَأُ الْقُرْآنَ.', 'তারপর কুরআন পড়ি।', 'Then I read the Qur’an.'], ['أَغْسِلُ وَجْهِي وَأُنَظِّفُ أَسْنَانِي.', 'মুখ ধুই আর দাঁত পরিষ্কার করি।', 'I wash my face and clean my teeth.'], ['أَتَنَاوَلُ الْفُطُورَ مَعَ أُسْرَتِي.', 'পরিবারের সাথে নাস্তা করি।', 'I have breakfast with my family.'], ['أَذْهَبُ إِلَى الْمَدْرَسَةِ فِي السَّاعَةِ الثَّامِنَةِ.', 'আটটায় মাদরাসায় যাই।', 'I go to school at eight.'], ['أَرْجِعُ إِلَى الْبَيْتِ بَعْدَ الظُّهْرِ.', 'জোহরের পরে বাড়ি ফিরি।', 'I return home after Dhuhr.'], ['أَلْعَبُ مَعَ أَصْدِقَائِي فِي الْعَصْرِ.', 'আসরের সময় বন্ধুদের সাথে খেলি।', 'I play with my friends in the afternoon.'], ['أُرَاجِعُ دُرُوسِي فِي اللَّيْلِ ثُمَّ أَنَامُ.', 'রাতে পড়া ঝালাই করি, তারপর ঘুমাই।', 'At night I revise my lessons, then sleep.']]],
+      [t('📖 সৎ ছেলে হামিদ', '📖 Honest Hamid'), [['كَانَ حَامِدٌ يَمْشِي إِلَى الْمَدْرَسَةِ.', 'হামিদ হেঁটে মাদরাসায় যাচ্ছিল।', 'Hamid was walking to school.'], ['وَجَدَ حَقِيبَةً صَغِيرَةً فِي الطَّرِيقِ.', 'পথে সে একটা ছোট ব্যাগ পেল।', 'He found a small bag on the road.'], ['فَتَحَ الْحَقِيبَةَ، فَوَجَدَ فِيهَا نُقُودًا.', 'ব্যাগ খুলে ভেতরে টাকা পেল।', 'He opened it and found money inside.'], ['قَالَ حَامِدٌ: هٰذِهِ لَيْسَتْ لِي.', 'হামিদ বলল: এটা আমার নয়।', 'Hamid said: this is not mine.'], ['ذَهَبَ إِلَى الْمُدَرِّسِ وَأَعْطَاهُ الْحَقِيبَةَ.', 'সে শিক্ষকের কাছে গিয়ে ব্যাগটা দিল।', 'He went to the teacher and gave him the bag.'], ['فَرِحَ صَاحِبُ الْحَقِيبَةِ وَشَكَرَ حَامِدًا.', 'ব্যাগের মালিক খুশি হয়ে হামিদকে ধন্যবাদ দিলেন।', 'The owner was happy and thanked Hamid.'], ['قَالَ الْمُدَرِّسُ: الصِّدْقُ يَهْدِي إِلَى الْخَيْرِ.', 'শিক্ষক বললেন: সত্য কল্যাণের পথ দেখায়।', 'The teacher said: truthfulness leads to goodness.']]],
+      [t('📖 পিঁপড়া আর কবুতর', '📖 The ant and the dove'), [['كَانَتْ نَمْلَةٌ تَشْرَبُ مِنَ النَّهْرِ.', 'একটা পিঁপড়া নদী থেকে পানি খাচ্ছিল।', 'An ant was drinking from the river.'], ['فَسَقَطَتْ فِي الْمَاءِ.', 'হঠাৎ সে পানিতে পড়ে গেল।', 'Suddenly it fell into the water.'], ['رَأَتْهَا حَمَامَةٌ عَلَى الشَّجَرَةِ.', 'গাছের ওপর থেকে একটা কবুতর তাকে দেখল।', 'A dove in the tree saw it.'], ['أَلْقَتِ الْحَمَامَةُ وَرَقَةً فِي الْمَاءِ.', 'কবুতর পানিতে একটা পাতা ফেলে দিল।', 'The dove dropped a leaf into the water.'], ['صَعِدَتِ النَّمْلَةُ عَلَى الْوَرَقَةِ وَنَجَتْ.', 'পিঁপড়া পাতায় উঠে বেঁচে গেল।', 'The ant climbed on the leaf and was saved.'], ['بَعْدَ أَيَّامٍ جَاءَ صَيَّادٌ لِيَصِيدَ الْحَمَامَةَ.', 'কয়েক দিন পর এক শিকারি কবুতর শিকার করতে এল।', 'Days later a hunter came to catch the dove.'], ['فَعَضَّتِ النَّمْلَةُ رِجْلَ الصَّيَّادِ، فَطَارَتِ الْحَمَامَةُ.', 'পিঁপড়া শিকারির পায়ে কামড় দিল, কবুতর উড়ে গেল।', 'The ant bit the hunter’s foot, and the dove flew away.'], ['الْمَعْرُوفُ لَا يَضِيعُ.', 'উপকার কখনো বৃথা যায় না।', 'A kindness is never wasted.']]],
+      [t('📖 বাবার সাথে বাজারে', '📖 At the market with Dad'), [['ذَهَبْتُ مَعَ أَبِي إِلَى السُّوقِ.', 'আমি বাবার সাথে বাজারে গেলাম।', 'I went to the market with my father.'], ['اِشْتَرَى أَبِي أَرُزًّا وَسَمَكًا وَخُضْرَوَاتٍ.', 'বাবা চাল, মাছ আর সবজি কিনলেন।', 'Dad bought rice, fish and vegetables.'], ['سَأَلَ أَبِي الْبَائِعَ: بِكَمْ هٰذَا السَّمَكُ؟', 'বাবা বিক্রেতাকে জিজ্ঞেস করলেন: এই মাছের দাম কত?', 'Dad asked the seller: how much is this fish?'], ['قَالَ الْبَائِعُ: بِثَلَاثِمِائَةِ تَاكَا.', 'বিক্রেতা বলল: তিনশো টাকা।', 'The seller said: three hundred taka.'], ['دَفَعَ أَبِي الثَّمَنَ وَرَجَعْنَا إِلَى الْبَيْتِ.', 'বাবা দাম দিলেন আর আমরা বাড়ি ফিরলাম।', 'Dad paid and we went home.'], ['طَبَخَتْ أُمِّي السَّمَكَ، وَأَكَلْنَا جَمِيعًا.', 'মা মাছ রান্না করলেন, আমরা সবাই খেলাম।', 'Mum cooked the fish and we all ate.'], ['قُلْنَا: الْحَمْدُ لِلَّهِ.', 'আমরা বললাম: আলহামদুলিল্লাহ।', 'We said: praise be to God.']]],
+      [t('🍽️ খাওয়ার সময়', '🍽️ At mealtime'), [['أَنَا جَائِعٌ.', 'আমার ক্ষুধা লেগেছে।', 'I am hungry.'], ['أُرِيدُ أَنْ آكُلَ.', 'আমি খেতে চাই।', 'I want to eat.'], ['بِسْمِ اللَّهِ.', 'বিসমিল্লাহ (আল্লাহর নামে শুরু)।', 'In the name of God.'], ['أَعْطِنِي الْمَاءَ مِنْ فَضْلِكَ.', 'দয়া করে আমাকে পানি দাও।', 'Please give me water.'], ['الطَّعَامُ لَذِيذٌ.', 'খাবারটা সুস্বাদু।', 'The food is delicious.'], ['شَبِعْتُ، الْحَمْدُ لِلَّهِ.', 'পেট ভরেছে, আলহামদুলিল্লাহ।', 'I am full, praise be to God.']]],
+      [t('🏠 ঘরে', '🏠 At home'), [['أَيْنَ أُمِّي؟', 'আমার মা কোথায়?', 'Where is my mother?'], ['هِيَ فِي الْمَطْبَخِ.', 'তিনি রান্নাঘরে।', 'She is in the kitchen.'], ['اِفْتَحِ الْبَابَ مِنْ فَضْلِكَ.', 'দয়া করে দরজাটা খোলো।', 'Please open the door.'], ['أَغْلِقِ النَّافِذَةَ.', 'জানালাটা বন্ধ করো।', 'Close the window.'], ['أَنَا مُتْعَبٌ، أُرِيدُ أَنْ أَنَامَ.', 'আমি ক্লান্ত, ঘুমাতে চাই।', 'I am tired, I want to sleep.'], ['تُصْبِحُ عَلَى خَيْرٍ.', 'শুভ রাত্রি।', 'Good night.']]],
+      [t('🏫 মাদরাসায়/স্কুলে', '🏫 At school'), [['هَلْ فَهِمْتَ الدَّرْسَ؟', 'পাঠ বুঝেছ?', 'Did you understand the lesson?'], ['نَعَمْ، فَهِمْتُ.', 'হ্যাঁ, বুঝেছি।', 'Yes, I understood.'], ['أَيْنَ وَاجِبُكَ؟', 'তোমার বাড়ির কাজ কোথায়?', 'Where is your homework?'], ['نَسِيتُ دَفْتَرِي فِي الْبَيْتِ.', 'খাতা বাড়িতে ভুলে রেখে এসেছি।', 'I forgot my notebook at home.'], ['هَلْ عِنْدَكَ قَلَمٌ؟', 'তোমার কাছে কি কলম আছে?', 'Do you have a pen?'], ['تَفَضَّلْ.', 'এই নাও।', 'Here you are.']]],
+      [t('🤒 অসুস্থ হলে', '🤒 When ill'), [['أَنَا مَرِيضٌ.', 'আমি অসুস্থ।', 'I am ill.'], ['عِنْدِي صُدَاعٌ.', 'আমার মাথাব্যথা।', 'I have a headache.'], ['أَيْنَ الطَّبِيبُ؟', 'ডাক্তার কোথায়?', 'Where is the doctor?'], ['خُذِ الدَّوَاءَ بَعْدَ الْأَكْلِ.', 'খাওয়ার পরে ওষুধ খাও।', 'Take the medicine after eating.'], ['شَفَاكَ اللَّهُ.', 'আল্লাহ তোমাকে সুস্থ করুন।', 'May God heal you.']]],
+      [t('✈️ ভ্রমণ ও কাজ', '✈️ Travel & work'), [['أَيْنَ الْمَطَارُ؟', 'বিমানবন্দর কোথায়?', 'Where is the airport?'], ['أُرِيدُ تَذْكِرَةً إِلَى جِدَّةَ.', 'আমি জেদ্দার একটা টিকিট চাই।', 'I want a ticket to Jeddah.'], ['كَمِ السَّاعَةُ الْآنَ؟', 'এখন কয়টা বাজে?', 'What time is it now?'], ['السَّاعَةُ الْعَاشِرَةُ.', 'দশটা বাজে।', 'It is ten o’clock.'], ['أَنَا أَعْمَلُ فِي شَرِكَةٍ.', 'আমি একটা কোম্পানিতে কাজ করি।', 'I work in a company.'], ['مَتَى يَبْدَأُ الْعَمَلُ؟', 'কাজ কখন শুরু হয়?', 'When does work start?'], ['يَبْدَأُ الْعَمَلُ فِي السَّاعَةِ السَّابِعَةِ.', 'কাজ সাতটায় শুরু হয়।', 'Work starts at seven.']]]
+    ];
+    const ln = l => `<div class="box arLine">${sp(l[0])}${trn('', l[0])}<div class="arMean">${LAT ? l[2] : l[1]}</div></div>`;
+    function playAll(area, ls) { let i = 0; const nx = () => { if (!area.isConnected || i >= ls.length) { area.querySelectorAll('.arLine').forEach(el => el.classList.remove('arOn')); gain(1); return; } area.querySelectorAll('.arLine').forEach((el, k) => el.classList.toggle('arOn', k === i)); say(ls[i][0], () => U.after(nx, 400)); i++; }; nx(); }
+
+    function ldars() {
+      let di = Math.min(st.get('ar_dars', 0), DARS.length - 1), sub = 'learn'; const done = st.get('ar_darsDone', {}); const area = U.el('div'), sel = U.el('div', { class: 'chips' });
+      body.append(U.el('div', { class: 'box hint' }, t('এই অংশ বাংলাদেশের মাদানী নেসাবের মূলনীতিতে সাজানো: নিয়ম মুখস্থ না করে আগে ছোট ছোট বাক্য শুনে-বলে-পড়ে ভাষায় অভ্যস্ত হওয়া, তারপর অনুশীলন (তামরীন)। প্রতিটা দরস: উস্তাদের কথা → নতুন শব্দ → বাক্য → হিওয়ার (কথোপকথন) → তামরীন। সব লেখা খেলাঘরের নিজস্ব; বইয়ের লেখা কপি করা হয়নি — পুরো কোর্সের জন্য মাওলানা আবু তাহের মেছবাহর “এসো আরবী শিখি” পড়ো আর উস্তাদের কাছে উচ্চারণ শুনে নাও।', 'Arranged on the principles of Bangladesh’s Madani Nisab: get used to the language through short sentences first, grammar later, then exercises. All text is Khelaghor’s own; for the full course read “Esho Arabi Shikhi” and learn pronunciation from a teacher.')), sel, area);
+      const drawSel = () => { sel.innerHTML = DARS.map((d, i) => `<button class="btn ${i === di ? 'pri' : ''}" data-d="${i}">${t('দরস', 'Lesson')} ${U.bn(i + 1)}${done[i] ? ' ✅' : ''}</button>`).join(''); };
+      sel.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; di = +b.dataset.d; st.set('ar_dars', di); sub = 'learn'; Snd.play('click'); drawSel(); draw(); };
+      function draw() {
+        const D = DARS[di]; area.innerHTML = `<h3 style="margin:8px 0">${t('দরস', 'Lesson')} ${U.bn(di + 1)}: ${D.t}</h3>`; const tb = U.el('div', { class: 'row' }); area.append(tb); const c = U.el('div'); area.append(c);
+        tb.append(U.seg([['learn', t('📘 শেখো', '📘 Learn')], ['hiwar', t('💬 হিওয়ার', '💬 Dialogue')], ['tamrin', t('✍️ তামরীন', '✍️ Exercises')]], sub, v => { sub = v; draw(); }));
+        if (sub === 'learn') {
+          c.innerHTML = `<div class="box" style="border-left:5px solid #0ca678"><b>👳 ${t('উস্তাদের কথা', 'Teacher’s note')}</b><p>${D.n}</p></div><h4>${t('নতুন শব্দ', 'New words')}</h4><div class="arCards">${D.w.map(w => `<div class="box"><div class="arRow">${sp(w[0])}${trn('', w[0])}<span class="arMean">${LAT ? w[2] : w[1]}</span></div></div>`).join('')}</div><h4>${t('বাক্য', 'Sentences')} <button class="btn" id="arPA">▶ ${t('সব শোনো', 'Play all')}</button></h4><div class="arDlg">${D.s.map(ln).join('')}</div><p class="hint">${t('নিয়ম: প্রথমে শোনো, তারপর জোরে জোরে তিনবার বলো, শেষে অর্থ ঢেকে নিজে বলার চেষ্টা করো।', 'Method: listen, say it aloud three times, then cover the meaning and try yourself.')}</p>`;
+          c.querySelector('#arPA').onclick = () => playAll(c, D.s);
+        }
+        if (sub === 'hiwar') { c.innerHTML = `<p>${t('দুজনে মিলে পালা করে বলো — একজন প্রশ্ন, আরেকজন উত্তর। তারপর নিজেদের নাম আর জিনিস বসিয়ে নতুন কথোপকথন বানাও।', 'Take turns with a friend — then swap in your own names and things.')}</p><button class="btn pri" id="arPH">▶ ${t('পুরোটা শোনো', 'Play all')}</button><div class="arDlg">${D.h.map((l, i) => ln([l[0], (i % 2 ? '🅱 ' : '🅰 ') + l[1], (i % 2 ? 'B: ' : 'A: ') + l[2]])).join('')}</div>`; c.querySelector('#arPH').onclick = () => playAll(c, D.h); }
+        if (sub === 'tamrin') {
+          let k = 0, ok = 0; const total = 9; const Q = U.el('div'); c.append(Q);
+          const gen = () => { const r = k % 3; k++;
+            if (r === 0) { const ws = U.shuffle(D.w), x = ws[0]; return { q: t(`১) অর্থ বলো: ${sp(x[0], 1)}`, `1) Meaning: ${sp(x[0], 1)}`), opts: [x, ...ws.slice(1, 4)].map(w => LAT ? w[2] : w[1]), a: 0, say: x[0] }; }
+            if (r === 1) { const sn = U.shuffle(D.s)[0], toks = sn[0].replace(/[.؟،!]/g, ' ').split(/\s+/).filter(Boolean), cand = toks.filter(w => D.w.some(x => x[0].replace(/[ً-ْ]/g, '').length > 1 && w.replace(/[ً-ْ]/g, '').includes(x[0].replace(/[ً-ْٰ]/g, '').replace(/^ال/, '')))), hole = (cand.length ? U.shuffle(cand) : U.shuffle(toks))[0], others = U.shuffle([...new Set(D.s.flatMap(x => x[0].replace(/[.؟،!]/g, ' ').split(/\s+/)).filter(w => w && w !== hole))]).slice(0, 3);
+              return { q: t('২) শূন্যস্থান পূরণ করো:', '2) Fill the gap:') + `<div class="ar" style="font-size:30px">${sn[0].replace(hole, '<span style="border-bottom:3px dashed #0ca678;padding:0 30px"> </span>')}</div><div class="hint">${LAT ? sn[2] : sn[1]}</div>`, opts: [hole, ...others].map(w => `<span class="ar" style="font-size:24px">${w}</span>`), a: 0, why: sp(sn[0]) }; }
+            const sn = U.shuffle(D.s.filter(x => x[0].split(' ').length >= 2))[0] || D.s[0], toks = sn[0].split(' '), wrong = U.shuffle(toks.slice()).join(' ') === sn[0] ? toks.slice().reverse().join(' ') : U.shuffle(toks.slice()).join(' '), wrong2 = toks.slice(1).concat(toks[0]).join(' ');
+            return { q: t(`৩) কোন বাক্যটা ঠিক? “${sn[1]}”`, `3) Which is correct? “${sn[2]}”`), opts: [...new Set([sn[0], wrong, wrong2])].map(w => `<span class="ar" style="font-size:22px">${w}</span>`), a: 0 }; };
+          mcq(Q, () => { const g = gen(); if (k > total) { done[di] = true; st.set('ar_darsDone', done); drawSel(); } return g; });
+        }
+      }
+      drawSel(); draw();
+    }
+    function lstory() {
+      let si = 0; const area = U.el('div');
+      body.append(U.el('p', { class: 'hint' }, t('ছোট ছোট গল্প আর রোজকার কাজের বাক্য — খাওয়া, ঘর, মাদরাসা, অসুখ, ভ্রমণ, কাজ। প্রতিদিন একটা অংশ জোরে পড়ো, তারপর সারাদিন সেই বাক্যগুলো নিজের কাজে আরবিতে বলার চেষ্টা করো — এভাবেই সাবলীলতা আসে।', 'Short stories and everyday sentences. Read one aloud daily, then use those sentences in your own day — that builds fluency.')), U.el('div', { class: 'row', id: 'arSt' }), area);
+      body.querySelector('#arSt').append(U.seg(STORY.map((s, i) => [i, s[0]]), 0, v => { si = +v; draw(); }));
+      function draw() { const [, ls] = STORY[si]; area.innerHTML = `<div class="row"><button class="btn pri" id="arSA">▶ ${t('পুরোটা শোনো', 'Play all')}</button><button class="btn" id="arSQ">🧩 ${t('বুঝেছি কি না দেখি', 'Check understanding')}</button></div><div class="arDlg">${ls.map(ln).join('')}</div><div id="arSQb"></div>`;
+        area.querySelector('#arSA').onclick = () => playAll(area, ls);
+        area.querySelector('#arSQ').onclick = () => { const qb = area.querySelector('#arSQb'); mcq(qb, () => { const xs = U.shuffle(ls), x = xs[0]; return { q: sp(x[0]), opts: [x, ...xs.slice(1, 4)].map(l => LAT ? l[2] : l[1]), a: 0, say: x[0] }; }); qb.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
+      draw();
     }
 
     go(LV.some(x => x[0] === lv) ? lv : 'l1');
@@ -6694,6 +7167,63 @@ Lab.register({
       h += `<text x="260" y="215" text-anchor="middle" font-size="13" fill="var(--mute)">${t('১০০ গ্রাম পানি', '100 g water')} · ${U.bn(T)}°C</text>`;
       B.innerHTML = h;
       root.querySelector('#slI').innerHTML = `<div class="kv"><span>${t('দ্রাব্যতা', 'Solubility')}</span><b>${U.num(max, 1)} g</b><span>${t('গলেছে', 'Dissolved')}</span><b>${U.num(dis, 1)} g</b><span>${t('নিচে জমে আছে', 'Undissolved')}</span><b>${U.num(extra, 1)} g</b></div><p>${extra > 0 ? t('<b>সম্পৃক্ত দ্রবণ</b> — আর গলবে না।', '<b>Saturated</b> — no more will dissolve.') : t('<b>অসম্পৃক্ত দ্রবণ</b> — আরও গলতে পারে।', '<b>Unsaturated</b> — more can dissolve.')}</p><p class="hint">${t('উদাহরণ: ৬০°C-এ ১১০ গ্রাম KNO₃ গলিয়ে ২০°C-এ ঠান্ডা করলে ১১০ − ৩১.৬ = ৭৮.৪ গ্রাম কেলাস বেরিয়ে আসে।', 'Example: dissolve 110 g KNO₃ at 60°C, cool to 20°C → 110 − 31.6 = 78.4 g of crystals.')}</p>`;
+    }
+    draw();
+  }
+});
+
+</script>
+<script>/* tools/more/focus-english.js */
+// মনোযোগের ছক (专注训练/舒尔特方格) আর দৈনন্দিন ইংরেজি বাক্য (1000句口语) — কোড সম্পূর্ণ নিজস্ব
+Lab.register({
+  id: 'schulte', order: 1061, name: 'মনোযোগের ছক', en: 'Focus grid (Schulte table)', zh: '专注训练', cat: 'study', grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+  desc: 'এলোমেলো সংখ্যা ১ থেকে ক্রমে চাপো — চোখ আর মনোযোগের ব্যায়াম', descEn: 'Tap scattered numbers in order — an eye and focus workout',
+  icon: '<svg viewBox="0 0 64 64"><g fill="#d6336c" font-size="12" font-weight="800" text-anchor="middle"><rect x="4" y="4" width="56" height="56" rx="8" fill="#fff0f6" stroke="#d6336c" stroke-width="2"/><text x="16" y="22">7</text><text x="32" y="22">2</text><text x="48" y="22">9</text><text x="16" y="38">4</text><text x="32" y="38" fill="#2f9e44">1</text><text x="48" y="38">6</text><text x="16" y="54">3</text><text x="32" y="54">8</text><text x="48" y="54">5</text></g></svg>',
+  help: '<p><b>কী শিখবে:</b> “শুল্টে ছক” মনোযোগ আর চোখের দ্রুত খোঁজার ক্ষমতা বাড়ানোর পরিচিত ব্যায়াম।</p><ul><li>ছকের মাঝখানে চোখ রাখো, তারপর ১, ২, ৩… ক্রমে সংখ্যাগুলোয় চাপ দাও।</li><li>ভুল সংখ্যায় চাপ দিলে ঘর কাঁপবে — সময় চলতেই থাকবে।</li><li>প্রতিদিন একবার করো, নিজের সেরা সময় ভাঙার চেষ্টা করো।</li><li>কঠিন মোডে অক্ষর (অ, আ, ই…) বা উল্টো ক্রম।</li></ul>',
+  helpEn: '<p>A classic focus exercise.</p><ul><li>Keep your eyes on the centre and tap 1, 2, 3… in order.</li><li>Wrong taps shake — the clock keeps running.</li><li>Do one a day and beat your best time.</li></ul>',
+  mount(root, U) {
+    const t = U.t; let n = 5, mode = 'num', next, t0, timer, cells;
+    const BN = 'অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভম'.split('');
+    root.innerHTML = '<div class="row" id="scK"></div><div class="box" style="text-align:center;font-size:20px" id="scI"></div><div id="scG" style="display:grid;gap:6px;max-width:440px;margin:10px auto"></div>';
+    const K = root.querySelector('#scK'), G = root.querySelector('#scG'), I = root.querySelector('#scI');
+    K.append(U.seg([[3, '৩×৩'], [4, '৪×৪'], [5, '৫×৫'], [6, '৬×৬']], n, v => { n = +v; start(); }), U.seg([['num', t('সংখ্যা', 'Numbers')], ['rev', t('উল্টো ক্রম', 'Reverse')], ['bn', t('বাংলা বর্ণ', 'Bangla letters')]], mode, v => { mode = v; start(); }), U.btn(t('আবার', 'Restart'), () => start(), 'pri'));
+    const lab = k => mode === 'bn' ? BN[k] : U.bn(mode === 'rev' ? n * n - k : k + 1);
+    function start() {
+      clearInterval(timer); next = 0; t0 = 0; cells = U.shuffle([...Array(n * n)].map((_, i) => i)); G.style.gridTemplateColumns = `repeat(${n},1fr)`;
+      G.innerHTML = cells.map(k => `<button class="btn" data-k="${k}" style="aspect-ratio:1;font-size:${n > 5 ? 20 : 26}px;font-weight:800">${lab(k)}</button>`).join(''); info();
+    }
+    const best = () => U.store.get(`sch_${n}_${mode}`, 0);
+    function info() { const s = t0 ? (Date.now() - t0) / 1000 : 0; I.innerHTML = t(`খোঁজো: <b>${next < n * n ? lab(next) : '✓'}</b> · সময় ${U.num(s, 1)} সে · সেরা ${best() ? U.num(best(), 1) + ' সে' : '—'}`, `Find: <b>${next < n * n ? lab(next) : '✓'}</b> · ${s.toFixed(1)} s · best ${best() ? best().toFixed(1) + ' s' : '—'}`); }
+    G.onclick = e => { const b = e.target.closest('[data-k]'); if (!b || next >= n * n) return; if (!t0) { t0 = Date.now(); timer = setInterval(() => { if (!G.isConnected) clearInterval(timer); else info(); }, 100); }
+      if (+b.dataset.k === next) { b.style.background = '#d3f9d8'; b.style.color = '#2b8a3e'; Snd.play('pop', 1 + next / (n * n)); next++; info(); if (next === n * n) { clearInterval(timer); const s = (Date.now() - t0) / 1000; if (!best() || s < best()) { U.store.set(`sch_${n}_${mode}`, s); U.win(t(`নতুন রেকর্ড: ${U.num(s, 1)} সেকেন্ড!`, `New record: ${s.toFixed(1)} s!`)); } else U.good(t(`${U.num(s, 1)} সেকেন্ড`, `${s.toFixed(1)} s`)); info(); } }
+      else { b.classList.add('shake'); Snd.play('bad'); setTimeout(() => b.classList.remove('shake'), 400); } };
+    start();
+  }
+});
+
+Lab.register({
+  id: 'daily-english', order: 972, name: 'দৈনন্দিন ইংরেজি বাক্য', en: 'Everyday English sentences', zh: '1000句口语', cat: 'english', grades: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+  desc: 'বাসা, স্কুল, দোকান, ডাক্তার — রোজকার কাজে ইংরেজি বলো', descEn: 'Home, school, shop, doctor — speak English in daily life',
+  icon: '<svg viewBox="0 0 64 64"><path d="M6 10h40a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H24l-10 10V40H6z" fill="#1c7ed6"/><text x="28" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Hi!</text><circle cx="52" cy="48" r="9" fill="#fab005"/></svg>',
+  help: '<p><b>কী শিখবে:</b> প্রতিদিনের ছোট ছোট পরিস্থিতিতে ব্যবহারের মতো ইংরেজি বাক্য — শুনে, বলে, মিলিয়ে।</p><ul><li>একটা পরিস্থিতি বাছো, বাক্যে চাপ দিলে ইংরেজি উচ্চারণ শুনবে।</li><li>“বাংলা দেখে বলো” মোডে বাংলা দেখে আগে নিজে ইংরেজিতে বলো, তারপর মিলিয়ে নাও।</li><li>কুইজে ঠিক বাক্যটা বাছো।</li></ul>',
+  helpEn: '<p>Short English sentences for everyday situations — listen, say, check.</p>',
+  mount(root, U) {
+    const t = U.t, say = s => U.say(s, 'en-US');
+    const S = [[t('🏠 বাসায়', '🏠 At home'), [['Good morning, Mum!', 'সুপ্রভাত, মা!'], ['I am hungry.', 'আমার ক্ষুধা লেগেছে।'], ['Can I have some water, please?', 'আমাকে একটু পানি দেবে, প্লিজ?'], ['Where is my bag?', 'আমার ব্যাগ কোথায়?'], ['I have finished my homework.', 'আমার বাড়ির কাজ শেষ।'], ['Please turn off the fan.', 'দয়া করে পাখাটা বন্ধ করো।'], ['Good night, sleep well.', 'শুভরাত্রি, ভালো ঘুমাও।']]],
+      [t('🏫 স্কুলে', '🏫 At school'), [['May I come in, sir?', 'স্যার, আসতে পারি?'], ['I did not understand. Could you explain again?', 'বুঝিনি। আবার বুঝিয়ে বলবেন?'], ['Can I borrow your pencil?', 'তোমার পেন্সিলটা ধার নিতে পারি?'], ['What is the homework for today?', 'আজকের বাড়ির কাজ কী?'], ['May I go to the washroom?', 'ওয়াশরুমে যেতে পারি?'], ['Thank you, teacher.', 'ধন্যবাদ, শিক্ষক।']]],
+      [t('🛒 দোকানে', '🛒 At the shop'), [['How much is this?', 'এটার দাম কত?'], ['Do you have a smaller size?', 'এর চেয়ে ছোট মাপ আছে?'], ['It is too expensive.', 'এটা অনেক দামি।'], ['I will take two of these.', 'আমি এগুলো দুটো নেব।'], ['Can I get the change, please?', 'খুচরাটা দেবেন, প্লিজ?'], ['Can I pay by mobile banking?', 'মোবাইল ব্যাংকিংয়ে দিতে পারি?']]],
+      [t('🩺 ডাক্তারের কাছে', '🩺 At the doctor'), [['I have a headache.', 'আমার মাথাব্যথা।'], ['I have had a fever since yesterday.', 'গতকাল থেকে জ্বর।'], ['My stomach hurts.', 'আমার পেট ব্যথা করছে।'], ['How many times a day should I take this?', 'এটা দিনে কয়বার খাব?'], ['Thank you, doctor.', 'ধন্যবাদ, ডাক্তার।']]],
+      [t('🚌 পথে ও ভ্রমণে', '🚌 On the way'), [['Excuse me, where is the bus stop?', 'মাফ করবেন, বাস স্টপ কোথায়?'], ['How long does it take to get there?', 'সেখানে যেতে কত সময় লাগে?'], ['Please stop here.', 'দয়া করে এখানে থামুন।'], ['I am lost. Can you help me?', 'আমি পথ হারিয়েছি। সাহায্য করবেন?'], ['Which platform is the train to Chattogram on?', 'চট্টগ্রামের ট্রেন কোন প্ল্যাটফর্মে?']]],
+      [t('🤝 পরিচয় ও ভদ্রতা', '🤝 Meeting people'), [['Nice to meet you.', 'আপনার সাথে পরিচিত হয়ে ভালো লাগল।'], ['My name is Rahim. What is your name?', 'আমার নাম রহিম। আপনার নাম কী?'], ['I am from Bangladesh.', 'আমি বাংলাদেশ থেকে।'], ['Sorry, I am late.', 'দুঃখিত, দেরি হয়ে গেল।'], ['Could you speak slowly, please?', 'একটু আস্তে বলবেন, প্লিজ?'], ['See you tomorrow!', 'কাল দেখা হবে!']]]];
+    let si = 0, mode = 'learn';
+    root.innerHTML = '<div class="row" id="deS"></div><div class="row" id="deM"></div><div id="deB"></div><p class="hint">' + t('উচ্চারণ ডিভাইসের ইংরেজি ভয়েস দিয়ে। প্রতিদিন ৩টা বাক্য সত্যি কাজে বলো — এভাবেই মুখে ইংরেজি আসে।', 'Uses your device’s English voice. Use 3 sentences for real every day.') + '</p>';
+    root.querySelector('#deS').append(U.seg(S.map((s, i) => [i, s[0]]), 0, v => { si = +v; draw(); }));
+    root.querySelector('#deM').append(U.seg([['learn', t('শোনো ও পড়ো', 'Listen & read')], ['say', t('বাংলা দেখে বলো', 'Say it from Bangla')], ['quiz', t('কুইজ', 'Quiz')]], mode, v => { mode = v; draw(); }));
+    function draw() {
+      const B = root.querySelector('#deB'), L = S[si][1]; B.innerHTML = '';
+      if (mode === 'learn') { B.innerHTML = L.map(([e, b]) => `<div class="box arLine" data-e="${U.esc(e)}" style="cursor:pointer"><div style="font-size:21px;font-weight:700">🔊 ${U.esc(e)}</div><div class="hint">${b}</div></div>`).join(''); B.onclick = e => { const x = e.target.closest('[data-e]'); if (x) say(x.dataset.e); }; }
+      if (mode === 'say') { let i = 0; const show = (rev) => { const [e, b] = L[i]; B.innerHTML = `<div class="box arFlash"><div style="font-size:22px;font-weight:800">${b}</div>${rev ? `<div style="font-size:22px;color:#1c7ed6;margin-top:10px">${U.esc(e)}</div>` : `<div class="hint">${t('আগে জোরে ইংরেজিতে বলো, তারপর “দেখাও” চাপো', 'Say it aloud first, then press Show')}</div>`}</div>`; const r = U.el('div', { class: 'row' }); r.append(U.btn(t('দেখাও ও শোনো', 'Show & listen'), () => { show(true); say(e); }, 'pri'), U.btn(t('পরেরটা', 'Next'), () => { i = (i + 1) % L.length; show(false); })); B.append(r); }; show(false); }
+      if (mode === 'quiz') { const q = () => { const xs = U.shuffle(L), x = xs[0]; B.innerHTML = `<div class="box"><p style="font-size:20px">${x[1]}</p><div class="arOpts"></div></div>`; U.shuffle(xs.slice(0, 4)).forEach(o => B.querySelector('.arOpts').append(U.btn(o[0], () => { if (o === x) { U.good(); say(o[0]); U.after(q, 1300); } else U.bad(); }))); }; q(); }
     }
     draw();
   }

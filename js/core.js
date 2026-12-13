@@ -18,7 +18,7 @@
     { id: 'bio', bn: 'জীববিজ্ঞান ও প্রকৃতি', sub: 'মানবদেহ, খাদ্যশৃঙ্খল, পরিবেশ', en: 'Biology & nature', subEn: 'Human body, food chains, environment', c: '#2f9e44', icon: '🌱' },
     { id: 'life', bn: 'জীবন ও নৈতিকতা', sub: 'ভালো সিদ্ধান্ত, সততা, টাকার হিসাব', en: 'Life skills & values', subEn: 'Good choices, honesty, money sense', c: '#f08c00', icon: '🤝' },
     { id: 'energy', bn: 'নবায়নযোগ্য শক্তি', sub: 'সৌরবিদ্যুৎ, বায়ুশক্তি, বিদ্যুৎ সাশ্রয়', en: 'Renewable energy', subEn: 'Solar, wind, saving electricity', c: '#f59f00', icon: '☀️' },
-    { id: 'lang', bn: 'ভাষা: বাংলা ও ইংরেজি', sub: 'সন্ধি, ইংরেজি ফোনিক্স', en: 'Languages: Bangla & English', subEn: 'Sandhi, English phonics', c: '#7048e8', icon: 'অ' },
+    { id: 'lang', bn: 'ভাষা: বাংলা, ইংরেজি ও আরবি', sub: 'সন্ধি, ইংরেজি ফোনিক্স, আরবি শুরু থেকে উচ্চতর', en: 'Languages: Bangla, English & Arabic', subEn: 'Sandhi, English phonics, Arabic beginner to advanced', c: '#7048e8', icon: 'অ' },
     { id: 'bd', bn: 'আমার বাংলাদেশ', sub: 'ইতিহাস, ভূগোল, জাতীয় প্রতীক', en: 'My Bangladesh', subEn: 'History, geography, national symbols', c: '#2b8a3e', icon: '🇧🇩' },
     { id: 'heritage', bn: 'বিজ্ঞানের ইতিহাস', sub: 'জ্ঞানের ঘর ও মুসলিম সভ্যতার বিজ্ঞানীরা', en: 'History of science', subEn: 'House of Wisdom & Muslim-era scientists', c: '#b8860b', icon: '🏛️' },
   ];
@@ -61,6 +61,7 @@
     { id: 'saving', s: 'energy', bn: 'বিদ্যুৎ ও সাশ্রয়', en: 'Electricity & saving', c: '#e8590c' },
     { id: 'bangla', s: 'lang', bn: 'বাংলা ব্যাকরণ', en: 'Bangla grammar', c: '#7048e8' },
     { id: 'english', s: 'lang', bn: 'ইংরেজি', en: 'English', c: '#1c7ed6' },
+    { id: 'arabic', s: 'lang', bn: 'আরবি', en: 'Arabic', c: '#0ca678' },
     { id: 'history', s: 'bd', bn: 'ইতিহাস', en: 'History', c: '#2b8a3e' },
     { id: 'geo', s: 'bd', bn: 'ভূগোল ও প্রতীক', en: 'Geography & symbols', c: '#0ca678' },
     { id: 'heritage', s: 'heritage', bn: 'জ্ঞানের ঘর', en: 'House of Wisdom', c: '#b8860b' }
@@ -85,6 +86,8 @@
     bn: bnD, esc, store, words, t: T, lang: LANG,
     rand: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
     clamp: (v, a, b) => Math.max(a, Math.min(b, v)),
+    // টুল বদলালে বাতিল হয়ে যায় এমন setTimeout
+    after(f, ms) { const id = U._mid; return setTimeout(() => { if (id === U._mid) f(); }, ms); },
     shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; },
     el(tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; },
     svg(tag, attrs, parent) { const e = document.createElementNS(SVGNS, tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; },
@@ -224,6 +227,7 @@
     $('#tFav').textContent = fav.includes(t.id) ? '★' : '☆';
     $('#help').innerHTML = LANG === 'en' ? (t.helpEn || ((window.LAB_HELP_EN || {})[t.id] ? '<p>' + esc(window.LAB_HELP_EN[t.id]) + '</p>' + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '') : '') || `<p><b>${esc(tName(t))}:</b> ${esc(tDesc(t))}.</p>` + (t.help ? '<details><summary>Detailed guide (Bangla)</summary>' + t.help + '</details>' : '')) : (t.help || '<p>এই টুলের নির্দেশনা এখনো লেখা হয়নি।</p>'); $('#help').hidden = !store.get('helpOpen', true);
     const st = $('#stage'); st.innerHTML = ''; st.className = 'stage';
+    U._mid = (U._mid || 0) + 1;
     try { cleanup = t.mount(st, U) || null; } catch (err) { console.error(err); st.innerHTML = '<p class="empty">' + T('দুঃখিত, এই টুলটা চালু করা যায়নি। (', 'Sorry, this tool could not start. (') + esc(err.message) + ')</p>'; }
     whyBox(t, sj);
     Snd.play('whoosh');

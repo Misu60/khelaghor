@@ -18,12 +18,18 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **121 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **154 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
 ### 📲 Install it like an app
 Open the website in any browser and tap the **📲 Install app** button (bottom right). Chrome, Edge, Samsung Internet and Opera install in one tap; for iPhone/iPad, Firefox, Mac Safari and in-app browsers (WeChat, Facebook) the app shows step-by-step instructions. Once installed it opens full-screen from the home screen, works offline, and long-pressing the icon gives shortcuts.
+
+### 🕌 New: Learn Arabic — beginner to advanced
+An 8-stage course in Modern Standard Arabic, fully vowelled: the 28 letters (sounds, 4 shapes, letter joiner, tracing), vowel marks, 130+ words in 11 themes, basic grammar, verbs (roots, past/present/command for 11 verbs, negation), advanced grammar (iʿrāb case endings, iḍāfa, agreement, dual & broken plurals, the 10 verb forms, kāna/inna, number gender) and spoken dialogues, plus quizzes. Pronunciation uses the device’s Arabic text-to-speech.
+
+### ➕ New in v1.11: 32 more tools
+Lever, pressure, reflection & refraction, prism, wave interference, nuclear fission, photoelectric effect, me on other planets · metal reactivity series, fire triangle & safety, solubility · inequalities, inverse proportion, like terms, parallel-line angles, similar triangles, conic sections, mean/median/variance · HCF & LCM, train on a bridge, wheat on a chessboard, three views, painted cube, tetromino tiling (with an impossibility proof), logic-grid detective, smart scheduling, eight directions, noon shadows & seasons, find the pattern, goat on a rope, transformations · binary search tree.
 
 ### 🏛️ New: History of science — the House of Wisdom
 An original, levelled section (Class 1–3, 4–6, 7–10, 11–12+) on scholars of the Muslim world from about 750 to 1600: al-Khwarizmi, al-Kindi, the Banu Musa, Hunayn ibn Ishaq, Thabit ibn Qurra, al-Battani, al-Razi, Mariam al-Asturlabi, al-Zahrawi, Ibn al-Haytham, al-Biruni, Ibn Sina, Omar Khayyam, al-Idrisi, al-Jazari, al-Tusi, Ibn al-Nafis, Ibn Battuta (who visited Bengal), Ibn Khaldun, Ulugh Beg, Piri Reis, Taqi al-Din, Fatima al-Fihri and Abbas ibn Firnas — what they made, when, how it was new, and where we see it today. Includes a story, a timeline, a quiz and five hands-on demos (completing the square, camera obscura, frequency analysis, measuring the Earth, the crank). Contested claims are clearly marked. The book *1001 Inventions* is copyrighted, so it is described with links rather than reproduced.
@@ -31,7 +37,7 @@ An original, levelled section (Class 1–3, 4–6, 7–10, 11–12+) on scholars
 ### 🎯 New: “Why learn this?” for every tool
 Every tool and every subject now ends with two short notes — **why learn it** and **where it’s used in real life** — in Bangla and English.
 
-### What’s inside (121 tools)
+### What’s inside (154 tools)
 
 | Subject | Tools |
 |---|---|
@@ -99,13 +105,19 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ### 📲 অ্যাপের মতো ইনস্টল করো
 যেকোনো ব্রাউজারে ওয়েবসাইট খুলে নিচে ডানে **📲 অ্যাপ হিসেবে ইনস্টল** বোতামে চাপো। Chrome, Edge, Samsung Internet, Opera-তে এক চাপে ইনস্টল হয়; iPhone/iPad, Firefox, Mac Safari আর WeChat-Facebook-এর ভেতরের ব্রাউজারে ধাপে ধাপে নির্দেশনা দেখায়। ইনস্টলের পর হোম স্ক্রিন থেকে পুরো পর্দায় খোলে, নেট ছাড়াও চলে, আর আইকনে চেপে ধরলে শর্টকাট আসে।
 
+### 🕌 নতুন: আরবি শেখো — শুরু থেকে উচ্চতর
+হরকতসহ আধুনিক প্রমিত আরবির ৮ ধাপের কোর্স: ২৮ হরফ (উচ্চারণ, চার আকার, শব্দ জোড়া, লেখা অনুশীলন), হরকত, ১১ বিষয়ে ১৩০+ শব্দ, প্রাথমিক ব্যাকরণ, ক্রিয়া (মূল ধাতু, ১১টা ক্রিয়ার অতীত-বর্তমান-আদেশ, না-বোধক), উচ্চতর ব্যাকরণ (ই'রাব, ইযাফা, বিশেষণের মিল, দ্বিবচন ও ভাঙা বহুবচন, ক্রিয়ার ১০ রূপ, কানা/ইন্না, সংখ্যার লিঙ্গ), কথোপকথন আর কুইজ। উচ্চারণ ডিভাইসের আরবি টেক্সট-টু-স্পিচ দিয়ে।
+
+### ➕ v1.11-এ নতুন ৩২টা টুল
+লিভার, চাপ, প্রতিফলন-প্রতিসরণ, প্রিজম, তরঙ্গের ব্যতিচার, নিউক্লীয় ফিশন, আলোক-তড়িৎ ক্রিয়া, অন্য গ্রহে আমি · ধাতুর সক্রিয়তা সারি, দহন ও আগুন নেভানো, দ্রাব্যতা · অসমতা, ব্যস্তানুপাত, সদৃশ পদ, সমান্তরাল রেখার কোণ, সদৃশ ত্রিভুজ, কণিক, গড়-মধ্যক-ভেদাঙ্ক · গসাগু-লসাগু, ট্রেন সেতু পার, দাবার ঘরে গম, তিন দিক থেকে দেখা, রং করা ঘনক, টেট্রোমিনো (অসম্ভবতার প্রমাণসহ), যুক্তির গোয়েন্দা, সময় বাঁচানোর পরিকল্পনা, আট দিক, দুপুরের ছায়া ও ঋতু, নিয়ম খোঁজো, দড়িতে বাঁধা ছাগল, সরণ-ঘূর্ণন-প্রতিফলন · বাইনারি ট্রি।
+
 ### 🏛️ নতুন: বিজ্ঞানের ইতিহাস — জ্ঞানের ঘর (বায়তুল হিকমাহ)
 লেভেল অনুযায়ী (শ্রেণি ১–৩, ৪–৬, ৭–১০, ১১–১২+) প্রায় ৭৫০–১৬০০ সালের মুসলিম সভ্যতার ২৪ জন বিজ্ঞানী ও পণ্ডিত — কে, কবে, কোথায়, কী বানিয়েছেন, কেন নতুন ছিল, আজ কোথায় দেখি। সাথে গল্প, সময়রেখা, কুইজ আর ৫টা “করে দেখো” (বর্গ পূর্ণ করা, অন্ধকার ঘরের ক্যামেরা, কোড ভাঙা, পৃথিবী মাপা, ক্র্যাঙ্ক)। বিতর্কিত দাবি ⚠️ দিয়ে চিহ্নিত। *1001 Inventions* বইটা কপিরাইট-সুরক্ষিত, তাই বইয়ের তথ্য আর লিংক দেওয়া হয়েছে, বই কপি করা হয়নি।
 
 ### 🎯 নতুন: প্রতিটা টুলে “কেন শিখব?”
 প্রতিটা টুল আর প্রতিটা বিষয়ের সাথে এখন দুটো ছোট অংশ — **কেন শিখব** আর **বাস্তব জীবনে কোথায় কাজে লাগে** — বাংলা ও ইংরেজিতে।
 
-### বিষয় ও টুলসমূহ (মোট ১২১টি)
+### বিষয় ও টুলসমূহ (মোট ১৫৪টি)
 
 #### প্রাথমিক গণিত (শ্রেণি ১–৬) — ৫৯টি
 **নতুন (v1.7):** মৌলিক সংখ্যার ছাঁকনি, উৎপাদক গাছ ও গসাগু-লসাগু, বড় সংখ্যা (লক্ষ-কোটি), ভাগশেষসহ ভাগ, দৌড়ের শুরুর দাগ, চাকা গড়িয়ে π, কোণক বনাম বেলন, কেটে-জুড়ে ক্ষেত্রফল, বহুভুজের কোণ, আবৃত্ত দশমিক, পানির মগের ধাঁধা, স্থানাঙ্কে গুপ্তধন, নিয়ম-রোবট, পরোটা ভাজার অপটিমাইজেশন, কে আগে ২১ বলবে, ঝটপট অঙ্ক ও দুজনের লড়াই, দণ্ড মডেল, ঋণাত্মক সংখ্যার লিফট, চোখের ধাঁধা জাদুঘর, বছর-মাস-দিন। কোন চীনা টুল থেকে কোনটার ধারণা এসেছে, তা আছে `docs/INSPIRATION.md`-এ।
@@ -148,8 +160,8 @@ New tools, translations (especially English text inside older tools via `U.t('�
 #### নবায়নযোগ্য শক্তি — ৩টি
 সৌর প্যানেলের কোণ (মাস ও সময় অনুযায়ী সূর্যের পথ, সেরা কোণ), বায়ু টারবাইন (P = ½ρAv³), বিদ্যুৎ বিলের গোয়েন্দা (ইউনিট, সাশ্রয়ের চ্যালেঞ্জ)
 
-#### ভাষা — ২টি
-সন্ধির কারখানা (জোড়া লাগানো ও সন্ধিবিচ্ছেদ), ইংরেজি ফোনিক্স (ABC, শব্দ বানানো, ছন্দ-পরিবার)
+#### ভাষা — ৩টি
+সন্ধির কারখানা (জোড়া লাগানো ও সন্ধিবিচ্ছেদ), ইংরেজি ফোনিক্স (ABC, শব্দ বানানো, ছন্দ-পরিবার), আরবি শেখো: শুরু থেকে উচ্চতর (৮ ধাপ)
 
 #### আমার বাংলাদেশ — ১টি
 ইতিহাসের সময়রেখা (১৯৪৭–২০২২), আট বিভাগ, জাতীয় প্রতীক ও ঐতিহ্যের কুইজ

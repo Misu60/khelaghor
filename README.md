@@ -18,12 +18,15 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **154 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **156 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
 ### 📲 Install it like an app
 Open the website in any browser and tap the **📲 Install app** button (bottom right). Chrome, Edge, Samsung Internet and Opera install in one tap; for iPhone/iPad, Firefox, Mac Safari and in-app browsers (WeChat, Facebook) the app shows step-by-step instructions. Once installed it opens full-screen from the home screen, works offline, and long-pressing the icon gives shortcuts.
+
+### 🎬 New: “How to play” animation + “Try it today” for every tool
+Every tool now has a **Show me** button: an animated hand walks through the tool’s controls, really moving the sliders so you see the picture change, with a short tip at each step. Below it are the step-by-step instructions and **Try it today** — 2–3 small real-life tasks to tick off.
 
 ### 🕌 New: Learn Arabic — beginner to advanced
 An 8-stage course in Modern Standard Arabic, fully vowelled: the 28 letters (sounds, 4 shapes, letter joiner, tracing), vowel marks, 130+ words in 11 themes, basic grammar, verbs (roots, past/present/command for 11 verbs, negation), advanced grammar (iʿrāb case endings, iḍāfa, agreement, dual & broken plurals, the 10 verb forms, kāna/inna, number gender) and spoken dialogues, plus quizzes. Pronunciation uses the device’s Arabic text-to-speech.
@@ -37,7 +40,7 @@ An original, levelled section (Class 1–3, 4–6, 7–10, 11–12+) on scholars
 ### 🎯 New: “Why learn this?” for every tool
 Every tool and every subject now ends with two short notes — **why learn it** and **where it’s used in real life** — in Bangla and English.
 
-### What’s inside (154 tools)
+### What’s inside (156 tools)
 
 | Subject | Tools |
 |---|---|
@@ -105,6 +108,12 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ### 📲 অ্যাপের মতো ইনস্টল করো
 যেকোনো ব্রাউজারে ওয়েবসাইট খুলে নিচে ডানে **📲 অ্যাপ হিসেবে ইনস্টল** বোতামে চাপো। Chrome, Edge, Samsung Internet, Opera-তে এক চাপে ইনস্টল হয়; iPhone/iPad, Firefox, Mac Safari আর WeChat-Facebook-এর ভেতরের ব্রাউজারে ধাপে ধাপে নির্দেশনা দেখায়। ইনস্টলের পর হোম স্ক্রিন থেকে পুরো পর্দায় খোলে, নেট ছাড়াও চলে, আর আইকনে চেপে ধরলে শর্টকাট আসে।
 
+### 🎬 নতুন: প্রতিটা টুলে “কীভাবে খেলবে” অ্যানিমেশন আর “আজই করে দেখো”
+প্রতিটা টুলে **🎬 অ্যানিমেশনে দেখাও** বোতাম: একটা হাত পর্দায় ঘুরে ঘুরে নিয়ন্ত্রণগুলো দেখায়, স্লাইডার সত্যি সত্যি সরায় যাতে ছবিটা বদলাতে দেখা যায়, আর প্রতিটা ধাপে ছোট নির্দেশ দেয়। নিচে ধাপে ধাপে ব্যবহারের নিয়ম আর **✅ আজই করে দেখো** — শেখাটা বাস্তবে লাগানোর ২–৩টা ছোট কাজ, টিক দেওয়া যায়।
+
+### 🕌 আরবি: মাদানী নেসাব ধাঁচের দরস, গল্প আর বাংলা উচ্চারণ
+১২টা দরস (উস্তাদের কথা → নতুন শব্দ → বাক্য → হিওয়ার → তামরীন), ছোটদের গল্প (সৎ ছেলে হামিদ, পিঁপড়া আর কবুতর, বাজারে, আমার দিন) আর রোজকার বাক্য (খাওয়া, ঘর, মাদরাসা, অসুখ, ভ্রমণ ও কাজ)। প্রতিটা আরবি লাইনের পাশে বাংলা হরফে উচ্চারণ। ২৮টা হরফ ও ০–২০ সংখ্যা মাতৃভাষী আরবের রেকর্ড করা কণ্ঠে (GCompris, GPL)। দরসগুলো মাদানী নেসাবের পদ্ধতি অনুসরণ করে, তবে সব লেখা নিজস্ব — “এসো আরবী শিখি” বইয়ের লেখা কপি করা হয়নি।
+
 ### 🕌 নতুন: আরবি শেখো — শুরু থেকে উচ্চতর
 হরকতসহ আধুনিক প্রমিত আরবির ৮ ধাপের কোর্স: ২৮ হরফ (উচ্চারণ, চার আকার, শব্দ জোড়া, লেখা অনুশীলন), হরকত, ১১ বিষয়ে ১৩০+ শব্দ, প্রাথমিক ব্যাকরণ, ক্রিয়া (মূল ধাতু, ১১টা ক্রিয়ার অতীত-বর্তমান-আদেশ, না-বোধক), উচ্চতর ব্যাকরণ (ই'রাব, ইযাফা, বিশেষণের মিল, দ্বিবচন ও ভাঙা বহুবচন, ক্রিয়ার ১০ রূপ, কানা/ইন্না, সংখ্যার লিঙ্গ), কথোপকথন আর কুইজ। উচ্চারণ ডিভাইসের আরবি টেক্সট-টু-স্পিচ দিয়ে।
 
@@ -117,7 +126,7 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ### 🎯 নতুন: প্রতিটা টুলে “কেন শিখব?”
 প্রতিটা টুল আর প্রতিটা বিষয়ের সাথে এখন দুটো ছোট অংশ — **কেন শিখব** আর **বাস্তব জীবনে কোথায় কাজে লাগে** — বাংলা ও ইংরেজিতে।
 
-### বিষয় ও টুলসমূহ (মোট ১৫৪টি)
+### বিষয় ও টুলসমূহ (মোট ১৫৬টি)
 
 #### প্রাথমিক গণিত (শ্রেণি ১–৬) — ৫৯টি
 **নতুন (v1.7):** মৌলিক সংখ্যার ছাঁকনি, উৎপাদক গাছ ও গসাগু-লসাগু, বড় সংখ্যা (লক্ষ-কোটি), ভাগশেষসহ ভাগ, দৌড়ের শুরুর দাগ, চাকা গড়িয়ে π, কোণক বনাম বেলন, কেটে-জুড়ে ক্ষেত্রফল, বহুভুজের কোণ, আবৃত্ত দশমিক, পানির মগের ধাঁধা, স্থানাঙ্কে গুপ্তধন, নিয়ম-রোবট, পরোটা ভাজার অপটিমাইজেশন, কে আগে ২১ বলবে, ঝটপট অঙ্ক ও দুজনের লড়াই, দণ্ড মডেল, ঋণাত্মক সংখ্যার লিফট, চোখের ধাঁধা জাদুঘর, বছর-মাস-দিন। কোন চীনা টুল থেকে কোনটার ধারণা এসেছে, তা আছে `docs/INSPIRATION.md`-এ।

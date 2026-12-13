@@ -236,9 +236,17 @@
   function whyBox(t, sj) {
     let w = document.getElementById('why'); if (!w) { w = document.createElement('section'); w.id = 'why'; w.className = 'why'; $('#stage').after(w); }
     const a = (window.LAB_WHY || {})[t.id], b = sj && (window.LAB_WHY_SUBJ || {})[sj.id];
-    if (!a && !b) { w.innerHTML = ''; return; }
     const E = LANG === 'en', W = a || b;
-    w.innerHTML = `<div class="whyCard"><div><h4>🎯 ${T('কেন শিখব?', 'Why learn this?')}</h4><p>${esc(E ? W[2] : W[0])}</p></div><div><h4>🌍 ${T('বাস্তব জীবনে কোথায় কাজে লাগে?', 'Where is it used in real life?')}</h4><p>${esc(E ? W[3] : W[1])}</p></div>${a && b ? `<details><summary>${esc(T('পুরো বিষয়টা কেন জরুরি', 'Why the whole subject matters'))}: ${esc(nm(sj))}</summary><p>${esc(E ? b[2] : b[0])}</p><p>${esc(E ? b[3] : b[1])}</p></details>` : ''}</div>`;
+    // কীভাবে খেলবে (অ্যানিমেশন) + আজই করে দেখো
+    const tmp = document.createElement('div'); tmp.innerHTML = (E ? (t.helpEn || ((window.LAB_HELP_EN || {})[t.id] ? '<p>' + esc(window.LAB_HELP_EN[t.id]) + '</p>' : '')) : (t.help || '')) || (t.help || '');
+    let steps = [...tmp.querySelectorAll('li')].map(li => li.textContent.trim()).filter(Boolean).slice(0, 6);
+    if (!steps.length) { const p0 = tmp.querySelector('p'); if (p0) steps = [p0.textContent.trim()]; }
+    const dd = (window.LAB_DO || {})[t.id] || (sj && (window.LAB_DO_SUBJ || {})[sj.id]), todo = dd ? (E ? dd[1] : dd[0]).split('|') : [];
+    const how = `<div class="howPlay"><div class="row" style="justify-content:space-between"><h4>🕹️ ${T('কীভাবে খেলবে / ব্যবহার করবে', 'How to play / use it')}</h4><button class="btn pri" id="tourBtn">🎬 ${T('অ্যানিমেশনে দেখাও', 'Show me')}</button></div>${steps.length ? `<ol class="howSteps">${steps.map((x, i) => `<li style="animation-delay:${i * .12}s">${esc(x)}</li>`).join('')}</ol>` : ''}</div>` +
+      (todo.length ? `<div class="howToday"><h4>✅ ${T('আজই করে দেখো — শেখাটা জীবনে লাগাও', 'Try it today — use what you learned')}</h4><ul>${todo.map(x => `<li><label><input type="checkbox" data-todo="${esc(t.id)}:${esc(x.slice(0, 20))}"> ${esc(x)}</label></li>`).join('')}</ul></div>` : '');
+    w.innerHTML = how + (a || b ? `<div class="whyCard"><div><h4>🎯 ${T('কেন শিখব?', 'Why learn this?')}</h4><p>${esc(E ? W[2] : W[0])}</p></div><div><h4>🌍 ${T('বাস্তব জীবনে কোথায় কাজে লাগে?', 'Where is it used in real life?')}</h4><p>${esc(E ? W[3] : W[1])}</p></div>${a && b ? `<details><summary>${esc(T('পুরো বিষয়টা কেন জরুরি', 'Why the whole subject matters'))}: ${esc(nm(sj))}</summary><p>${esc(E ? b[2] : b[0])}</p><p>${esc(E ? b[3] : b[1])}</p></details>` : ''}</div>` : '');
+    const tb = w.querySelector('#tourBtn'); if (tb) tb.onclick = () => { Snd.play('magic'); window.LabTour && LabTour.start($('#stage')); };
+    const done = store.get('todo', {}); w.querySelectorAll('[data-todo]').forEach(c => { c.checked = !!done[c.dataset.todo]; c.onchange = () => { const d = store.get('todo', {}); if (c.checked) { d[c.dataset.todo] = Date.now(); U.good(T('শাবাশ! শেখাটা কাজে লাগালে 🌟', 'Great — you used it in real life 🌟')); } else delete d[c.dataset.todo]; store.set('todo', d); }; });
   }
   $('#tFav').onclick = () => { const id = location.hash.slice(1); let f = store.get('fav', []); f = f.includes(id) ? f.filter(x => x !== id) : f.concat(id); store.set('fav', f); $('#tFav').textContent = f.includes(id) ? '★' : '☆'; Snd.play(f.includes(id) ? 'magic' : 'click'); };
   $('#tHelp').onclick = () => { const h = $('#help'); h.hidden = !h.hidden; store.set('helpOpen', !h.hidden); Snd.play('click'); };

@@ -192,3 +192,18 @@ body.proj #stage{zoom:1.3}body.proj .help{font-size:1.25em}body.proj .tTitle b{f
 .arLine.arOn,.ar.arOn{outline:3px solid #0ca678;border-radius:10px}
 .arSpk{font-size:18px}
 bdi.arIn{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","Traditional Arabic",serif;font-size:1.15em}
+/* কীভাবে খেলবে + আজই করে দেখো */
+.howPlay,.howToday{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.howPlay h4,.howToday h4{margin:4px 0}
+.howSteps{margin:6px 0 0;padding-inline-start:22px}.howSteps li{margin:5px 0;opacity:0;animation:howIn .5s ease forwards}
+@keyframes howIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.howToday{border-left:5px solid #2f9e44}.howToday ul{list-style:none;padding:0;margin:6px 0}.howToday li{margin:6px 0}.howToday input{transform:scale(1.25);margin-inline-end:6px}
+.tourHand{position:fixed;z-index:9999;font-size:40px;pointer-events:none;transform:translate(-30%,-10%);transition:left .6s cubic-bezier(.4,1.4,.5,1),top .6s cubic-bezier(.4,1.4,.5,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.tourHand.tap{animation:tourTap .7s ease-in-out infinite}
+@keyframes tourTap{50%{transform:translate(-30%,-10%) scale(.82)}}
+.tourTip{position:fixed;z-index:9999;max-width:280px;background:#1d2340;color:#fff;padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.45;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.tourTip.on{opacity:1;transform:none}
+.tourStop{position:fixed;z-index:10000;right:12px;top:70px;background:#e03131;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800}
+.tourGlow{outline:4px solid #fab005!important;outline-offset:3px;border-radius:10px;box-shadow:0 0 0 8px rgba(250,176,5,.25);transition:outline .2s}
+.arBn{color:#0b7285;font-weight:600;margin:0 8px}
+@media (prefers-reduced-motion:reduce){.howSteps li{animation:none;opacity:1}.tourHand{transition:none}}

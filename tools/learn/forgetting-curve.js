@@ -10,7 +10,7 @@ Lab.register({
     const svg = root.querySelector('#fc');
     function rev() { if (t >= 30) return; const gap = t - lastRev; S = S * (1.6 + Math.min(2.4, gap * 0.9 * R)) ; lastRev = t; R = 1; revs.push(t); pts.push([t, 1]); Snd.play('magic', 0.8 + revs.length * .1); warned = false; }
     function reset() { t = 0; S = 1; R = 1; lastRev = 0; revs = []; pts = [[0, 1]]; run = false; }
-    function draw() { svg.innerHTML = ''; const g = U.graph(svg, { W: 600, H: 300, pad: 40, x0: 0, x1: 30, y0: 0, y1: 1.05, ystep: 0.2 }); g.axes(5, k => U.bn(k) + 'দিন');
+    function draw() { if (!svg.isConnected) return; svg.innerHTML = ''; const g = U.graph(svg, { W: 600, H: 300, pad: 40, x0: 0, x1: 30, y0: 0, y1: 1.05, ystep: 0.2 }); g.axes(5, k => U.bn(k) + 'দিন');
       U.svg('line', { x1: g.X(0), x2: g.X(30), y1: g.Y(.8), y2: g.Y(.8), stroke: '#2b8a3e', 'stroke-dasharray': '6 4' }, svg);
       g.fn(x => Math.exp(-x / 1), { stroke: '#ffc9c9', 'stroke-width': 3, fill: 'none' }, 0, 30, 120);
       U.svg('polyline', { points: pts.map(([x, y]) => g.X(x) + ',' + g.Y(y)).join(' '), fill: 'none', stroke: R > .8 ? '#2b8a3e' : R > .5 ? '#fab005' : '#e03131', 'stroke-width': 4 }, svg);

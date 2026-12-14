@@ -43,7 +43,7 @@ Lab.register({
       else if (k === 1) { const y = [1900, 2000, 2024, 2025, 2028, 2100, 2400, 1996][U.rand(0, 7)]; Q.innerHTML = `<p style="font-size:18px">${t(`${U.bn(y)} কি অধিবর্ষ?`, `Is ${y} a leap year?`)}</p>`; Q.append(U.btn(t('হ্যাঁ', 'Yes'), () => leap(y) ? (U.good(), next()) : U.bad(y % 100 === 0 ? t('শতাব্দী বছর — ৪০০ দিয়ে ভাগ যায়?', 'A century year — divisible by 400?') : null)), U.btn(t('না', 'No'), () => !leap(y) ? (U.good(), next()) : U.bad())); }
       else { const w = U.rand(1, 3); U.ask(Q, t(`${U.bn(w)} সপ্তাহ ${U.bn(w * 2)} দিন = কত দিন?`, `${w} weeks ${w * 2} days = how many days?`), w * 9, next); }
     }
-    const next = () => setTimeout(() => root.isConnected && quiz(), 900);
+    const next = () => U.after(() => root.isConnected && quiz(), 900);
     draw(); quiz();
   }
 });

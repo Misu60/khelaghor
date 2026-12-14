@@ -2,6 +2,9 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
+<!-- নিরাপত্তা: শুধু অ্যাপের নিজের স্ক্রিপ্ট চলে; eval, প্লাগইন, ফর্ম-জমা নিষেধ; শুধু তালিকাভুক্ত সার্ভারে সংযোগ। বিস্তারিত SECURITY.md -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081; worker-src 'self'; frame-src 'self'; child-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="app-version" content="1.12.0">
 <meta name="application-name" content="খেলাঘর">
@@ -16,6 +19,7 @@
 <meta name="apple-mobile-web-app-title" content="খেলাঘর">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>খেলাঘর — খেলে খেলে শেখা</title>
+<script src="js/guard.js?v=1.12.0"></script>
 <meta name="description" content="গণিত, পদার্থবিজ্ঞান ও রসায়নের ইন্টারঅ্যাকটিভ শিক্ষা উপকরণ — সাউন্ড ও অ্যানিমেশনসহ, ওপেন সোর্স।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -163,6 +167,8 @@
 <script src="tools/learn/peg-system.js?v=1.12.0"></script>
 <script src="tools/learn/study-timer.js?v=1.12.0"></script>
 <script src="tools/learn/techniques.js?v=1.12.0"></script>
+<script src="tools/learn/smart-coach.js?v=1.12.0"></script>
+<script src="tools/learn/scan-read.js?v=1.12.0"></script>
 
 <!-- bio -->
 <script src="tools/bio/body-organs.js?v=1.12.0"></script>
@@ -236,6 +242,7 @@
 <script src="tools/more/physics-more.js?v=1.12.0"></script>
 <!-- /extra -->
 <script src="js/progress.js?v=1.12.0"></script>
+<script src="js/live.js?v=1.12.0"></script>
 <script src="js/update.js?v=1.12.0"></script>
 <script src="js/install.js?v=1.12.0"></script>
 </body>

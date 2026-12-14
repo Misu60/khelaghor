@@ -18,9 +18,15 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **156 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **158 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
+
+### 🧠 New: smart coach, scan & read aloud, live count, stronger security
+- **Smart coach** (`#smart-coach`): picks a few tools every day for your class, starting with subjects you’ve explored least. A tool counts as done when you win, get 2 answers right or play for 2 minutes — **anything unfinished comes first tomorrow**. Tips (more/fewer tools a day, retry tools you struggle with, subjects to explore, best reminder time), **daily reminders** (notifications in the Android app; on the web while open plus “Add to calendar”), and a **knowledge helper**: type or say “fractions”, “why does light bend” and it opens the right tool. All on-device, rule-based — no external AI.
+- **Scan & read aloud** (`#scan-read`): can’t read something? Point the camera (or pick a photo) — Bangla, English or Arabic text is recognised on the device and read aloud, with matching tools to learn the topic. 🎤 speak to type; save to **My notebook**.
+- **Live count**: the green chip shows how many people anywhere in the world have Khelaghor open right now (anonymous, can be turned off).
+- **Security**: strict Content-Security-Policy (no eval in the app), Python lessons run in a sandboxed, network-less frame, OCR in another sandboxed frame, frame-busting, storage validation, hardened Android build, CodeQL + Dependabot. See [SECURITY.md](SECURITY.md).
 
 ### 📲 Install it like an app
 Open the website in any browser and tap the **📲 Install app** button (bottom right). Chrome, Edge, Samsung Internet and Opera install in one tap; for iPhone/iPad, Firefox, Mac Safari and in-app browsers (WeChat, Facebook) the app shows step-by-step instructions. Once installed it opens full-screen from the home screen, works offline, and long-pressing the icon gives shortcuts.
@@ -40,7 +46,7 @@ An original, levelled section (Class 1–3, 4–6, 7–10, 11–12+) on scholars
 ### 🎯 New: “Why learn this?” for every tool
 Every tool and every subject now ends with two short notes — **why learn it** and **where it’s used in real life** — in Bangla and English.
 
-### What’s inside (156 tools)
+### What’s inside (158 tools)
 
 | Subject | Tools |
 |---|---|
@@ -105,6 +111,12 @@ New tools, translations (especially English text inside older tools via `U.t('�
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
 
+### 🧠 নতুন: স্মার্ট কোচ, স্ক্যান করে পড়ে শোনাও, লাইভ কতজন, শক্ত নিরাপত্তা
+- **স্মার্ট কোচ** (`#smart-coach`): তোমার শ্রেণি অনুযায়ী রোজ কয়েকটা টুল বেছে দেয়, কম-ঘোরা বিষয় আগে। জিতলে, ২টা ঠিক উত্তর দিলে বা ২ মিনিট খেললে টুল “শেষ” — **আজ যা বাকি থাকে, কাল সবার আগে আসে**। পরামর্শ (দিনে কটা টুল, কঠিন টুল আবার চেষ্টা, কোন বিষয়ে ঘোরা কম, কখন মনে করাবে), **রোজকার রিমাইন্ডার** (অ্যান্ড্রয়েড অ্যাপে নোটিফিকেশন; ওয়েবে অ্যাপ খোলা থাকলে আর “ক্যালেন্ডারে যোগ করো”), আর **জ্ঞান-সহায়ক** — “ভগ্নাংশ”, “আলো কেন বাঁকে” লিখে বা বলে খোঁজো, ঠিক টুলটা খুলে দেবে। সব হিসাব ফোনের ভেতরে, নিয়ম-ভিত্তিক; বাইরের AI নয়।
+- **স্ক্যান করে পড়ে শোনাও** (`#scan-read`): কিছু পড়তে পারছ না? ক্যামেরা ধরো বা ছবি বাছো — বাংলা, ইংরেজি বা আরবি লেখা ফোনের ভেতরেই চিনে জোরে পড়ে শোনায়, আর বিষয়টা শেখার টুল দেখায়। 🎤 বলে লেখো; **আমার খাতা**-য় রাখো।
+- **লাইভ কতজন**: ওপরের সবুজ চিপে দেখায় পৃথিবীর যেকোনো জায়গা থেকে এই মুহূর্তে কতজন খেলাঘর খুলে রেখেছে (নামহীন, বন্ধ করা যায়)।
+- **নিরাপত্তা**: কঠোর Content-Security-Policy (অ্যাপে eval বন্ধ), পাইথন পাঠের কোড চলে নেটওয়ার্কহীন তালাবদ্ধ ফ্রেমে, OCR আরেকটা তালাবদ্ধ ফ্রেমে, ফ্রেমে ভরা ঠেকানো, জমা ডেটা যাচাই, শক্ত অ্যান্ড্রয়েড বিল্ড, CodeQL ও Dependabot। বিস্তারিত [SECURITY.md](SECURITY.md)।
+
 ### 📲 অ্যাপের মতো ইনস্টল করো
 যেকোনো ব্রাউজারে ওয়েবসাইট খুলে নিচে ডানে **📲 অ্যাপ হিসেবে ইনস্টল** বোতামে চাপো। Chrome, Edge, Samsung Internet, Opera-তে এক চাপে ইনস্টল হয়; iPhone/iPad, Firefox, Mac Safari আর WeChat-Facebook-এর ভেতরের ব্রাউজারে ধাপে ধাপে নির্দেশনা দেখায়। ইনস্টলের পর হোম স্ক্রিন থেকে পুরো পর্দায় খোলে, নেট ছাড়াও চলে, আর আইকনে চেপে ধরলে শর্টকাট আসে।
 
@@ -126,7 +138,7 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ### 🎯 নতুন: প্রতিটা টুলে “কেন শিখব?”
 প্রতিটা টুল আর প্রতিটা বিষয়ের সাথে এখন দুটো ছোট অংশ — **কেন শিখব** আর **বাস্তব জীবনে কোথায় কাজে লাগে** — বাংলা ও ইংরেজিতে।
 
-### বিষয় ও টুলসমূহ (মোট ১৫৬টি)
+### বিষয় ও টুলসমূহ (মোট ১৫৮টি)
 
 #### প্রাথমিক গণিত (শ্রেণি ১–৬) — ৫৯টি
 **নতুন (v1.7):** মৌলিক সংখ্যার ছাঁকনি, উৎপাদক গাছ ও গসাগু-লসাগু, বড় সংখ্যা (লক্ষ-কোটি), ভাগশেষসহ ভাগ, দৌড়ের শুরুর দাগ, চাকা গড়িয়ে π, কোণক বনাম বেলন, কেটে-জুড়ে ক্ষেত্রফল, বহুভুজের কোণ, আবৃত্ত দশমিক, পানির মগের ধাঁধা, স্থানাঙ্কে গুপ্তধন, নিয়ম-রোবট, পরোটা ভাজার অপটিমাইজেশন, কে আগে ২১ বলবে, ঝটপট অঙ্ক ও দুজনের লড়াই, দণ্ড মডেল, ঋণাত্মক সংখ্যার লিফট, চোখের ধাঁধা জাদুঘর, বছর-মাস-দিন। কোন চীনা টুল থেকে কোনটার ধারণা এসেছে, তা আছে `docs/INSPIRATION.md`-এ।

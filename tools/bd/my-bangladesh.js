@@ -34,7 +34,7 @@ Lab.register({
     function quiz() { const B = root.querySelector('#bdB'); if (k === 0) order = U.shuffle(Q.map((_, i) => i)); if (k >= Q.length) { B.innerHTML = `<div class="box" style="text-align:center;font-size:24px">${U.bn(score)}/${U.bn(Q.length)} ${score >= Q.length - 1 ? '🇧🇩🏅' : ''}</div>`; B.append(U.btn(t('আবার', 'Again'), () => { k = 0; score = 0; quiz(); }, 'pri')); if (score >= Q.length - 1) U.win(); return; }
       const q = Q[order[k]], opts = U.shuffle([[q[2], q[3], 1]].concat(q[4].map(x => x.split('|').concat(0))));
       B.innerHTML = `<div class="box" style="text-align:center"><div class="hint">${U.bn(k + 1)}/${U.bn(Q.length)}</div><p style="font-size:22px">${U.esc(t(q[0], q[1]))}?</p><div id="bdO" class="row" style="justify-content:center"></div></div>`;
-      opts.forEach(o => B.querySelector('#bdO').append(U.btn(t(o[0], o[1]), () => { if (o[2]) { score++; U.good(); } else U.bad(t('সঠিক: ', 'Answer: ') + t(q[2], q[3])); k++; setTimeout(() => root.isConnected && quiz(), 900); }))); }
+      opts.forEach(o => B.querySelector('#bdO').append(U.btn(t(o[0], o[1]), () => { if (o[2]) { score++; U.good(); } else U.bad(t('সঠিক: ', 'Answer: ') + t(q[2], q[3])); k++; U.after(() => root.isConnected && quiz(), 900); }))); }
     root.querySelector('#bdM').append(U.seg([['time', t('📜 সময়রেখা', '📜 Timeline')], ['div', t('🗺️ আট বিভাগ', '🗺️ 8 divisions')], ['quiz', t('🌸 প্রতীক কুইজ', '🌸 Symbols quiz')]], mode, m => { mode = m; k = 0; score = 0; Snd.play('whoosh'); ({ time, div, quiz })[m](); }));
     time();
   }

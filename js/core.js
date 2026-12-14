@@ -184,6 +184,18 @@
   };
   let parts = [], raf = 0;
 
+  // ---------------- টুলের ঝুলে থাকা টাইমার ----------------
+  // কোনো টুল setTimeout দিয়ে পরে কিছু আঁকতে চাইলে আর ততক্ষণে অন্য টুলে চলে গেলে, পুরোনো কাজটা নতুন পাতায় ত্রুটি ঘটাত।
+  // তাই টুলের ফাইল (tools/…) থেকে সরাসরি বানানো টাইমার মনে রাখা হয়, আর টুল বদলালে সেগুলো বাতিল হয়।
+  const _st = window.setTimeout.bind(window), _ct = window.clearTimeout.bind(window), toolTimers = new Set();
+  window.setTimeout = function (f, ms, ...a) {
+    let id; const fn = typeof f === 'function' ? (...x) => { toolTimers.delete(id); return f(...x); } : f;
+    id = _st(fn, ms, ...a);
+    try { const st = (new Error().stack || '').split('\n').filter(l => l.trim() && !/^Error/.test(l)), caller = st[1] || ''; /* [0] = এই ফাংশন, [1] = যে ডেকেছে */ if (/\/tools\//.test(caller)) toolTimers.add(id); } catch (e) {}
+    return id;
+  };
+  const clearToolTimers = () => { toolTimers.forEach(i => _ct(i)); toolTimers.clear(); };
+
   // ---------------- রেজিস্ট্রি ----------------
   window.Lab = {
     U, CATS, SUBJECTS, tools, voiceOn: store.get('voice', true), lang: LANG, T,
@@ -269,6 +281,7 @@
 
   function route() {
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+    clearToolTimers();
     try { speechSynthesis.cancel(); } catch (e) {}
     const id = location.hash.slice(1), t = tools.find(x => x.id === id);
     $('#home').hidden = !!t; $('#tool').hidden = !t;

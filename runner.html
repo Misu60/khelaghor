@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- “পাইথন শেখো” টুলের কোড চালানোর আলাদা, তালাবদ্ধ ফ্রেম।
+     sandbox="allow-scripts" (allow-same-origin নয়) দিয়ে খোলা হয় — তাই শিশুর লেখা কোড অ্যাপের ডেটা, পাতা বা কুকি ছুঁতে পারে না,
+     নেটওয়ার্কেও যেতে পারে না (connect-src 'none')। মূল অ্যাপ eval ছাড়া চলে; শুধু এখানে কোড চালানোর অনুমতি আছে। -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xdc1SwUiFHhEqoi6KXFDNICkdPsgagyDKIQMisnUKhg=' 'unsafe-eval'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>runner</title></head><body>
+<script>(function () {
+  'use strict';
+  addEventListener('message', function (e) {
+    if (e.source !== parent) return;
+    var m = e.data || {}, to = e.origin;
+    if (m.type !== 'run' || typeof m.js !== 'string' || m.js.length > 50000) return;
+    var out = [], ticks = 0, err = null;
+    var fmt = function (v) { return v === true ? 'True' : v === false ? 'False' : v == null ? 'None' : Array.isArray(v) ? '[' + v.map(function (x) { return typeof x === 'string' ? "'" + x + "'" : fmt(x); }).join(', ') + ']' : typeof v === 'number' && !Number.isInteger(v) ? String(Math.round(v * 1e10) / 1e10) : String(v); };
+    var env = {
+      print: function () { if (out.length < 2000) out.push([].slice.call(arguments).map(fmt).join(' ')); },
+      range: function (a, b, c) { if (b === undefined) { b = a; a = 0; } c = c || 1; var r = []; for (var i = a; c > 0 ? i < b : i > b; i += c) { r.push(i); if (r.length > 1e5) break; } return r; },
+      len: function (x) { return x.length; }, str: function (x) { return fmt(x); }, int: function (x) { return Math.trunc(+x); }, float: function (x) { return +x; }, abs: Math.abs,
+      max: function () { var a = [].slice.call(arguments); return Math.max.apply(null, a.length === 1 ? a[0] : a); },
+      min: function () { var a = [].slice.call(arguments); return Math.min.apply(null, a.length === 1 ? a[0] : a); },
+      sum: function (a) { return a.reduce(function (s, x) { return s + x; }, 0); },
+      round: function (x, d) { return d ? Math.round(x * Math.pow(10, d)) / Math.pow(10, d) : Math.round(x); },
+      __it: function (x) { return typeof x === 'string' ? Array.from(x) : x; },
+      __tick: function () { if (++ticks > 200000) throw new Error(String(m.loopMsg || 'infinite loop').slice(0, 200)); }
+    };
+    try { var f = new Function(Object.keys(env).join(','), '"use strict";\n' + m.js); f.apply(null, Object.keys(env).map(function (k) { return env[k]; })); }
+    catch (x) { err = { syntax: x instanceof SyntaxError, message: String((x && x.message) || x).slice(0, 300) }; }
+    parent.postMessage({ type: 'ran', id: m.id, out: out, err: err }, to);
+  });
+  parent.postMessage({ type: 'ready' }, '*');
+})();
+</script>
+</body></html>

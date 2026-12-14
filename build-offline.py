@@ -32,6 +32,8 @@ def js(m):
     code = local(m.group(1)).replace('</script', '<\\/script')
     return '<script>/* ' + m.group(1).split('?')[0] + ' */\n' + code + '\n</script>'
 
+# অনলাইন সংস্করণের CSP শুধু আলাদা ফাইলের স্ক্রিপ্ট চালাতে দেয়; এক-ফাইলে সব স্ক্রিপ্ট ভেতরে, তাই এখানে CSP-টা বাদ
+html = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?', '', html)
 out = re.sub(r'<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>', css, html)
 out = re.sub(r'<script[^>]*src="([^"]+)"[^>]*>\s*</script>', js, out)
 left = re.findall(r'(?:src|href)="(?!https?:|data:|#|mailto:)([^"]+\.(?:js|css))', out)

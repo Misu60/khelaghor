@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read   # শুধু পড়া — ন্যূনতম অনুমতি
 
 jobs:
   android:
@@ -43,6 +43,14 @@ jobs:
           CODE=$((MA*10000 + MI*100 + PA))
           sed -i -E "s/versionCode [0-9]+/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$V\"/" android/app/build.gradle
           sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/" android/variables.gradle
+          # অনুমতি: ক্যামেরা (স্ক্যান), মাইক (ভয়েস), নোটিফিকেশন (রিমাইন্ডার) — ব্যবহারকারী চাপলে তবেই চাওয়া হয়
+          M=android/app/src/main/AndroidManifest.xml
+          for P in CAMERA RECORD_AUDIO POST_NOTIFICATIONS; do grep -q "android.permission.$P\"" $M || sed -i "s#<application#<uses-permission android:name=\"android.permission.$P\" />\n    <application#" $M; done
+          grep -q 'android.hardware.camera' $M || sed -i 's#<application#<uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application#' $M
+          # নিরাপত্তা: শুধু https, অ্যাপের ডেটা ক্লাউড-ব্যাকআপে নয়
+          sed -i 's#<application#<application android:usesCleartextTraffic="false" android:allowBackup="false"#' $M
+          sed -i 's/android:allowBackup="true"//' $M
+          grep -n "permission\|application" $M
           for s in 48:mdpi 72:hdpi 96:xhdpi 144:xxhdpi 192:xxxhdpi; do
             px=${s%%:*}; dpi=${s##*:}; dir=android/app/src/main/res/mipmap-$dpi
             mkdir -p $dir; cp icons/icon-$px.png $dir/ic_launcher.png; cp icons/icon-$px.png $dir/ic_launcher_round.png; cp icons/icon-$px.png $dir/ic_launcher_foreground.png
@@ -67,6 +75,10 @@ jobs:
             -Pandroid.injected.signing.store.password="$KS_PASS" \
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASS"
+
+      - name: সাইনের চাবি মুছে ফেলা
+        if: always()
+        run: rm -f android/release.keystore
 
       - uses: actions/upload-artifact@v4
         with:

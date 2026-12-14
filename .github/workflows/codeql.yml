@@ -1,0 +1,19 @@
+# CodeQL — প্রতিটা push-এ আর সপ্তাহে একবার কোডে নিরাপত্তা-ত্রুটি (XSS, ইনজেকশন ইত্যাদি) খোঁজে
+name: নিরাপত্তা স্ক্যান (CodeQL)
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+  schedule: [{ cron: '23 3 * * 1' }]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3

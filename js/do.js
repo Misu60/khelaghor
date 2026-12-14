@@ -17,6 +17,8 @@ window.LAB_DO_SUBJ = {
   heritage: ['একজন বিজ্ঞানীর আবিষ্কার আজকের কোন জিনিসে কাজে লাগে খুঁজে বের করো।|বন্ধুকে একটা মজার তথ্য বলো।', 'Find where one scientist’s idea is used today.|Tell a friend one fun fact.']
 };
 window.LAB_DO = {
+  'smart-coach': ['কোচের আজকের পরিকল্পনার প্রথম টুলটা এখনই খোলো আর একবার জেতো।|কোচে রোজকার রিমাইন্ডার চালু করো — যে সময়ে সাধারণত ফাঁকা থাকো।|জ্ঞান-সহায়কে আজ স্কুলে যা পড়েছ তার নাম লিখে দেখো কোন টুলে খেলে শেখা যায়।', 'Open the first tool in today’s plan and win once.|Turn on a daily reminder at a time you’re usually free.|Type what you studied at school today into the helper and see which tool teaches it.'],
+  'scan-read': ['বইয়ের যে লাইনটা কঠিন লাগে সেটা স্ক্যান করে শোনো, তারপর নিজে জোরে পড়ো।|একটা ইংরেজি সাইনবোর্ড বা প্যাকেটের লেখা স্ক্যান করে অর্থ বড় কাউকে জিজ্ঞেস করো।|আজকের ৩টা নতুন শব্দ বলে লেখো আর খাতায় রাখো।', 'Scan a hard line from your book, listen, then read it aloud yourself.|Scan an English sign or packet and ask an adult what it means.|Speak three new words from today to type them and save them in your notebook.'],
   'clock': ['আজ প্রতিটা খাবারের সময় দেয়ালের ঘড়ি দেখে সময় বলো।|সকাল-বিকাল মিলিয়ে নিজের দিনের রুটিন ঘড়ি এঁকে লেখো।', 'Read the wall clock at every meal today.|Draw your daily routine on a clock face.'],
   'clock-quiz': ['এলার্ম ছাড়া ৫ মিনিট পরপর ঘড়ি দেখে সময় বলো।|“২০ মিনিট পর কয়টা বাজবে?” — নিজেকে প্রশ্ন করো।', 'Tell the time every 5 minutes without help.|Ask: what time will it be in 20 minutes?'],
   'balance': ['রান্নাঘরে দুটো জিনিস হাতে নিয়ে কোনটা ভারী অনুমান করো, তারপর পাল্লায় মাপো।|সমীকরণ মানে দুই পাশ সমান — খাতায় একটা দাঁড়িপাল্লা এঁকে লেখো।', 'Guess which of two items is heavier, then weigh.|Draw an equation as a balance.'],

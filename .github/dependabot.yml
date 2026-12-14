@@ -1,0 +1,9 @@
+# নির্ভরতা (dependency) আর GitHub Actions-এর নিরাপত্তা-হালনাগাদ নিজে থেকে প্রস্তাব করবে
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

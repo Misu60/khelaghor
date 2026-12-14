@@ -12,7 +12,7 @@ Lab.register({
     const span = () => half ? Math.PI : 2 * Math.PI, start = () => half ? Math.PI : -Math.PI / 2;
     const P = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
     function draw() {
-      svg.innerHTML = ''; let a = start();
+      if (!svg.isConnected) return; svg.innerHTML = ''; let a = start();
       v.forEach((p, i) => { const b = a + p / 100 * span(), [x0, y0] = P(a, R), [x1, y1] = P(b, R), large = b - a > Math.PI ? 1 : 0;
         if (p > 0) U.svg('path', { d: half ? `M${P(a, R * .55)}L${x0} ${y0}A${R} ${R} 0 ${large} 1 ${x1} ${y1}L${P(b, R * .55)}A${R * .55} ${R * .55} 0 ${large} 0 ${P(a, R * .55)}Z` : p >= 100 ? `M${cx - R} ${cy}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0` : `M${cx} ${cy}L${x0} ${y0}A${R} ${R} 0 ${large} 1 ${x1} ${y1}Z`, fill: cols[i], stroke: 'var(--bg)', 'stroke-width': 3 }, svg);
         const [tx, ty] = P((a + b) / 2, R + 24); if (p > 3) { const t = U.svg('text', { x: tx, y: ty + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: cols[i] }, svg); t.textContent = U.bn(p) + '%'; }

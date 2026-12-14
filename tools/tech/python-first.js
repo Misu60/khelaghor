@@ -1,3 +1,19 @@
+// কোড-চালানোর তালাবদ্ধ ফ্রেম (runner.html, sandbox) — একবার বানানো হয়; অসীম লুপে আটকালে ফ্রেম ফেলে দিয়ে নতুন বানায়
+window.PYRUN = window.PYRUN || (function () {
+  let fr = null, ready = null, seq = 0;
+  function make() { if (fr) fr.remove(); fr = document.createElement('iframe'); fr.src = 'runner.html'; fr.setAttribute('sandbox', 'allow-scripts'); fr.hidden = true; fr.title = 'runner';
+    ready = new Promise((res, rej) => { const to = setTimeout(() => rej('nosandbox'), 4000); const on = e => { if (e.source === fr.contentWindow && e.data && e.data.type === 'ready') { clearTimeout(to); removeEventListener('message', on); res(); } }; addEventListener('message', on); });
+    document.body.appendChild(fr); }
+  return function (js, loopMsg) {
+    if (!fr) make(); const id = ++seq, f = fr;
+    return ready.then(() => new Promise((res, rej) => {
+      const to = setTimeout(() => { removeEventListener('message', on); fr = null; f.remove(); rej('timeout'); }, 5000);
+      const on = e => { if (e.source !== f.contentWindow || e.origin !== 'null' || !e.data || e.data.type !== 'ran' || e.data.id !== id) return; clearTimeout(to); removeEventListener('message', on);
+        res({ out: Array.isArray(e.data.out) ? e.data.out.map(String).slice(0, 2000) : [], err: e.data.err ? { syntax: !!e.data.err.syntax, message: String(e.data.err.message || '').slice(0, 300) } : null }); };
+      addEventListener('message', on); f.contentWindow.postMessage({ type: 'run', id, js, loopMsg }, '*');
+    }), e => { fr = null; throw e; });
+  };
+})();
 // পাইথনের প্রথম পাঠ — নিজে কোড লেখো, চালাও, ফলাফল দেখো (ছোট্ট পাইথন-ধাঁচের ইন্টারপ্রেটার, সব ব্রাউজারেই চলে)
 Lab.register({
   id: 'python-first', order: 455, name: 'পাইথনের প্রথম পাঠ', en: 'First steps in Python', zh: 'Python入门', cat: 'coding', grades: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
@@ -50,9 +66,16 @@ Lab.register({
       const fmt = v => v === true ? 'True' : v === false ? 'False' : v == null ? 'None' : Array.isArray(v) ? '[' + v.map(x => typeof x === 'string' ? "'" + x + "'" : fmt(x)).join(', ') + ']' : typeof v === 'number' && !Number.isInteger(v) ? String(Math.round(v * 1e10) / 1e10) : String(v);
       const env = { print: (...a) => { out.push(a.map(fmt).join(' ')); }, range: (a, b, c) => { if (b === undefined) { b = a; a = 0; } c = c || 1; const r = []; for (let i = a; c > 0 ? i < b : i > b; i += c) { r.push(i); if (r.length > 1e5) break; } return r; }, len: x => x.length, str: x => fmt(x), int: x => Math.trunc(+x), float: x => +x, abs: Math.abs, max: (...a) => Math.max(...(a.length === 1 ? a[0] : a)), min: (...a) => Math.min(...(a.length === 1 ? a[0] : a)), sum: a => a.reduce((s, x) => s + x, 0), round: (x, d) => d ? Math.round(x * 10 ** d) / 10 ** d : Math.round(x), __it: x => typeof x === 'string' ? [...x] : x, __tick: () => { if (++ticks > 200000) throw new Error(t('লুপ থামছে না! শর্তটা দেখো (অসীম লুপ)', 'The loop never stops! Check the condition (infinite loop)')); } };
       O.textContent = ''; O.style.color = '#8ce99a';
-      try { const js = compile(C.value); const f = new Function(...Object.keys(env), '"use strict";\n' + js.replace(/(\d)\s*\*\*\s*/g, '$1 ** ')); f(...Object.values(env)); }
-      catch (e) { out.push('❌ ' + (e instanceof SyntaxError ? t('লেখায় ভুল (সিনট্যাক্স) — উদ্ধৃতিচিহ্ন, বন্ধনী আর : দেখো', 'Syntax error — check quotes, brackets and :') : e.message)); O.style.color = '#ff8787'; Snd.play('bad'); }
-      let i = 0; const show = () => { if (!O.isConnected) return; if (i < out.length) { O.textContent += out[i++] + '\n'; Snd.play('tick', 1.3); setTimeout(show, 90); } else check(out); }; show(); }
+      const fail = (syntax, msg) => { out.push('❌ ' + (syntax ? t('লেখায় ভুল (সিনট্যাক্স) — উদ্ধৃতিচিহ্ন, বন্ধনী আর : দেখো', 'Syntax error — check quotes, brackets and :') : msg)); O.style.color = '#ff8787'; Snd.play('bad'); };
+      let js; try { js = compile(C.value).replace(/(\d)\s*\*\*\s*/g, '$1 ** '); } catch (e) { fail(e instanceof SyntaxError, e.message); return finish(); }
+      // নিরাপত্তা: কোড চলে আলাদা তালাবদ্ধ ফ্রেমে (runner.html) — অ্যাপের ডেটা ছুঁতে পারে না। এক-ফাইলের অফলাইন সংস্করণে সেই ফ্রেম নেই, তখন এখানেই চলে।
+      const loopMsg = t('লুপ থামছে না! শর্তটা দেখো (অসীম লুপ)', 'The loop never stops! Check the condition (infinite loop)');
+      const local = () => { try { const f = new Function(...Object.keys(env), '"use strict";\n' + js); f(...Object.values(env)); } catch (e) { fail(e instanceof SyntaxError, e.message); } finish(); };
+      if (location.protocol === 'file:') return local();
+      PYRUN(js, loopMsg).then(r => { r.out.forEach(l => out.push(l)); if (r.err) fail(r.err.syntax, r.err.message); finish(); }).catch(err => { if (err === 'nosandbox') return local(); fail(false, loopMsg); finish(); });
+      return;
+      function finish() {
+      let i = 0; const show = () => { if (!O.isConnected) return; if (i < out.length) { O.textContent += out[i++] + '\n'; Snd.play('tick', 1.3); setTimeout(show, 90); } else check(out); }; show(); } }
     function check(out) { const X = root.querySelector('#pyX'); if (out.some(l => l.startsWith('❌'))) { X.innerHTML = ''; return; } if (L[li][4](out)) { if (!stars.includes(li)) { stars.push(li); U.store.set('pyStars', stars); tabs(); } X.innerHTML = `<p style="font-size:18px">⭐ ${t('চ্যালেঞ্জ পূর্ণ!', 'Challenge complete!')}</p>`; U.win(); } else { X.innerHTML = `<p class="hint">${t('কোড চলেছে ✅ এবার চ্যালেঞ্জটা পূরণ করো।', 'The code ran ✅ Now complete the challenge.')}</p>`; Snd.play('good'); } }
     function tabs() { const T = root.querySelector('#pyL'); T.innerHTML = ''; L.forEach((l, i) => T.append(U.btn((stars.includes(i) ? '⭐' : '') + U.bn(i + 1), () => { li = i; lesson(); }, i === li ? 'pri sm' : 'sm'))); }
     function lesson() { const l = L[li]; root.querySelector('#pyI').innerHTML = `<b style="font-size:20px">${U.esc(l[0])}</b><p>${U.esc(l[1])}</p><p>🎯 ${U.esc(l[3])}</p>`; C.value = l[2]; O.textContent = ''; root.querySelector('#pyX').innerHTML = ''; tabs(); Snd.play('whoosh'); }

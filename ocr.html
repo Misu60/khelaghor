@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- লেখা চেনার (OCR) আলাদা, তালাবদ্ধ ফ্রেম।
+     sandbox="allow-scripts" দিয়ে খোলা হয় (allow-same-origin নয়), তাই এখানকার কোড অ্যাপের localStorage, কুকি বা পাতা ছুঁতে পারে না।
+     শুধু postMessage-এ পাঠানো ছবিটা পড়ে লেখা ফেরত দেয়। ছবি ডিভাইসের ভেতরেই পড়া হয়।
+     OCR প্রোগ্রাম: tesseract.js 5.1.1 (Apache-2.0), jsDelivr থেকে একবার নামে। ভাষা: চীনা, বাংলা, ইংরেজি, আরবি। -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-59/6RmsZVFOtYe96KifYlJqLcns2jGp1M9L2UM9Ez+0=' https://cdn.jsdelivr.net 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src https://cdn.jsdelivr.net blob: data:; img-src blob: data:">
+<meta name="referrer" content="no-referrer">
+<title>OCR</title></head><body>
+<script>(function () {
+  'use strict';
+  var V = '5.1.1', worker = null, langs = '';
+  function load() {
+    return new Promise(function (res, rej) {
+      if (self.Tesseract) return res();
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@' + V + '/dist/tesseract.min.js';
+      s.crossOrigin = 'anonymous'; s.onload = res; s.onerror = function () { rej(new Error('load')); };
+      document.head.appendChild(s);
+    });
+  }
+  addEventListener('message', function (e) {
+    if (e.source !== parent) return;
+    var m = e.data || {}, to = e.origin;
+    if (m.type !== 'ocr' || !(m.img instanceof Blob) || m.img.size > 8e6) return;
+    var post = function (x) { x.id = m.id; parent.postMessage(x, to); };
+    load().then(function () {
+      var OK = ['chi_sim', 'chi_sim+eng', 'eng', 'ben', 'ben+eng', 'ara', 'ara+eng'], L = OK.indexOf(m.lang) >= 0 ? m.lang : 'eng';
+      if (worker && langs === L) return worker;
+      return (worker ? worker.terminate() : Promise.resolve()).then(function () {
+        return Tesseract.createWorker(L, 1, { cacheMethod: 'none', logger: function (x) { post({ type: 'prog', s: String(x.status || ''), p: +x.progress || 0 }); } });
+      }).then(function (w) { worker = w; langs = L; return w; });
+    }).then(function (w) { return w.recognize(m.img); })
+      .then(function (r) { post({ type: 'done', text: String((r && r.data && r.data.text) || '').slice(0, 4000) }); })
+      .catch(function (err) { post({ type: 'err', msg: String((err && err.message) || err).slice(0, 200) }); });
+  });
+  parent.postMessage({ type: 'ready' }, '*');
+})();
+</script>
+</body></html>

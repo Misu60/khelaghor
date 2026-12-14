@@ -2,6 +2,8 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2/eMF2o1jThfUvJwhEnRJ/acjCQ0au63Jjto5R9PahE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>খেলাঘর (Khelaghor) — প্রাইভেসি পলিসি / Privacy Policy</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -18,17 +20,21 @@ h1{font-size:26px}h2{font-size:20px;margin-top:28px;border-top:2px solid #eee;pa
 <p class="tabs"><button class="on" data-l="bn">বাংলা</button> <button data-l="en">English</button></p>
 <article lang="bn" id="bn">
 <h1>খেলাঘর (Khelaghor) — প্রাইভেসি পলিসি</h1>
-<p>সর্বশেষ হালনাগাদ: ২০২৬-১২-০৯</p>
-<div class="box"><b>সংক্ষেপে:</b> এই অ্যাপ কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না, কোথাও পাঠায় না, বিক্রি করে না। কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট খুলতে হয় না, কোনো ট্র্যাকিং বা অ্যানালিটিক্স নেই।</div>
+<p>সর্বশেষ হালনাগাদ: ২০২৬-১২-১৪</p>
+<div class="box"><b>সংক্ষেপে:</b> এই অ্যাপ কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না, কোথাও পাঠায় না, বিক্রি করে না। কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট খুলতে হয় না, কোনো ট্র্যাকিং বা অ্যানালিটিক্স নেই। (শুধু “এখন কতজন লাইভ” গোনার জন্য একটা নামহীন সংকেত যায় — নিচে দেখো, চাইলে বন্ধ করা যায়।)</div>
 <h2>১. কী তথ্য রাখা হয়</h2>
 <p>তোমার পছন্দ (ভাষা, সাউন্ড চালু/বন্ধ), প্রিয় ও সম্প্রতি খোলা টুল, খেলার স্কোর, নিজের বানানো ফ্ল্যাশকার্ড, ভালো কাজের তারকা — এগুলো শুধু তোমার নিজের ডিভাইসের ব্রাউজারে (localStorage) থাকে। আমরা (ডেভেলপার) এগুলো দেখতে পাই না। ব্রাউজারের “সাইট ডেটা মুছুন” দিলে বা অ্যাপ আনইনস্টল করলে সব মুছে যায়।</p>
 <h2>২. কী তথ্য পাঠানো হয়</h2>
 <p>কোনো ব্যক্তিগত তথ্য পাঠানো হয় না। অ্যাপ খুললে শুধু অ্যাপের নিজের ফাইল (আর নতুন ভার্সন আছে কিনা জানতে <code>version.json</code>) ডাউনলোড হয়। লেখার সুন্দর ফন্ট দেখানোর জন্য Google Fonts থেকে ফন্ট ফাইল আসে। এই সার্ভারগুলো সাধারণ ওয়েবসাইটের মতো তোমার IP ঠিকানা দেখতে পারে, কিন্তু আমরা কোনো লগ রাখি না।</p>
+<p><b>এখন কতজন লাইভ:</b> ওপরের সবুজ চিপে দেখায় এই মুহূর্তে কতজন খেলাঘর খুলে রেখেছে। এর জন্য প্রতিটা খোলা ট্যাব একটা এলোমেলো, একবারের আইডি আর মহাদেশের নাম (যেমন “Asia”) একটা খোলা MQTT সার্ভারে (broker.emqx.io, না পেলে broker.hivemq.com বা test.mosquitto.org) পাঠায়। নাম, দেশ, শহর, খেলার তথ্য — কিছুই যায় না। সেই সার্ভার সংযোগের IP দেখতে পারে। চিপে চেপে “আমাকে গোনায় ধরো না” দিলে কোনো সংযোগই হয় না।</p>
+<p><b>স্মার্ট কোচ:</b> রোজকার পরিকল্পনা, পরামর্শ, কখন খেলো — সব হিসাব শুধু এই ডিভাইসে হয়, কোথাও যায় না।</p>
 <p>পাসওয়ার্ড, হ্যাশ বা লেখা পরীক্ষার টুলে তুমি যা লেখো, তা শুধু তোমার ডিভাইসেই হিসাব হয় — কোথাও পাঠানো হয় না।</p>
 <h2>৩. কণ্ঠ ও শব্দ</h2>
-<p>“পড়ে শোনাও” ফিচার তোমার ডিভাইসের নিজস্ব টেক্সট-টু-স্পিচ ব্যবহার করে। মাইক্রোফোন, ক্যামেরা, অবস্থান (লোকেশন) বা কন্টাক্ট — কোনোটাই অ্যাপ ব্যবহার করে না।</p>
+<p>“পড়ে শোনাও” ফিচার তোমার ডিভাইসের নিজস্ব টেক্সট-টু-স্পিচ ব্যবহার করে। অবস্থান (লোকেশন) বা কন্টাক্ট অ্যাপ কখনো ব্যবহার করে না।</p>
+<p><b>ক্যামেরা ও মাইক্রোফোন</b> শুধু “স্ক্যান করে পড়ে শোনাও”, “স্মার্ট কোচ” আর এমন টুলে, তুমি বোতাম চাপলে তবেই চালু হয়; টুল ছাড়লে বা অ্যাপ পেছনে গেলে সাথে সাথে বন্ধ। ছবি ফোনের ভেতরেই পড়া হয়, আপলোড হয় না; লেখা চেনার প্রোগ্রাম (tesseract.js) প্রথমবার jsDelivr থেকে নামে এবং আলাদা তালাবদ্ধ ফ্রেমে চলে। কথা থেকে লেখা ব্রাউজারের নিজের সুবিধা — কিছু ব্রাউজার (যেমন Chrome) অডিও তাদের সার্ভারে পাঠিয়ে লেখা বানায়। ছোটরা বড়দের সাথে মিলে এগুলো ব্যবহার করলে ভালো।</p>
+<p><b>রিমাইন্ডার:</b> চালু করলে ডিভাইসের নিজের নোটিফিকেশন বা ক্যালেন্ডার ব্যবহার হয়।</p>
 <h2>৪. শিশুদের গোপনীয়তা</h2>
-<p>অ্যাপটি শিশুদের জন্যও তৈরি। আমরা জেনেশুনে কোনো শিশুর কাছ থেকে ব্যক্তিগত তথ্য সংগ্রহ করি না। অ্যাপে চ্যাট, অন্য ব্যবহারকারীর সাথে যোগাযোগ, কেনাকাটা বা বিজ্ঞাপন নেই।</p>
+<p>অ্যাপটি শিশুদের জন্যও তৈরি। আমরা জেনেশুনে কোনো শিশুর কাছ থেকে ব্যক্তিগত তথ্য সংগ্রহ করি না। অ্যাপে চ্যাট, অন্য ব্যবহারকারীর সাথে যোগাযোগ, কেনাকাটা বা বিজ্ঞাপন নেই। লাইভ-গোনায় শুধু একটা সংখ্যা দেখা যায় — কে আছে তা কেউ দেখতে পায় না।</p>
 <h2>৫. ওপেন সোর্স</h2>
 <p>অ্যাপের সম্পূর্ণ কোড উন্মুক্ত (MIT লাইসেন্স) — যে কেউ যাচাই করে দেখতে পারেন যে কোনো তথ্য সংগ্রহ হয় না: https://github.com/Misu60/khelaghor</p>
 <h2>৬. পরিবর্তন ও যোগাযোগ</h2>
@@ -36,17 +42,21 @@ h1{font-size:26px}h2{font-size:20px;margin-top:28px;border-top:2px solid #eee;pa
 </article>
 <article lang="en" id="en" hidden>
 <h1>খেলাঘর (Khelaghor) — Privacy Policy</h1>
-<p>Last updated: 2026-12-09</p>
-<div class="box"><b>In short:</b> this app does not collect, send or sell any personal information. No ads, no accounts, no tracking, no analytics.</div>
+<p>Last updated: 2026-12-14</p>
+<div class="box"><b>In short:</b> this app does not collect, send or sell any personal information. No ads, no accounts, no tracking, no analytics. (Only an anonymous signal for the “people live now” count — see below; it can be turned off.)</div>
 <h2>1. What is stored</h2>
 <p>Your settings (language, sound on/off), favourite and recent tools, game scores, flashcards you create, good-deed stars — stored only in your own device’s browser (localStorage). We (the developers) cannot see it. Clearing site data or uninstalling the app deletes it.</p>
 <h2>2. What is sent</h2>
 <p>No personal information is sent. Opening the app only downloads the app’s own files (and <code>version.json</code> to check for updates). Font files are loaded from Google Fonts to display text nicely. Like any website, these servers can see your IP address, but we keep no logs.</p>
+<p><b>People live now:</b> the green chip shows how many people have Khelaghor open right now. Each open tab sends a random one-time ID and its continent (e.g. “Asia”) to a public MQTT server (broker.emqx.io, falling back to broker.hivemq.com or test.mosquitto.org). No name, country, city or game data is sent. That server can see the connection’s IP. Tap the chip and choose “Don’t count me” to make no connection at all.</p>
+<p><b>Smart coach:</b> the daily plan, tips and study times are all worked out on this device and never sent.</p>
 <p>Anything you type into the password, hash or writing tools is processed only on your device and never sent anywhere.</p>
 <h2>3. Voice and sound</h2>
-<p>“Read aloud” uses your device’s built-in text-to-speech. The app does not use the microphone, camera, location or contacts.</p>
+<p>“Read aloud” uses your device’s built-in text-to-speech. The app never uses location or contacts.</p>
+<p><b>Camera and microphone</b> turn on only in tools like “Scan & read aloud” and “Smart coach”, only when you tap the button, and stop as soon as you leave the tool or the app goes to the background. Photos are read on the device, never uploaded; the text reader (tesseract.js) downloads from jsDelivr the first time and runs in a separate locked frame. Speech-to-text is the browser’s own feature — some browsers (e.g. Chrome) send the audio to their servers. Younger children should use these with an adult.</p>
+<p><b>Reminders</b> use your device’s own notifications or calendar.</p>
 <h2>4. Children’s privacy</h2>
-<p>The app is designed for children too. We do not knowingly collect personal information from children. There is no chat, no contact with other users, no purchases and no advertising.</p>
+<p>The app is designed for children too. We do not knowingly collect personal information from children. There is no chat, no contact with other users, no purchases and no advertising. The live count shows only a number — nobody can see who is online.</p>
 <h2>5. Open source</h2>
 <p>The full source code is open (MIT licence), so anyone can check that no data is collected: https://github.com/Misu60/khelaghor</p>
 <h2>6. Changes and contact</h2>

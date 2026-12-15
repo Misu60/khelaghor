@@ -5,7 +5,7 @@
 <!-- নিরাপত্তা: শুধু অ্যাপের নিজের স্ক্রিপ্ট চলে; eval, প্লাগইন, ফর্ম-জমা নিষেধ; শুধু তালিকাভুক্ত সার্ভারে সংযোগ। বিস্তারিত SECURITY.md -->
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.13.3">
+<meta name="app-version" content="1.13.4">
 <meta name="application-name" content="খেলাঘর">
 <meta name="apple-mobile-web-app-title" content="খেলাঘর">
 <meta name="pwa-site" content="https://misu60.github.io/khelaghor/">
@@ -8776,6 +8776,9 @@ Lab.register({
  *  - 📌 বোতাম → নতুন নোট। ওপরের দাগ ধরে টেনে (drag) যেকোনো জায়গায় রাখো; নোট সবসময় সবকিছুর সামনে থাকে।
  *  - যে নোটে চাপো সেটা সবার সামনে চলে আসে; রং বদলাও, ছোট করে গুটিয়ে রাখো, কোণ টেনে বড়-ছোট করো।
  *  - সব পাতায় দেখা যায়; চাইলে সব একসাথে লুকিয়ে রাখা যায়।
+ *  - ✍️ হাতে লেখা: আঙুল বা কলম দিয়ে নোটে লেখো/আঁকো (↶ শেষ দাগ মোছো, 🗑 সব মোছো, রং বদলাও)।
+ *  - ফোনে কি-বোর্ড খুললে নোট নতুন করে আঁকা হয় না (তাই কি-বোর্ড নেমে যায় না); নোট কি-বোর্ডের নিচে পড়লে ওপরে সরে আসে।
+ *  - নোটে টাইপ করা অক্ষর অ্যাপের শর্টকাটে (স্পেস, ১-৪, তীর) যায় না।
  *  - শুধু এই ডিভাইসে জমা থাকে (localStorage), কোথাও পাঠানো হয় না। লেখা সবসময় সাধারণ লেখা হিসেবে বসে (HTML নয়), তাই নিরাপদ।
  * জমার চাবি: খেলাঘরে glab_sticky, HSK-এ hsk_sticky (অ্যাপ নিজে চিনে নেয়)
  */
@@ -8806,14 +8809,23 @@ Lab.register({
 .stHead:active{cursor:grabbing}.stGrip{flex:1;font-size:12px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:28px;display:flex;align-items:center}
 .stHead button{border:0;background:none;width:30px;height:30px;border-radius:8px;font-size:15px;cursor:pointer;color:#333;display:grid;place-items:center}
 .stHead button:hover,.stHead button:focus-visible{background:rgba(0,0,0,.1)}
-.stNote textarea{flex:1;border:0;background:transparent;resize:none;padding:6px 10px 10px;font:inherit;color:inherit;outline:none;min-height:60px}
-.stNote.min textarea,.stNote.min .stRs{display:none}.stNote.min{min-height:0;height:auto!important}
+.stNote textarea{flex:1;width:100%;border:0;background:transparent;resize:none;padding:6px 10px 10px;font:inherit;color:inherit;outline:none;min-height:60px}
+.stNote.min .stBody,.stNote.min .stRs{display:none}.stNote.min{min-height:0;height:auto!important}
 .stRs{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.18) 50%);border-radius:0 0 14px 0}
 .stNote .del.sure{background:#e03131;color:#fff}
 .stFab{position:fixed;right:12px;bottom:var(--st-bottom,84px);z-index:901;width:48px;height:48px;border-radius:50%;border:0;background:#ffe066;color:#5c4400;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
 .stFab b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#e03131;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
 .stMenu{position:fixed;right:12px;bottom:calc(var(--st-bottom,84px) + 56px);z-index:902;background:#fff;color:#222;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.3);padding:6px;display:grid;gap:2px;min-width:210px}
 .stMenu button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;cursor:pointer;color:#222}.stMenu button:hover{background:#f1f3f5}
+.stBody{position:relative;flex:1;display:flex;min-height:60px}
+.stBody textarea{position:relative;z-index:1}
+.stCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.stNote.draw .stCv{pointer-events:auto;touch-action:none;z-index:2;cursor:crosshair}
+.stNote.draw textarea{visibility:hidden}
+.stPen{display:none;gap:4px;align-items:center;padding:2px 6px 4px;flex-wrap:wrap}.stNote.draw .stPen{display:flex}.stNote.min .stPen{display:none}
+.stPen button{border:0;background:rgba(0,0,0,.08);min-width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;color:#222}
+.stPen .sw{width:24px;min-width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,0,0,.25)}.stPen .sw.on{outline:3px solid #222;outline-offset:1px}
+.stHead button.on{background:rgba(0,0,0,.18)}
 @media (prefers-reduced-motion:reduce){.stNote{transform:none}}
 @media print{.stLayer,.stFab,.stMenu{display:none}}`;
   document.head.appendChild(css);
@@ -8824,6 +8836,18 @@ Lab.register({
     el.style.left = clamp(n.x * W, 0, Math.max(0, W - Math.min(w, W))) + 'px';
     el.style.top = clamp(n.y * H, 0, Math.max(0, H - 40)) + 'px';
     if (!n.min && n.h) el.style.height = Math.min(n.h, H - 20) + 'px';
+  }
+  // পর্দার মাপ বদলালে (যেমন ফোনে কি-বোর্ড খুললে) নোট নতুন করে বানানো হয় না — শুধু জায়গা ঠিক করা হয়, তাই লেখার ঘরের ফোকাস থাকে
+  function reposition() {
+    if (!layer) return;
+    [...layer.children].forEach(el => { if (el._n && !el.contains(document.activeElement)) place(el, el._n); });
+    keepVisible();
+  }
+  // কি-বোর্ড খোলা নোটের ওপর পড়লে নোটটা সাময়িক ওপরে তুলে আনা (জমা হয় না)
+  function keepVisible() {
+    const a = document.activeElement, el = a && a.closest && a.closest('.stNote'); if (!el) return;
+    const vv = window.visualViewport, vh = vv ? vv.height + vv.offsetTop : innerHeight, r = el.getBoundingClientRect();
+    if (r.bottom > vh - 8) el.style.top = Math.max(vv ? vv.offsetTop + 4 : 4, el.offsetTop - (r.bottom - vh) - 12) + 'px';
   }
   function render() {
     if (!layer) return; layer.innerHTML = ''; layer.hidden = hidden;
@@ -8838,13 +8862,49 @@ Lab.register({
     const grip = document.createElement('span'); grip.className = 'stGrip'; grip.textContent = n.min ? (n.t.split('\n')[0].slice(0, 40) || L('নোট', 'Note')) : '⠿ ' + L('টেনে সরাও', 'drag');
     const mk = (txt, lbl, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.title = lbl; b.setAttribute('aria-label', lbl); if (cls) b.className = cls; b.onclick = e => { e.stopPropagation(); fn(b); }; return b; };
     head.append(grip,
-      mk('🎨', L('রং বদলাও', 'Change colour'), () => { n.c = (n.c + 1) % COLORS.length; el.style.background = COLORS[n.c]; save(); }),
+      mk('✍️', L('হাতে লেখো / টাইপ করো', 'Handwrite / type'), b => { n.draw = !n.draw; el.classList.toggle('draw', !!n.draw); b.classList.toggle('on', !!n.draw); if (n.min && n.draw) { n.min = false; save(true); return render(); } save(true); paint(); if (!n.draw) ta.focus(); }, n.draw ? 'on' : ''),
+      mk('🎨', L('কাগজের রং বদলাও', 'Change paper colour'), () => { n.c = (n.c + 1) % COLORS.length; el.style.background = COLORS[n.c]; save(); }),
       mk(n.min ? '▢' : '—', n.min ? L('খোলো', 'Expand') : L('গুটিয়ে রাখো', 'Minimise'), () => { n.min = !n.min; save(true); render(); }),
       mk('✕', L('মুছো (আবার চাপলে)', 'Delete (tap again)'), b => { if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = L('মুছবো?', 'Sure?'); window.setTimeout(() => { if (b.isConnected) { b.classList.remove('sure'); b.textContent = '✕'; } }, 2500); return; } notes = notes.filter(x => x !== n); save(true); render(); }, 'del'));
-    const ta = document.createElement('textarea'); ta.value = n.t; ta.maxLength = MAXT; ta.placeholder = L('জরুরি কথাটা লিখে রাখো…', 'Write the important thing…'); ta.setAttribute('aria-label', L('নোটের লেখা', 'Note text')); ta.spellcheck = false;
+    const ta = document.createElement('textarea'); ta.value = n.t; ta.maxLength = MAXT; ta.placeholder = L('জরুরি কথাটা লিখে রাখো… (✍️ চাপলে হাতে লেখা যায়)', 'Write the important thing… (✍️ to handwrite)'); ta.setAttribute('aria-label', L('নোটের লেখা', 'Note text')); ta.spellcheck = false;
     ta.oninput = () => { n.t = ta.value.slice(0, MAXT); n.at = Date.now(); save(); };
+    // নোটে টাইপ করা অক্ষর অ্যাপের শর্টকাটে যাবে না
+    ['keydown', 'keyup', 'keypress'].forEach(t => ta.addEventListener(t, e => e.stopPropagation()));
+    ta.addEventListener('focus', () => window.setTimeout(keepVisible, 350));
+    // হাতে লেখার ক্যানভাস — দাগগুলো বিন্দুর তালিকা হিসেবে জমা থাকে (ছবি নয়, তাই জায়গা কম লাগে)
+    const body = document.createElement('div'); body.className = 'stBody';
+    const cv = document.createElement('canvas'); cv.className = 'stCv'; cv.setAttribute('aria-label', L('হাতে লেখার জায়গা', 'Handwriting area'));
+    body.append(cv, ta);
+    if (!Array.isArray(n.s)) n.s = [];
+    const pen = document.createElement('div'); pen.className = 'stPen';
+    const INKS = ['#222222', '#c92a2a', '#1864ab', '#2b8a3e'];
+    if (!INKS.includes(n.ink)) n.ink = INKS[0];
+    INKS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (c === n.ink ? ' on' : ''); b.style.background = c; b.title = L('কালির রং', 'Ink colour'); b.setAttribute('aria-label', b.title); b.onclick = () => { n.ink = c; pen.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); save(); }; pen.appendChild(b); });
+    const pb = (txt, lbl, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.title = lbl; b.setAttribute('aria-label', lbl); b.onclick = fn; pen.appendChild(b); };
+    pb('↶', L('শেষ দাগটা মোছো', 'Undo last stroke'), () => { n.s.pop(); save(true); paint(); });
+    pb('🗑', L('সব আঁকা মোছো', 'Clear drawing'), () => { n.s = []; save(true); paint(); });
+    pb('⌨️', L('টাইপে ফেরো', 'Back to typing'), () => { n.draw = false; el.classList.remove('draw'); head.querySelector('button').classList.remove('on'); save(true); paint(); ta.focus(); });
+    function paint() {
+      const r = body.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!r.width || !r.height) return;
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineCap = g.lineJoin = 'round';
+      (n.s || []).forEach(st => { if (!Array.isArray(st) || st.length < 4) return; g.strokeStyle = typeof st[0] === 'string' ? st[0] : '#222'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(st[1], st[2]); for (let i = 3; i + 1 < st.length; i += 2) g.lineTo(st[i], st[i + 1]); if (st.length === 3) g.lineTo(st[1] + .1, st[2]); g.stroke(); });
+    }
+    const totalPts = () => n.s.reduce((a, st) => a + st.length, 0);
+    cv.addEventListener('pointerdown', e => {
+      if (!n.draw) return; e.preventDefault(); cv.setPointerCapture(e.pointerId);
+      const r = cv.getBoundingClientRect(), st = [n.ink, Math.round(e.clientX - r.left), Math.round(e.clientY - r.top)]; n.s.push(st);
+      const g = cv.getContext('2d'); let lx = st[1], ly = st[2];
+      const mv = ev => { if (totalPts() > 12000) return; const x = Math.round(ev.clientX - r.left), y = Math.round(ev.clientY - r.top); if (Math.abs(x - lx) + Math.abs(y - ly) < 2) return;
+        st.push(x, y); g.strokeStyle = n.ink; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(lx, ly); g.lineTo(x, y); g.stroke(); lx = x; ly = y; };
+      const up = () => { cv.removeEventListener('pointermove', mv); if (st.length < 5) st.push(st[1] + 1, st[2]); n.at = Date.now(); save(); paint(); };
+      cv.addEventListener('pointermove', mv); cv.addEventListener('pointerup', up, { once: true }); cv.addEventListener('pointercancel', up, { once: true });
+    });
+    if (window.ResizeObserver) new ResizeObserver(() => paint()).observe(body);
+    if (n.draw) el.classList.add('draw');
     const rs = document.createElement('div'); rs.className = 'stRs'; rs.title = L('টেনে বড়-ছোট করো', 'Drag to resize');
-    el.append(head, ta, rs);
+    el.append(head, pen, body, rs); el._n = n;
     el.addEventListener('pointerdown', () => { if ((n.z || 0) < topZ()) { n.z = topZ() + 1; el.style.zIndex = n.z; save(); } }, true);
     // টেনে সরানো
     head.addEventListener('pointerdown', e => {
@@ -8891,7 +8951,8 @@ Lab.register({
     document.body.append(layer, fab); render();
     document.addEventListener('pointerdown', e => { if (menu && !menu.contains(e.target) && e.target !== fab && !fab.contains(e.target)) closeMenu(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(render, 200); });
+    let rt = 0; const onRs = () => { clearTimeout(rt); rt = window.setTimeout(reposition, 150); };
+    addEventListener('resize', onRs); if (window.visualViewport) visualViewport.addEventListener('resize', onRs);
     addEventListener('storage', e => { if (e.key === KEY) { notes = load(); render(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

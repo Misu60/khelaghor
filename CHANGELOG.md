@@ -1,5 +1,8 @@
 # পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
+## v1.18.0 — 2026-12-15
+- feat: full English mode — no Bangla/English mixing when the language is switched
+
 ## v1.17.1 — 2026-12-15
 - fix: প্রতিটা স্তরে শুধু সেই বয়সের উপযোগী বিষয় ও টুল — ছোটদের ভাগে পদার্থ-রসায়ন-ইতিহাস নেই, উচ্চ মাধ্যমিকে ছোটদের খেলা নেই; 'সব স্তর'-এ সব একসাথে
 

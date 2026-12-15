@@ -2,6 +2,9 @@
 
 ধন্যবাদ! এই প্রকল্পের লক্ষ্য: প্রতিটি শিশু যেন হাতে-কলমে, খেলতে খেলতে অঙ্ক বোঝে।
 
+> **লাইসেন্স ও অবদান:** খেলাঘর PolyForm Noncommercial 1.0.0 লাইসেন্সে (© মো. মাহফুজুর রহমান, দেখো [`NOTICE.md`](NOTICE.md))। Pull Request পাঠালে তুমি সম্মতি দিচ্ছ যে তোমার অবদান এই প্রকল্পের লাইসেন্সে প্রকাশিত হবে, আর মালিক সেটা ভবিষ্যতে অন্য লাইসেন্সে (প্লে স্টোরের অ্যাপসহ) প্রকাশ করার অধিকার রাখবেন; বিনিময়ে তোমার নাম অবদানকারী হিসেবে থাকবে।
+> *By sending a pull request you agree that your contribution is published under this project’s licence and that the owner may also publish it under other terms (including the store app); you will be credited as a contributor.*
+
 ## নতুন টুল বানানোর ৪ ধাপ
 
 1. `tools/_template.js` কপি করে ঠিক বিষয়ের ফোল্ডারে রাখো (যেমন `tools/higher-math/parallel-lines.js`, `tools/physics/magnet.js`)।

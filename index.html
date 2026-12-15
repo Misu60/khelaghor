@@ -32,13 +32,15 @@
 </header>
 
 <main id="home">
+  <nav class="lvBar" id="lvBar" aria-label="স্তর বাছো"></nav>
   <section class="hero">
     <div>
       <h1 id="heroT">ছুঁয়ে, টেনে, খেলে — শেখো</h1>
+      <p class="heroTag" id="heroTag" aria-live="polite"></p>
       <p class="lead" id="heroL">প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক ও তার পরেও: গণিত, জ্যামিতি, বীজগণিত, ত্রিকোণমিতি, ক্যালকুলাস, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি, সাইবার নিরাপত্তা, মনে রাখার কৌশল আর ভালো মানুষ হওয়ার শিক্ষা — সবকিছু হাতে-কলমে খেলে শেখার উপকরণ, সাউন্ড আর অ্যানিমেশনসহ।</p>
       <input type="search" id="search" placeholder="খোঁজো: পিথাগোরাস, লেন্স, পর্যায় সারণি, ঘড়ি…" aria-label="টুল খোঁজো">
     </div>
-    <div class="heroArt" aria-hidden="true">
+    <div class="heroArt" id="heroArt" aria-hidden="true">
       <svg viewBox="0 0 320 220"><rect x="20" y="120" width="70" height="70" rx="12" fill="#1c7ed6"/><circle cx="160" cy="150" r="42" fill="#fab005"/><path d="M160 150 L160 108 A42 42 0 0 1 200 162 Z" fill="#e8590c"/><polygon points="250,190 290,120 310,190" fill="#0ca678"/><g font-family="Baloo Da 2" font-weight="800" font-size="34"><text x="36" y="70" fill="#d6336c">১+২</text><text x="140" y="60" fill="#7048e8">½</text><text x="230" y="80" fill="#1c7ed6">∫dx</text></g><circle cx="55" cy="155" r="6" fill="#fff"/><circle cx="270" cy="40" r="8" fill="#fab005"/></svg>
     </div>
   </section>
@@ -49,7 +51,7 @@
   <div class="meta"><span id="count"></span></div>
   <div class="grid" id="grid"></div>
   <footer class="foot">
-    <p id="footA"><b>ওপেন সোর্স (MIT)</b> — যে কেউ নতুন টুল যোগ করতে পারো। প্রতিটি টুল <code>tools/বিষয়/</code> ফোল্ডারে একটি আলাদা ফাইল। নির্দেশনা: <code>CONTRIBUTING.md</code>। গোপনীয়তা: কোনো বিজ্ঞাপন নেই, কোনো তথ্য সংগ্রহ নেই, সব কিছু তোমার ডিভাইসেই থাকে — <a href="privacy.html">প্রাইভেসি পলিসি</a>।</p>
+    <p id="footA"><b>© ২০২৬ মো. মাহফুজুর রহমান</b> · সোর্স কোড উন্মুক্ত, শুধু অবাণিজ্যিক ব্যবহারের জন্য (PolyForm Noncommercial) — বিক্রি বা বিজ্ঞাপন দিয়ে আয় নিষেধ। যে কেউ নতুন টুল যোগ করতে পারো। প্রতিটি টুল <code>tools/বিষয়/</code> ফোল্ডারে একটি আলাদা ফাইল। নির্দেশনা: <code>CONTRIBUTING.md</code>। গোপনীয়তা: কোনো বিজ্ঞাপন নেই, কোনো তথ্য সংগ্রহ নেই, সব কিছু তোমার ডিভাইসেই থাকে — <a href="privacy.html">প্রাইভেসি পলিসি</a>।</p>
     <p>অনুপ্রেরণা: চীনের স্কুলে ব্যবহৃত "互动教具" (ইন্টারঅ্যাকটিভ শিক্ষা উপকরণ) মিনি-অ্যাপ। সব নকশা, আইকন, লেখা ও সাউন্ড এই প্রকল্পের জন্য নতুন করে তৈরি। পর্যায় সারণির ভর আনুমানিক; ইলেকট্রন বিন্যাস আউফবাউ নিয়মে হিসাব করা।</p>
   </footer>
 </main>
@@ -74,6 +76,7 @@
 <script src="js/tour.js?v=1.15.0"></script>
 <script src="js/ar-bn.js?v=1.15.0"></script>
 <script src="js/kvoice.js?v=1.15.0"></script>
+<script src="js/levels.js?v=1.15.0"></script>
 <script src="js/cvkit.js?v=1.15.0"></script>
 <script src="js/worldmap.js?v=1.15.0"></script>
 <script src="js/histmap.js?v=1.15.0"></script>

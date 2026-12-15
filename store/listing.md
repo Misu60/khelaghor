@@ -9,7 +9,7 @@
 **ছোট বিবরণ (৮০ অক্ষর):** গণিত, বিজ্ঞান, কোডিং, মনে রাখার কৌশল — ছুঁয়ে, টেনে, খেলে শেখো। ফ্রি, বিজ্ঞাপন নেই।
 
 **পূর্ণ বিবরণ:**
-খেলাঘর একটি সম্পূর্ণ ফ্রি, বিজ্ঞাপনমুক্ত ও ওপেন সোর্স শিক্ষা অ্যাপ। বই পড়ে যা কঠিন লাগে, এখানে তা হাতে নেড়েচেড়ে দেখা যায় — সাউন্ড আর অ্যানিমেশনসহ। বাংলা ও ইংরেজি দুই ভাষাতেই চলে।
+খেলাঘর একটি সম্পূর্ণ ফ্রি, বিজ্ঞাপনমুক্ত শিক্ষা অ্যাপ, যার সোর্স কোড পড়ার জন্য উন্মুক্ত। বই পড়ে যা কঠিন লাগে, এখানে তা হাতে নেড়েচেড়ে দেখা যায় — সাউন্ড আর অ্যানিমেশনসহ। বাংলা ও ইংরেজি দুই ভাষাতেই চলে।
 
 🔢 প্রাথমিক গণিত — দশের ফ্রেম, অ্যাবাকাস, ভগ্নাংশের পিঠা, ঘড়ি, জ্যামিতি বোর্ড, নামতার খেলা, ধাঁধা
 📐 মাধ্যমিক ও উচ্চতর গণিত — পিথাগোরাসের চোখে-দেখা প্রমাণ, সম্পাদ্য, বীজগণিতের সূত্র, ত্রিকোণমিতি, অন্তরীকরণ ও যোগজীকরণ
@@ -22,7 +22,7 @@
 
 ✅ ইন্টারনেট ছাড়াও চলে ✅ কোনো অ্যাকাউন্ট লাগে না ✅ কোনো তথ্য সংগ্রহ নেই ✅ কম দামি ফোনেও চলে ✅ শিক্ষকেরা ক্লাসে প্রজেক্টরে দেখাতে পারেন
 
-ওপেন সোর্স (MIT): github.com/Misu60/khelaghor — যে কেউ নতুন খেলা যোগ করতে পারেন।
+সোর্স কোড (অবাণিজ্যিক লাইসেন্স): github.com/Misu60/khelaghor — © মো. মাহফুজুর রহমান।
 
 ## English (en-US)
 
@@ -31,7 +31,7 @@
 **Short description:** Maths, science, coding & memory skills — touch, drag and play. Free, no ads.
 
 **Full description:**
-Khelaghor is a completely free, ad-free and open-source learning app. Things that feel hard in a textbook become hands-on here — with sound and animation. Works in Bangla and English.
+Khelaghor is a completely free, ad-free learning app with publicly readable source code. Things that feel hard in a textbook become hands-on here — with sound and animation. Works in Bangla and English.
 
 🔢 Primary maths — ten frame, abacus, fraction cakes, clock, geoboard, times-table games, puzzles
 📐 Secondary & higher maths — a Pythagoras proof you can watch, constructions, identities, trigonometry, derivatives and integrals
@@ -44,7 +44,7 @@ Khelaghor is a completely free, ad-free and open-source learning app. Things tha
 
 ✅ Works offline ✅ No account ✅ No data collection ✅ Runs on low-cost phones ✅ Great for classroom projectors
 
-Open source (MIT): github.com/Misu60/khelaghor
+Source code (noncommercial licence): github.com/Misu60/khelaghor — © Md Mahfuzur Rahman
 
 **Category:** Education · **Target age:** 6–12, 13–15, 16–17, 18+ (mixed audience) · **Ads:** No · **In-app purchases:** No
 **Privacy policy URL:** https://misu60.github.io/khelaghor/privacy.html

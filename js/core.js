@@ -205,20 +205,42 @@
   };
 
   // ---------------- হোম পেজ ----------------
-  let subj = store.get('subj', 'all'), cat = 'all', band = 0, q = '', cleanup = null;
+  let subj = store.get('subj', 'all'), cat = 'all', band = 0, q = '', cleanup = null, lv = store.get('level', null), hero0 = null, tagI = 0;
+  const LV = () => (window.LEVELS || []).find(x => x.id === lv);
+  // ---------- স্তর (ছোটদের / মাধ্যমিক / উচ্চ মাধ্যমিক / বিশ্ববিদ্যালয়): রং, ছবি, শিরোনাম ----------
+  function renderLevel() {
+    const L = LV(), bar = $('#lvBar'), ht = $('#heroT'), hl = $('#heroL'), ha = $('#heroArt'), tg = $('#heroTag');
+    if (!bar || !ht) return;
+    if (!hero0) hero0 = { t: ht.innerHTML, l: hl.innerHTML, a: ha.innerHTML };
+    document.body.dataset.lv = L ? L.id : 'all';
+    const all = (window.LEVELS || []).concat([window.LEVEL_ALL || { id: 'all', ic: '🌈', bn: 'সব স্তর', en: 'All levels', sub: '', subEn: '' }]);
+    const first = lv === null;
+    bar.className = 'lvBar' + (first ? ' big' : '');
+    bar.innerHTML = (first ? `<h2>${T('তুমি কোন স্তরে পড়ো?', 'Which level are you at?')}</h2><p>${T('বাছলে খেলাঘর তোমার বয়সের মতো সেজে যাবে। পরে যেকোনো সময় বদলাতে পারবে।', 'Khelaghor will dress up for your age. You can change it any time.')}</p>` : '') +
+      '<div class="lvRow">' + all.map(x => `<button class="lvB lv-${x.id}${(L ? L.id : first ? '' : 'all') === x.id ? ' on' : ''}" data-lv="${x.id}"><span class="lvIc">${x.ic}</span><span><b>${esc(T(x.bn, x.en))}</b><small>${esc(T(x.sub, x.subEn))}</small></span></button>`).join('') + '</div>';
+    if (L) { ht.textContent = T(L.h1[0], L.h1[1]); hl.textContent = T(L.lead[0], L.lead[1]); ha.innerHTML = L.art; tagI = 0; tg.textContent = T(L.tags[0][0], L.tags[0][1]); tg.hidden = false; }
+    else { ht.innerHTML = hero0.t; hl.innerHTML = hero0.l; ha.innerHTML = hero0.a; tg.hidden = true; }
+  }
+  setInterval(() => { const L = LV(), tg = $('#heroTag'); if (!L || !tg || $('#home').hidden || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return; tg.classList.add('out'); setTimeout(() => { tagI = (tagI + 1) % L.tags.length; tg.textContent = T(L.tags[tagI][0], L.tags[tagI][1]); tg.classList.remove('out'); }, 350); }, 4200);
+  document.addEventListener('click', e => { const b = e.target.closest('#lvBar [data-lv]'); if (!b) return; lv = b.dataset.lv; store.set('level', lv); band = 0; Snd.play('magic'); home(); window.dispatchEvent(new Event('lab-level')); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   const catOf = t => CATS.find(c => c.id === t.cat) || CATS[0];
   const EN = () => window.LAB_EN || {};
   const nm = x => T(x.bn || x.name, x.en), tName = t => T(t.name, t.en || t.name), tDesc = t => T(t.desc || '', t.descEn || EN()[t.id] || t.desc || ''), N = n => LANG === 'en' ? n + ' tools' : bnD(n) + 'টি টুল';
   function home() {
-    const fav = store.get('fav', []), recent = store.get('recent', []), [, g0, g1] = BANDS[band];
-    $('#subjects').innerHTML = [{ id: 'all', bn: 'সব বিষয়', en: 'All subjects', sub: N(tools.length), c: '#1d2340', icon: '★' }].concat(SUBJECTS).map(s => { const n = s.id === 'all' ? tools.length : tools.filter(t => catOf(t).s === s.id).length; return `<button data-s="${s.id}" class="subj ${subj === s.id ? 'on' : ''}" style="--c:${s.c}"><span class="sIc">${s.icon}</span><span><b>${esc(nm(s))}</b><small>${s.id === 'all' ? esc(s.sub) : N(n) + ' · ' + esc(T(s.sub, s.subEn))}</small></span></button>`; }).join('');
+    renderLevel();
+    const L = LV(), fav = store.get('fav', []), recent = store.get('recent', []), [g0, g1] = L ? L.g : BANDS[band].slice(1), useG = L ? 1 : band;
+    const inLv = t => !useG || (t.grades || []).some(g => g >= g0 && g <= g1), lvTools = tools.filter(inLv);
+    if (subj !== 'all' && !lvTools.some(t => catOf(t).s === subj)) subj = 'all';
+    $('#subjects').innerHTML = [{ id: 'all', bn: 'সব বিষয়', en: 'All subjects', sub: N(lvTools.length), c: '#1d2340', icon: '★' }].concat(SUBJECTS.filter(s => lvTools.some(t => catOf(t).s === s.id))).map(s => { const n = s.id === 'all' ? lvTools.length : lvTools.filter(t => catOf(t).s === s.id).length; return `<button data-s="${s.id}" class="subj ${subj === s.id ? 'on' : ''}" style="--c:${s.c}"><span class="sIc">${s.icon}</span><span><b>${esc(nm(s))}</b><small>${s.id === 'all' ? esc(s.sub) : N(n) + ' · ' + esc(T(s.sub, s.subEn))}</small></span></button>`; }).join('');
     { let w = document.getElementById('subjWhy'); if (!w) { w = document.createElement('div'); w.id = 'subjWhy'; $('#subjects').after(w); } const sw = subj !== 'all' && (window.LAB_WHY_SUBJ || {})[subj], sj = SUBJECTS.find(x => x.id === subj);
       w.innerHTML = sw ? `<div class="whyCard sm"><div><h4>🎯 ${esc(nm(sj))} — ${T('কেন শিখব?', 'why learn it?')}</h4><p>${esc(LANG === 'en' ? sw[2] : sw[0])}</p></div><div><h4>🌍 ${T('কোথায় কাজে লাগে?', 'Where is it used?')}</h4><p>${esc(LANG === 'en' ? sw[3] : sw[1])}</p></div></div>` : ''; }
     const cats = CATS.filter(c => subj === 'all' || c.s === subj);
     if (cat !== 'all' && cat !== 'fav' && !cats.some(c => c.id === cat)) cat = 'all';
-    $('#chips').innerHTML = [['all', T('সব', 'All')], ['fav', T('★ প্রিয়', '★ Favourites')]].concat(cats.filter(c => tools.some(t => t.cat === c.id)).map(c => [c.id, nm(c)])).map(([id, t]) => { const c = CATS.find(c => c.id === id); return `<button data-c="${id}" class="${cat === id ? 'on' : ''}" style="${c ? '--c:' + c.c : ''}">${esc(t)}</button>`; }).join('');
+    $('#chips').innerHTML = [['all', T('সব', 'All')], ['fav', T('★ প্রিয়', '★ Favourites')]].concat(cats.filter(c => lvTools.some(t => t.cat === c.id)).map(c => [c.id, nm(c)])).map(([id, t]) => { const c = CATS.find(c => c.id === id); return `<button data-c="${id}" class="${cat === id ? 'on' : ''}" style="${c ? '--c:' + c.c : ''}">${esc(t)}</button>`; }).join('');
+    $('#grades').hidden = !!L;
     $('#grades').innerHTML = BANDS.map(([t], i) => `<button data-g="${i}" class="${band === i ? 'on' : ''}">${i && i < 5 ? T('শ্রেণি ', 'Class ') + t : t}</button>`).join('');
-    const list = tools.filter(t => (subj === 'all' || catOf(t).s === subj) && (cat === 'all' || (cat === 'fav' ? fav.includes(t.id) : t.cat === cat)) && (!band || (t.grades || []).some(g => g >= g0 && g <= g1)) && (!q || (t.name + ' ' + (t.en || '') + ' ' + (t.zh || '') + ' ' + (t.desc || '') + ' ' + tDesc(t) + ' ' + catOf(t).bn + ' ' + (catOf(t).en || '')).toLowerCase().includes(q.toLowerCase())));
+    const list = tools.filter(t => (subj === 'all' || catOf(t).s === subj) && (cat === 'all' || (cat === 'fav' ? fav.includes(t.id) : t.cat === cat)) && inLv(t) && (!q || (t.name + ' ' + (t.en || '') + ' ' + (t.zh || '') + ' ' + (t.desc || '') + ' ' + tDesc(t) + ' ' + catOf(t).bn + ' ' + (catOf(t).en || '')).toLowerCase().includes(q.toLowerCase())));
+    if (L) { const mg = t => Math.min(...(t.grades && t.grades.length ? t.grades : [99])), dir = L.id === 'kid' || L.id === 'mid' ? 1 : -1; list.sort((a, b) => dir * (mg(a) - mg(b))); } // স্তরের সবচেয়ে মানানসই টুল আগে
     $('#grid').innerHTML = list.length ? list.map(t => { const c = catOf(t); return `<a class="tile" href="#${t.id}" style="--c:${c.c}"><span class="ic">${t.icon || ''}</span><b>${esc(tName(t))}</b><small>${esc(tDesc(t))}</small>${fav.includes(t.id) ? '<i class="star">★</i>' : ''}</a>`; }).join('') : '<p class="empty">' + T('কিছু পাওয়া যায়নি। অন্য শব্দে খোঁজো বা ফিল্টার বদলাও।', 'Nothing found. Try another word or filter.') + '</p>';
     const rec = recent.map(id => tools.find(t => t.id === id)).filter(Boolean).slice(0, 6);
     $('#recent').innerHTML = rec.length ? '<span>' + T('সম্প্রতি খোলা:', 'Recently opened:') + '</span>' + rec.map(t => `<a href="#${t.id}">${esc(tName(t))}</a>`).join('') : '';
@@ -277,7 +299,7 @@
   vDraw(); vBtn.onclick = () => { Snd.play('click'); window.KVOICE ? KVOICE.panel(T, vToggle, () => Lab.voiceOn) : vToggle(); };
 
   // ভাষা বদল (বাংলা ⇄ English)
-  const STATIC = { '#heroT': ['ছুঁয়ে, টেনে, খেলে — শেখো', 'Touch, drag, play — learn'], '#heroL': [null, 'From class 1 to higher secondary and beyond: maths, geometry, algebra, trigonometry, calculus, physics, chemistry, technology, cyber security and memory skills — hands-on interactive tools with sound and animation. Free and open source.'], '#footA': [null, '<b>Open source (MIT)</b> — anyone can add a new tool. Each tool is one file in <code>tools/subject/</code>. Guide: <code>CONTRIBUTING.md</code>. Privacy: no ads, no tracking, nothing leaves your device — <a href="privacy.html">privacy policy</a>.'] };
+  const STATIC = { '#heroT': ['ছুঁয়ে, টেনে, খেলে — শেখো', 'Touch, drag, play — learn'], '#heroL': [null, 'From class 1 to higher secondary and beyond: maths, geometry, algebra, trigonometry, calculus, physics, chemistry, technology, cyber security and memory skills — hands-on interactive tools with sound and animation. Free and open source.'], '#footA': [null, '<b>© 2026 Md Mahfuzur Rahman</b> · source available for noncommercial use only (PolyForm Noncommercial) — no selling or ad-funded copies. Anyone can add a new tool. Each tool is one file in <code>tools/subject/</code>. Guide: <code>CONTRIBUTING.md</code>. Privacy: no ads, no tracking, nothing leaves your device — <a href="privacy.html">privacy policy</a>.'] };
   if (LANG === 'en') { document.documentElement.lang = 'en'; for (const k in STATIC) { const e = $(k); if (e && STATIC[k][1]) e.innerHTML = STATIC[k][1]; } const lg = document.querySelector('.logo span:last-child'); if (lg) lg.textContent = 'Khelaghor'; document.title = 'Khelaghor — learn by playing'; SUBJECTS[0].icon = '123'; const ht = document.querySelector('.heroArt text'); if (ht) ht.textContent = '1+2'; const sr = $('#search'); if (sr) sr.placeholder = 'Search: Pythagoras, lens, periodic table, clock…'; }
   const lBtn = $('#lang'); if (lBtn) { lBtn.textContent = LANG === 'en' ? 'বাং' : 'EN'; lBtn.title = LANG === 'en' ? 'বাংলায় দেখাও' : 'Show in English'; lBtn.onclick = () => { store.set('lang', LANG === 'en' ? 'bn' : 'en'); Snd.play('magic'); setTimeout(() => location.reload(), 120); }; }
 

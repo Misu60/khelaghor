@@ -2,7 +2,7 @@
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-misu60.github.io%2Fkhelaghor-e8590c)](https://misu60.github.io/khelaghor/)
 [![Release](https://img.shields.io/github/v/release/Misu60/khelaghor?label=version)](https://github.com/Misu60/khelaghor/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0ca678)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-e8590c)](LICENSE)
 ![Languages](https://img.shields.io/badge/UI-বাংলা%20%7C%20English-1c7ed6)
 
 **[English](#-english)** · **[বাংলা](#-বাংলা)**
@@ -18,13 +18,16 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **163 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, ad-free, source-available educational web app (noncommercial licence) with **163 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
+### 🎨 New: a look for every level
+Pick a level on the home page — **🧸 Little ones** (class 1–5), **🚀 Explorers** (6–10), **🎯 Go deeper** (11–12) or **🎓 The lab** (university & lifelong learners). Each has its own colours, picture, headline, rotating messages and tile style, shows only the tools for that level, and picks today’s challenge from them. “All levels” shows everything.
+
 ### 🗺️ New: History on an animated map (Islamic & world)
-- **The Caliphate & WWI** (`#ww1-islam`): 34 steps from the Hijra (622) to the abolition of the Caliphate (1924) — printing press, Granada, Plassey, Abdul Hamid II, Sarajevo, the seized battleships, the jihad fatwa, Gallipoli, Kut, Sykes–Picot, the Arab Revolt, Balfour, Jerusalem, Damascus, Mudros, Lausanne.
-- **WWII & the subcontinent** (`#ww2-subcontinent`): 24 steps from 1933 to 1962 — Poland, the Lahore Resolution, Dunkirk, the Blitz, Pearl Harbor, Singapore and Burma, Quit India, the 1943 Bengal famine, Imphal–Kohima, the Holocaust, Hiroshima, Partition and independence across the Muslim world.
+- **The Caliphate & WWI** (`#ww1-islam`): 41 steps from the Hijra (622) to the abolition of the Caliphate (1924) — printing press, Granada, Plassey, Abdul Hamid II, Sarajevo, the seized battleships, the jihad fatwa, Gallipoli, Kut, Sykes–Picot, the Arab Revolt, Balfour, Jerusalem, Damascus, Mudros, Lausanne.
+- **WWII & the subcontinent** (`#ww2-subcontinent`): 32 steps from 1933 to 1962 — Poland, the Lahore Resolution, Dunkirk, the Blitz, Pearl Harbor, Singapore and Burma, Quit India, the 1943 Bengal famine, Imphal–Kohima, the Holocaust, Hiroshima, Partition and independence across the Muslim world.
 - Offline world map (Natural Earth, public domain), year slider, chapters, auto-play with narration, drag/pinch/zoom, layer toggles (territory, troops/naval/air, resources & debt, pacts, humanitarian), before-vs-after comparison, a year-by-year list.
 - Every claim carries a badge: ✅ established, ⚠️ simplified or disputed (with a note on what is certain), ➕ added context. Data format: [`docs/history-data.md`](docs/history-data.md).
 
@@ -118,19 +121,22 @@ Steps for Google Play, the App Store and the Microsoft Store are in [PUBLISHING.
 New tools, translations (especially English text inside older tools via `U.t('বাংলা', 'English')`), bug fixes and ideas are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ### Licence
-[MIT](LICENSE). Free to use, modify and share. All designs, icons and sounds are original. The idea was inspired by Chinese primary-school “互动教具” (interactive teaching tool) mini-apps.
+© 2026 Md Mahfuzur Rahman. [PolyForm Noncommercial 1.0.0](LICENSE): free to use, study, teach with, change and share for **noncommercial** purposes; selling it or earning from it (ads, subscriptions, paid apps) needs the owner’s written permission. The name “Khelaghor/খেলাঘর”, logo and icons are not licensed. Details and third-party parts: [NOTICE.md](NOTICE.md). Versions up to v1.15.0 were released under MIT. All designs, icons and sounds are original. The idea was inspired by Chinese primary-school “互动教具” (interactive teaching tool) mini-apps.
 
 ---
 
 ## 🇧🇩 বাংলা
 
-ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ১২১টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
+ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি, বিজ্ঞাপনমুক্ত আর সোর্স কোড উন্মুক্ত (অবাণিজ্যিক লাইসেন্স)** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ১২১টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
 
+### 🎨 নতুন: প্রতিটা স্তরের নিজের চেহারা
+হোমে স্তর বাছো — **🧸 ছোটদের খেলাঘর** (শ্রেণি ১–৫), **🚀 আবিষ্কারের ঘর** (৬–১০), **🎯 গভীরে যাও** (১১–১২) বা **🎓 গবেষণাগার** (বিশ্ববিদ্যালয় ও সবার জন্য)। প্রতিটার নিজের রং, ছবি, শিরোনাম, ঘুরে ঘুরে আসা বার্তা আর টাইলের ধরন; শুধু সেই স্তরের টুল দেখায়, আজকের চ্যালেঞ্জও সেখান থেকে। “সব স্তর” বাছলে সব দেখায়।
+
 ### 🗺️ নতুন: মানচিত্রে ইতিহাস (ইসলামি ও বিশ্ব)
-- **খিলাফত ও প্রথম বিশ্বযুদ্ধ** (`#ww1-islam`): হিজরত (৬২২) থেকে খিলাফতের বিলুপ্তি (১৯২৪) পর্যন্ত ৩৪ ধাপ — ছাপাখানা, গ্রানাডা, পলাশী, সুলতান আবদুল হামিদ, সারায়েভো, আটকানো যুদ্ধজাহাজ, জিহাদের ফতোয়া, গ্যালিপলি, কুত, সাইকস-পিকো, আরব বিদ্রোহ, বেলফোর, জেরুজালেম, দামেস্ক, মুদ্রোস, লোজান।
-- **দ্বিতীয় বিশ্বযুদ্ধ ও উপমহাদেশ** (`#ww2-subcontinent`): ১৯৩৩ থেকে ১৯৬২ পর্যন্ত ২৪ ধাপ — পোল্যান্ড, লাহোর প্রস্তাব, ডানকার্ক, ব্লিৎস, পার্ল হারবার, সিঙ্গাপুর-বার্মা, ভারত ছাড়ো, পঞ্চাশের মন্বন্তর, ইমফল-কোহিমা, হলোকাস্ট, হিরোশিমা, দেশভাগ আর মুসলিম বিশ্বের স্বাধীনতা।
+- **খিলাফত ও প্রথম বিশ্বযুদ্ধ** (`#ww1-islam`): হিজরত (৬২২) থেকে খিলাফতের বিলুপ্তি (১৯২৪) পর্যন্ত ৪১ ধাপ — ছাপাখানা, গ্রানাডা, পলাশী, সুলতান আবদুল হামিদ, সারায়েভো, আটকানো যুদ্ধজাহাজ, জিহাদের ফতোয়া, গ্যালিপলি, কুত, সাইকস-পিকো, আরব বিদ্রোহ, বেলফোর, জেরুজালেম, দামেস্ক, মুদ্রোস, লোজান।
+- **দ্বিতীয় বিশ্বযুদ্ধ ও উপমহাদেশ** (`#ww2-subcontinent`): ১৯৩৩ থেকে ১৯৬২ পর্যন্ত ৩২ ধাপ — পোল্যান্ড, লাহোর প্রস্তাব, ডানকার্ক, ব্লিৎস, পার্ল হারবার, সিঙ্গাপুর-বার্মা, ভারত ছাড়ো, পঞ্চাশের মন্বন্তর, ইমফল-কোহিমা, হলোকাস্ট, হিরোশিমা, দেশভাগ আর মুসলিম বিশ্বের স্বাধীনতা।
 - অফলাইন বিশ্বমানচিত্র (Natural Earth, পাবলিক ডোমেইন), সালের স্লাইডার, অধ্যায়, নিজে নিজে চলা ও পড়ে শোনানো, আঙুলে সরানো-বড় করা, স্তর বাছাই (এলাকা, সেনা/নৌ/বিমান পথ, সম্পদ ও ঋণ, চুক্তি, মানবিক বিপর্যয়), আগে-পরে তুলনা, সাল অনুযায়ী তালিকা।
 - প্রতিটা দাবির পাশে চিহ্ন: ✅ প্রতিষ্ঠিত, ⚠️ সরলীকৃত বা বিতর্কিত (কোনটা নিশ্চিত তার নোটসহ), ➕ প্রেক্ষাপটের জন্য যোগ করা। ডেটার গঠন: [`docs/history-data.md`](docs/history-data.md)।
 
@@ -306,4 +312,4 @@ git commit -m "fix: ঘড়ির কাঁটা ঠিক করা"        
 
 ### লাইসেন্স
 
-[MIT](LICENSE) — ব্যবহার, পরিবর্তন, বিতরণ সবই উন্মুক্ত।
+© ২০২৬ মো. মাহফুজুর রহমান। [PolyForm Noncommercial 1.0.0](LICENSE) — নিজে ব্যবহার, পড়ানো, শেখা, অবাণিজ্যিকভাবে পরিবর্তন ও ভাগ করা যাবে; **বিক্রি বা আয় করা (বিজ্ঞাপন, সাবস্ক্রিপশন, পেইড অ্যাপ) মালিকের লিখিত অনুমতি ছাড়া নিষেধ।** “খেলাঘর” নাম, লোগো ও আইকন লাইসেন্সের বাইরে। বিস্তারিত: [NOTICE.md](NOTICE.md)। v1.15.0 পর্যন্ত ভার্সনগুলো MIT লাইসেন্সে প্রকাশিত হয়েছিল।

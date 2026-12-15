@@ -312,3 +312,80 @@ canvas.cvZoomed{cursor:grab;outline:3px solid #fab005;outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){.hmFlow,.hmPulse{animation:none}}
 /* লম্বা টুল-নাম দুই লাইনে গেলে নিচের লাইনের ওপর না চাপে */
 .tTitle{min-width:0}.tTitle .ic{flex:none}.tTitle b{line-height:1.3}.tTitle small{margin-top:2px;line-height:1.35}
+
+/* ===================== স্তর অনুযায়ী চেহারা (js/levels.js) ===================== */
+.lvBar{margin:4px 0 8px}
+.lvBar h2{margin:0 0 4px;font-size:24px}.lvBar p{margin:0 0 12px;color:var(--mute)}
+.lvBar.big{padding:18px 16px;border-radius:26px;background:linear-gradient(135deg,light-dark(#fff4e6,#2a2117),light-dark(#e7f5ff,#16222f),light-dark(#f3f0ff,#211a33));border:2px solid var(--line)}
+.lvRow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.lvRow::-webkit-scrollbar{display:none}
+.lvB{flex:none;display:flex;gap:8px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:6px 14px 6px 8px;min-height:54px;transition:transform .15s,background .2s}
+.lvB:active{transform:scale(.96)}.lvB b{display:block;line-height:1.2;font-size:15px}.lvB small{display:block;font-size:12px;color:var(--mute);line-height:1.25}.lvIc{font-size:24px;line-height:1}
+.lvBar.big .lvRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));overflow:visible}
+.lvBar.big .lvB{min-height:86px;padding:12px 14px;border-width:3px}.lvBar.big .lvIc{font-size:40px}.lvBar.big .lvB b{font-size:18px}
+.lvB.on{color:#fff}.lvB.on small{color:rgba(255,255,255,.88)}
+.lv-kid.on{background:linear-gradient(135deg,#ff922b,#f06595);border-color:#ff922b}.lvBar.big .lv-kid{border-color:#ffc078}
+.lv-mid.on{background:linear-gradient(135deg,#12b886,#1c7ed6);border-color:#12b886}.lvBar.big .lv-mid{border-color:#63e6be}
+.lv-hsc.on{background:linear-gradient(135deg,#4c6ef5,#7048e8);border-color:#5c7cfa}.lvBar.big .lv-hsc{border-color:#b197fc}
+.lv-uni.on{background:linear-gradient(135deg,#0b7285,#1d2340);border-color:#0b7285}.lvBar.big .lv-uni{border-color:#66d9e8}
+.lv-all.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.lv-all.on small{color:var(--bg);opacity:.8}
+.heroTag{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:999px;font-weight:700;font-size:16px;transition:opacity .35s,transform .35s}
+.heroTag.out{opacity:0;transform:translateY(6px)}
+body:not([data-lv=all]) .hero{border-radius:28px;padding:22px 22px 18px;margin-top:4px;overflow:hidden}
+body:not([data-lv=all]) .hero .lead{max-width:56ch}
+@media(max-width:700px){body:not([data-lv=all]) .hero{padding:16px}}
+
+/* 🧸 ছোটদের: নরম রং, গোলগাল, বড় বোতাম, লাফানো টাইল */
+body[data-lv=kid]{--lvA:#ff922b}
+body[data-lv=kid] .hero{background:radial-gradient(circle at 92% 12%,#fff3bf 0 60px,transparent 61px),linear-gradient(135deg,#fff3bf,#ffdeeb 55%,#d0ebff);color:#1d2340}
+body[data-lv=kid] .hero h1{color:#e8590c;font-size:clamp(32px,7vw,56px)}
+body[data-lv=kid] .hero .lead{color:#495057}
+body[data-lv=kid] .heroTag{background:#fff;color:#d6336c;box-shadow:0 3px 0 #ffc9de}
+body[data-lv=kid] #search{border-radius:999px;border-color:#ffc078;background:#fff;color:#1d2340}
+body[data-lv=kid] .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+body[data-lv=kid] .tile{border-radius:28px;background:light-dark(#fff,var(--paper));border:3px solid color-mix(in srgb,var(--c) 35%,transparent);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 30%,transparent);padding:16px 8px 14px}
+body[data-lv=kid] .tile:hover{transform:translateY(-4px) rotate(-1.5deg)}
+body[data-lv=kid] .tile .ic{width:82px;height:82px;border-radius:50%}
+body[data-lv=kid] .tile b{font-size:17px}
+body[data-lv=kid] .subj{border-radius:24px;border-width:3px}body[data-lv=kid] .subj .sIc{border-radius:50%}
+body[data-lv=kid] .chips button{min-height:46px;font-size:16px}
+body[data-lv=kid] .stage .btn{min-height:52px;border-radius:18px;font-size:18px;border-width:3px}
+body[data-lv=kid] .tBar .ic.sm{border-radius:50%}
+@media(max-width:420px){body[data-lv=kid] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-lv=kid] .tile small{display:block;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){body[data-lv=kid] .heroArt svg{animation:kidFloat 5s ease-in-out infinite}@keyframes kidFloat{50%{transform:translateY(-8px)}}}
+
+/* 🚀 মাধ্যমিক: সবুজ-নীল অভিযান, ওপরে রঙের দাগওয়ালা কার্ড */
+body[data-lv=mid] .hero{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18) 0 90px,transparent 91px),linear-gradient(135deg,#0ca678,#1c7ed6 70%,#3b5bdb);color:#fff}
+body[data-lv=mid] .hero h1{color:#fff}body[data-lv=mid] .hero .lead{color:rgba(255,255,255,.9)}
+body[data-lv=mid] .heroTag{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35)}
+body[data-lv=mid] #search{background:#fff;color:#1d2340;border-color:transparent}
+body[data-lv=mid] .tile{border-radius:18px;border:2px solid var(--line);border-top:6px solid var(--c);background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+body[data-lv=mid] .tile:hover{box-shadow:0 8px 22px color-mix(in srgb,var(--c) 25%,transparent)}
+body[data-lv=mid] .tile .ic{border-radius:18px}
+
+/* 🎯 উচ্চ মাধ্যমিক: গাঢ় নীল-বেগুনি, ছকের কাগজ, পাশাপাশি সাজানো টাইল */
+body[data-lv=hsc] .hero{background:linear-gradient(135deg,#364fc7,#5f3dc4 60%,#862e9c);color:#fff}
+body[data-lv=hsc] .hero h1{color:#fff;letter-spacing:-.3px}body[data-lv=hsc] .hero .lead{color:rgba(255,255,255,.88)}
+body[data-lv=hsc] .heroTag{background:#ffd43b;color:#1d2340}
+body[data-lv=hsc] #search{background:#fff;color:#1d2340;border-color:transparent;border-radius:12px}
+body[data-lv=hsc] .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+body[data-lv=hsc] .tile{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto 1fr;column-gap:12px;text-align:left;align-items:start;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);border-left:5px solid var(--c);background:var(--bg)}
+body[data-lv=hsc] .tile .ic{grid-row:1/3;width:52px;height:52px;border-radius:12px}body[data-lv=hsc] .tile .ic svg{width:38px;height:38px}
+body[data-lv=hsc] .tile b{margin-top:0;font-size:16px}body[data-lv=hsc] .tile small{display:block}
+body[data-lv=hsc] .tile:hover{transform:translateX(3px)}
+@media(max-width:420px){body[data-lv=hsc] .grid{grid-template-columns:1fr}}
+
+/* 🎓 বিশ্ববিদ্যালয়: গাঢ় টার্মিনাল-ধাঁচ, সাশ্রয়ী তালিকা, কোডের অক্ষর */
+body[data-lv=uni] .hero{background:radial-gradient(rgba(102,217,232,.16) 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(135deg,#0b1320,#102a43 70%,#0b7285);color:#e6fcf5}
+body[data-lv=uni] .hero h1{color:#fff;font-weight:700}body[data-lv=uni] .hero .lead{color:#a5d8ff}
+body[data-lv=uni] .heroTag{background:transparent;color:#69db7c;border:1px solid #2b8a3e;font-family:ui-monospace,Consolas,monospace;font-size:14px;border-radius:6px}
+body[data-lv=uni] .heroTag::before{content:'> '}
+body[data-lv=uni] #search{background:#0b1320;color:#e6fcf5;border-color:#1864ab;border-radius:8px;font-family:ui-monospace,Consolas,monospace}
+body[data-lv=uni] .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+body[data-lv=uni] .tile{display:grid;grid-template-columns:40px 1fr;column-gap:12px;text-align:left;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+body[data-lv=uni] .tile .ic{grid-row:1/3;width:40px;height:40px;border-radius:8px}body[data-lv=uni] .tile .ic svg{width:30px;height:30px}
+body[data-lv=uni] .tile b{margin:0;font-size:15px}body[data-lv=uni] .tile small{display:block;font-size:12.5px}
+body[data-lv=uni] .tile:hover{transform:none;border-color:var(--c);box-shadow:inset 4px 0 0 var(--c)}
+body[data-lv=uni] .meta{font-family:ui-monospace,Consolas,monospace}
+body[data-lv=uni] .subj,body[data-lv=uni] .chips button{border-radius:10px}
+@media(max-width:420px){body[data-lv=uni] .grid{grid-template-columns:1fr}}
+@media(max-width:700px){body:not([data-lv=all]) .heroArt{max-width:250px;margin:0 auto}}

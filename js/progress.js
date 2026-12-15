@@ -8,7 +8,8 @@
   const subjOf = id => { const tl = tools.find(x => x.id === id), c = tl && CATS.find(x => x.id === tl.cat); return c ? c.s : null; };
   function bump() { const d = today(); P.days[d] = (P.days[d] || 0) + 1; }
   function streak() { let n = 0; const d = new Date(); for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (P.days[k]) { n++; d.setDate(d.getDate() - 1); } else if (n === 0 && k === today()) { d.setDate(d.getDate() - 1); } else break; } return n; }
-  const daily = () => { const d = today(); let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; return tools[h % tools.length]; };
+  // আজকের চ্যালেঞ্জ: বাছা স্তরের (ছোটদের/মাধ্যমিক/…) টুল থেকেই, যেন ছোটদের ভাগে কঠিন টুল না আসে
+  const daily = () => { const d = today(); let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; let lv = null; try { lv = JSON.parse(localStorage.getItem('glab_level')); } catch (e) {} const L = (window.LEVELS || []).find(x => x.id === lv), pool = L ? tools.filter(t => (t.grades || []).some(g => g >= L.g[0] && g <= L.g[1])) : tools, list = pool.length ? pool : tools; return list[h % list.length]; };
   // ব্যাজ: [id, ইমোজি, বাংলা, ইংরেজি, শর্ত]
   const BADGES = [
     ['first', '🌱', 'প্রথম পা — প্রথম টুল খুলেছো', 'First step — opened your first tool', () => Object.keys(P.seen).length >= 1],
@@ -64,5 +65,5 @@
       try { if (navigator.share) { await navigator.share({ title, text: t('খেলাঘরে এটা খেলে দেখো: ', 'Try this on Khelaghor: ') + title, url }); return; } } catch (e) { return; }
       try { await navigator.clipboard.writeText(url); U.toast(t('🔗 লিংক কপি হয়েছে — ক্লাসের গ্রুপে পাঠাও', '🔗 Link copied — share it with your class')); } catch (e) { prompt('Link', url); } };
     bar.insertBefore(sb, help); }
-  onRoute(); render();
+  onRoute(); render(); window.addEventListener('lab-level', render);
 })();

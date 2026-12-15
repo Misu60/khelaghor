@@ -32,7 +32,10 @@
 
   function mount(root, U, story) {
     const t = U.t, L = a => Array.isArray(a) ? t(a[0], a[1]) : a, bn = n => Lab.lang === 'en' ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-    const S = story.steps, key = 'hm_' + story.id; let i = Math.min(S.length - 1, Math.max(0, U.store.get(key, 0) | 0)), playing = false, ptimer = 0, layers = Object.assign({ terr: 1, mil: 1, res: 1, dip: 1, hum: 1 }, U.store.get('hmLayers', {}));
+    const S = story.steps, key = 'hm_' + story.id;
+    // অধ্যায়/তুলনা ধাপের ক্রমিক নম্বরে বা ইংরেজি শিরোনামে দেওয়া যায় — নতুন ধাপ ঢোকালেও ঠিক থাকে
+    const ix = v => typeof v === 'number' ? v : Math.max(0, S.findIndex(s => s.t[1] === v));
+    story.chapters.forEach(c => { if (c.at != null) c.from = ix(c.at); }); (story.compare || []).forEach(c => { c.idx = c.idx.map(ix); }); let i = Math.min(S.length - 1, Math.max(0, U.store.get(key, 0) | 0)), playing = false, ptimer = 0, layers = Object.assign({ terr: 1, mil: 1, res: 1, dip: 1, hum: 1 }, U.store.get('hmLayers', {}));
     const dateTxt = s => { if (s.dt) return L(s.dt); const y = bn(s.y) + (s.y2 ? '–' + bn(s.y2) : ''); if (!s.m) return (s.c ? t('প্রায় ', 'c. ') : '') + y; return Lab.lang === 'en' ? `${s.d ? s.d + ' ' : ''}${ME[s.m - 1]} ${y}` : `${s.d ? bn(s.d) + ' ' : ''}${MB[s.m - 1]} ${y}`; };
     root.innerHTML = `<div class="hm"><div class="hmHead"><div class="hmYear" id="hmY"></div><div class="hmDate" id="hmD"></div></div>
       <div class="hmChaps" id="hmC"></div>

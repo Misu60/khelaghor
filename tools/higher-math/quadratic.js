@@ -19,7 +19,7 @@ Lab.register({
       const roots = D > 0 ? [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)] : D === 0 ? [h] : [];
       roots.forEach(r => G.dot(r, 0, { fill: '#fab005', r: 9, stroke: '#1d2340', 'stroke-width': 2 }));
       const s = v => (v < 0 ? ' − ' : ' + ') + U.num(Math.abs(v), 2);
-      root.querySelector('#qdI').innerHTML = `<div class="formula">${U.num(a, 1)}x²${s(b)}x${s(c)} = ০</div><div class="kv" style="margin-top:6px"><span>নিশ্চায়ক D = b² − 4ac =</span><b style="color:${D > 0 ? 'var(--ok)' : D === 0 ? '#e67700' : '#e03131'}">${U.num(D)}</b><span>শীর্ষবিন্দু =</span><b>(${U.num(h)}, ${U.num(k)})</b><span>প্রতিসাম্য অক্ষ x =</span><b>${U.num(h)}</b></div><p>${D > 0 ? `দুটো বাস্তব মূল: <b>x = ${U.num(roots[0])}</b> ও <b>x = ${U.num(roots[1])}</b>` : D === 0 ? `একটাই মূল (দুটো সমান): <b>x = ${U.num(h)}</b>` : 'বাস্তব মূল নেই — অধিবৃত্ত x-অক্ষ ছোঁয় না।'}</p><p class="hint">সূত্র: x = (−b ± √D) / 2a</p>`;
+      root.querySelector('#qdI').innerHTML = `<div class="formula">${U.num(a, 1)}x²${s(b)}x${s(c)} = ০</div><div class="kv" style="margin-top:6px"><span>নিশ্চায়ক D = b² − 4ac =</span><b style="color:${D > 0 ? 'var(--ok)' : D === 0 ? '#e67700' : '#e03131'}">${U.num(D)}</b><span>শীর্ষবিন্দু =</span><b>(${U.num(h)}, ${U.num(k)})</b><span>প্রতিসাম্য অক্ষ x =</span><b>${U.num(h)}</b></div><p>${D > 0 ? `দুটো বাস্তব মূল: <b>x = ${U.num(roots[0])}</b> ${U.t('ও', 'and')} <b>x = ${U.num(roots[1])}</b>` : D === 0 ? `একটাই মূল (দুটো সমান): <b>x = ${U.num(h)}</b>` : 'বাস্তব মূল নেই — অধিবৃত্ত x-অক্ষ ছোঁয় না।'}</p><p class="hint">সূত্র: x = (−b ± √D) / 2a</p>`;
       const sg = Math.sign(D); if (lastD !== null && sg !== lastD) Snd.play(sg > 0 ? 'good' : sg === 0 ? 'magic' : 'drop'); lastD = sg;
     }
     draw();

@@ -7,7 +7,7 @@ Lab.register({
   mount(root, U) {
     let P = [[130, 330], [400, 330], [230, 110]], tear = 0, raf;
     root.innerHTML = '<div class="col2"><svg class="fig" viewBox="0 0 560 440" id="ta" style="touch-action:none"></svg><div class="box" id="taI"></div></div><div class="row" id="taC"></div>';
-    const svg = root.querySelector('#ta'), cols = ['#e03131', '#2b8a3e', '#1c7ed6'], N = ['ক', 'খ', 'গ'];
+    const svg = root.querySelector('#ta'), cols = ['#e03131', '#2b8a3e', '#1c7ed6'], N = U.lang === 'en' ? ['A', 'B', 'C'] : ['ক', 'খ', 'গ'];
     const ang = (o, p, q) => { const a1 = Math.atan2(p[1] - o[1], p[0] - o[0]), a2 = Math.atan2(q[1] - o[1], q[0] - o[0]); let d = a2 - a1; while (d < -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI; return [a1, d]; };
     const wedge = (cx, cy, a1, d, r, col) => { const a2 = a1 + d; return U.svg('path', { d: `M${cx} ${cy}L${cx + r * Math.cos(a1)} ${cy + r * Math.sin(a1)}A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${cx + r * Math.cos(a2)} ${cy + r * Math.sin(a2)}Z`, fill: col, opacity: .75 }, svg); };
     function draw() {

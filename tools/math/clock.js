@@ -19,6 +19,8 @@ Lab.register({
       U.svg('circle', { cx, cy, r: 10, fill: 'var(--ink)' }, svg);
       const H = Math.floor(m / 60) % 24, h12 = H % 12 || 12, part = H < 4 ? 'রাত' : H < 6 ? 'ভোর' : H < 12 ? 'সকাল' : H < 15 ? 'দুপুর' : H < 18 ? 'বিকেল' : H < 20 ? 'সন্ধ্যা' : 'রাত';
       root.querySelector('#ckD').textContent = U.bn(String(h12)) + ':' + U.bn(String(mm).padStart(2, '0'));
+      if (U.lang === 'en') { const nx = h12 % 12 + 1, ap = H < 12 ? 'am' : 'pm', ph = H < 5 ? 'at night' : H < 12 ? 'in the morning' : H < 17 ? 'in the afternoon' : H < 20 ? 'in the evening' : 'at night';
+        root.querySelector('#ckW').innerHTML = `${h12}:${String(mm).padStart(2, '0')} ${ap} (${ph})${mm === 0 ? ` — ${h12} o’clock` : mm === 15 ? ` — quarter past ${h12}` : mm === 30 ? ` — half past ${h12}` : mm === 45 ? ` — quarter to ${nx}` : ''}<br><span class="hint">24-hour time: ${String(H).padStart(2, '0')}:${String(mm).padStart(2, '0')}</span>`; return; }
       root.querySelector('#ckW').innerHTML = `${part} ${U.words(h12)}টা ${mm ? U.words(mm) + ' মিনিট' : ''}${mm === 15 ? ' (সোয়া ' + U.words(h12) + 'টা)' : mm === 30 ? ' (সাড়ে ' + U.words(h12) + 'টা)' : mm === 45 ? ' (পৌনে ' + U.words(h12 % 12 + 1) + 'টা)' : ''}<br><span class="hint">২৪ ঘণ্টার হিসাবে ${U.bn(String(H).padStart(2, '0'))}:${U.bn(String(mm).padStart(2, '0'))}</span>`;
     }
     let lastA = null;

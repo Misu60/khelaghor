@@ -28,7 +28,7 @@
       if (norm(t.name) === q || norm(t.en) === q) sc = 100; else if (has(t.name, t.en, t.zh)) sc = 70; else if (has(c.bn, c.en)) sc = 40; else if (has(t.desc, t.descEn)) sc = 30;
       if (sc) tr.push([sc, { g: 1, ic: t.icon || '', raw: 1, t: nm, d: T(c.bn || '', c.en || '') + ' · ' + T(t.desc || '', t.descEn || t.desc || '').slice(0, 90), run: () => openTool(t.id) }]); });
     tr.sort((a, b) => b[0] - a[0]).slice(0, 12).forEach(x => R.push(x[1]));
-    (window.FORMULAS || []).forEach(f => { if (has(f.bn, f.en, f.f)) R.push({ g: 2, ic: '∑', t: T(f.bn, f.en), d: f.f, run: () => { setS('fwSubj', f.s); setS('fwLast', f.id); openTool('formula-world'); } }); });
+    (window.FORMULAS || []).forEach(f => { if (has(f.bn, f.en, f.f)) R.push({ g: 2, ic: '∑', t: T(f.bn, f.en), d: T(f.f, f.fEn || f.f), run: () => { setS('fwSubj', f.s); setS('fwLast', f.id); openTool('formula-world'); } }); });
     [['ww1', 'ww1-islam', window.HIST_WW1], ['ww2', 'ww2-subcontinent', window.HIST_WW2]].forEach(([sid, tid, st]) => { if (!st) return;
       st.steps.forEach((s, i) => { const yr = String(s.y) + (s.y2 ? '–' + s.y2 : ''); if (has(s.t[0], s.t[1], yr, s.x[0].slice(0, 400), s.x[1].slice(0, 400))) R.push({ g: 3, ic: '🗺️', t: T(s.t[0], s.t[1]), d: (Lab.lang === 'en' ? yr : yr.replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d])) + ' · ' + T(st.title[0], st.title[1]), run: () => { setS('hm_' + sid, i); openTool(tid); } }); }); });
     (window.AI_CHAPTERS || []).forEach(c => { if (has(c[2], c[3])) R.push({ g: 4, ic: c[1], t: T(c[2], c[3]), d: T('এআই: শুরু থেকে শেষ — অধ্যায়', 'AI from A to Z — chapter'), run: () => { setS('aiCh', c[0]); openTool('ai-a-to-z'); } }); });

@@ -14,7 +14,7 @@ Lab.register({
       const T = meetT(), tt = Math.min(t, T), k = (X1 - X0) / (same ? D + v2 * Math.min(T, 20) : D);
       const xa = X0 + v1 * tt * k, xb = same ? X0 + (D + v2 * tt) * k : X1 - v2 * tt * k;
       svg.innerHTML = `<rect x="0" y="120" width="680" height="40" fill="#495057"/><path d="M0 140H680" stroke="#fff" stroke-width="3" stroke-dasharray="20 14"/>` +
-        `<text x="${X0}" y="190" text-anchor="middle" font-size="15" fill="var(--ink)">ক</text><text x="${same ? X0 + D * k : X1}" y="190" text-anchor="middle" font-size="15" fill="var(--ink)">খ</text>` +
+        `<text x="${X0}" y="190" text-anchor="middle" font-size="15" fill="var(--ink)">${U.t('ক', 'A')}</text><text x="${same ? X0 + D * k : X1}" y="190" text-anchor="middle" font-size="15" fill="var(--ink)">${U.t('খ', 'B')}</text>` +
         `<path d="M${X0} 200H${same ? X0 + D * k : X1}" stroke="var(--ink)" stroke-width="2" marker-end="url(#a)"/><text x="${(X0 + (same ? X0 + D * k : X1)) / 2}" y="214" text-anchor="middle" font-size="14" fill="var(--ink)">${U.bn(D)} কিমি</text>` +
         car(xa, '#e03131', false) + car(xb, '#1c7ed6', !same) +
         `<text x="${xa}" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#e03131">${U.bn(Math.round(v1 * tt))} কিমি</text><text x="${xb}" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#1c7ed6">${U.bn(Math.round(v2 * tt))} কিমি</text>`;

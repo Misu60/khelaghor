@@ -77,8 +77,29 @@ by_created = [r['tag_name'][1:] for r in sorted(rels, key=lambda r: r['created_a
 wanted = [v for v in order]
 in_order = [v for v in by_created if v in vers] == [v for v in wanted if v in have]
 missing = [v for v in wanted if v not in have]
+def nice(v):
+    """রিলিজের শিরোনাম ও নোট (তারিখ + কী বদলেছে)"""
+    date, items = vers[v]
+    main = ([i for i in items if re.match(r'^(feat|নতুন)', i)] or items)[-1:]  # একাধিক নোট থাকলে মূল (প্রথম) নতুন ফিচারটা শিরোনামে
+    tn = re.sub(r'^(feat|fix|docs|chore|নতুন|ঠিক)(\([^)]*\))?:\s*', '', main[0]) if main else ''
+    title = f'v{v}' + (f' — {tn[:70]}' + ('…' if len(tn) > 70 else '') if tn else '')
+    notes = [f'**তারিখ · Date:** {date}', '', '### কী বদলেছে · What changed'] + ([f'- {i}' for i in items] or ['- (নোট নেই)'])
+    notes += ['', f'📜 সব ভার্সনের পুরো তালিকা: [CHANGELOG.md](https://github.com/{REPO}/blob/main/CHANGELOG.md)']
+    return title, notes
+
 first = order[0]
 if not missing and in_order:
+    # শুধু "vX" নামের পুরোনো রিলিজের শিরোনাম-নোট সুন্দর করো (মোছা/নতুন বানানো ছাড়াই, ফাইল থাকে)
+    for v in order:
+        r = have.get(v)
+        if r and (r.get('name') or '').strip() in ('', f'v{v}'):
+            title, notes = nice(v)
+            if v == first and early:
+                notes += early_block()
+            pathlib.Path('n.md').write_text('\n'.join(notes) + '\n', encoding='utf-8')
+            sh('gh', 'release', 'edit', f'v{v}', '-R', REPO, '--title', title, '--notes-file', 'n.md')
+            have[v]['body'] = '\n'.join(notes)
+            print('সুন্দর করা হলো:', title)
     if early and EARLY_MARK not in (have[first].get('body') or ''):
         body = (have[first].get('body') or '').rstrip('\n').split('\n') + early_block()
         pathlib.Path('n.md').write_text('\n'.join(body) + '\n', encoding='utf-8')

@@ -229,7 +229,7 @@
   function home() {
     renderLevel();
     const L = LV(), fav = store.get('fav', []), recent = store.get('recent', []), [g0, g1] = L ? L.g : BANDS[band].slice(1), useG = L ? 1 : band;
-    const inLv = t => !useG || (t.grades || []).some(g => g >= g0 && g <= g1), lvTools = tools.filter(inLv);
+    const inLv = t => L ? window.levelHas(L, t, catOf) : (!useG || (t.grades || []).some(g => g >= g0 && g <= g1)), lvTools = tools.filter(inLv);
     if (subj !== 'all' && !lvTools.some(t => catOf(t).s === subj)) subj = 'all';
     $('#subjects').innerHTML = [{ id: 'all', bn: 'সব বিষয়', en: 'All subjects', sub: N(lvTools.length), c: '#1d2340', icon: '★' }].concat(SUBJECTS.filter(s => lvTools.some(t => catOf(t).s === s.id))).map(s => { const n = s.id === 'all' ? lvTools.length : lvTools.filter(t => catOf(t).s === s.id).length; return `<button data-s="${s.id}" class="subj ${subj === s.id ? 'on' : ''}" style="--c:${s.c}"><span class="sIc">${s.icon}</span><span><b>${esc(nm(s))}</b><small>${s.id === 'all' ? esc(s.sub) : N(n) + ' · ' + esc(T(s.sub, s.subEn))}</small></span></button>`; }).join('');
     { let w = document.getElementById('subjWhy'); if (!w) { w = document.createElement('div'); w.id = 'subjWhy'; $('#subjects').after(w); } const sw = subj !== 'all' && (window.LAB_WHY_SUBJ || {})[subj], sj = SUBJECTS.find(x => x.id === subj);

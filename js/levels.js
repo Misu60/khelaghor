@@ -28,3 +28,28 @@ window.LEVELS = [
     art: '<svg viewBox="0 0 320 220"><g stroke="#3bc9db" stroke-width="2" opacity=".8"><path d="M40 60L120 40M40 60L110 110M120 40L200 70M110 110L200 70M110 110L190 160M200 70L270 50M200 70L270 120M190 160L270 120M190 160L270 190"/></g><g fill="#0b7285" stroke="#99e9f2" stroke-width="3"><circle cx="40" cy="60" r="11"/><circle cx="120" cy="40" r="11"/><circle cx="110" cy="110" r="11"/><circle cx="200" cy="70" r="13"/><circle cx="190" cy="160" r="11"/><circle cx="270" cy="50" r="10"/><circle cx="270" cy="120" r="10"/><circle cx="270" cy="190" r="10"/></g><text x="20" y="196" font-family="monospace" font-size="18" fill="#69db7c">$ learn --deep_</text><text x="18" y="150" font-family="monospace" font-size="22" fill="#e599f7">[W]·x+b</text></svg>' }
 ];
 window.LEVEL_ALL = { id: 'all', ic: '🌈', bn: 'সব স্তর', en: 'All levels', sub: 'সব শ্রেণির সব টুল', subEn: 'Every tool for every class' };
+
+/* ---------- কোন টুল কোন স্তরে ----------
+ * নিয়ম: (১) স্তরের জন্য মানানসই বিষয় হতে হবে — যেমন ছোটদের ভাগে পদার্থ-রসায়ন-বিশ্বযুদ্ধ নেই;
+ *        (২) টুলের শ্রেণিগুলোর অন্তত কয়েকটা ওই স্তরে পড়তে হবে;
+ *        (৩) টুল যে শ্রেণি থেকে শুরু, তা ওই স্তরের জন্য খুব নিচু বা খুব উঁচু হবে না
+ *            (ফলে ১ম শ্রেণির খেলা উচ্চ মাধ্যমিকে, বা ৯ম শ্রেণির টুল ছোটদের ভাগে আসে না)।
+ *  এরপর হাতে দেখা কিছু ব্যতিক্রম যোগ/বাদ (LEVEL_ADD / LEVEL_DEL)। “সব স্তর” বাছলে সব টুল একসাথে।
+ */
+window.LEVEL_SUBJ = { kid: ['math', 'learn', 'bio', 'life', 'lang', 'bd', 'tech', 'energy'], mid: ['math', 'hmath', 'physics', 'chem', 'tech', 'learn', 'bio', 'life', 'energy', 'lang', 'bd', 'world', 'heritage'], hsc: ['hmath', 'physics', 'chem', 'tech', 'learn', 'bio', 'energy', 'lang', 'world', 'heritage'], uni: ['hmath', 'physics', 'chem', 'tech', 'learn', 'energy', 'world', 'heritage'] };
+window.LEVEL_RULE = { kid: [2, 1, 5], mid: [2, 3, 9], hsc: [1, 6, 12], uni: [1, 6, 20] }; // [স্তরে কমপক্ষে কয়টা শ্রেণি, শুরুর শ্রেণি সর্বনিম্ন, সর্বোচ্চ]
+window.LEVEL_ADD = {
+  kid: ['circle-area', 'pie-chart', 'phishing-spot'],
+  mid: ['good-choices', 'safety', 'body-organs', 'arabic', 'daily-english', 'my-bangladesh', 'house-of-wisdom', 'memory-doctor', 'scan-read', 'schulte'],
+  hsc: ['feynman', 'forgetting-curve', 'memory-palace', 'study-timer', 'techniques', 'chunking', 'memory-doctor', 'schulte', 'house-of-wisdom', 'arabic', 'daily-english', 'electricity-bill', 'scan-read'],
+  uni: ['feynman', 'forgetting-curve', 'memory-palace', 'study-timer', 'techniques', 'memory-doctor', 'derivative', 'integral', 'formula-world', 'ai-a-to-z', 'binary-adder', 'cipher-lab', 'house-of-wisdom', 'arabic']
+};
+window.LEVEL_DEL = { hsc: ['check-digit'] };
+window.levelHas = function (L, t, catOf) {
+  if (!L || !t) return true;
+  if ((window.LEVEL_DEL[L.id] || []).includes(t.id)) return false;
+  if ((window.LEVEL_ADD[L.id] || []).includes(t.id)) return true;
+  const g = t.grades || []; if (!g.length) return false;
+  const c = catOf ? catOf(t) : null, s = c && c.s, R = window.LEVEL_RULE[L.id], mn = Math.min.apply(null, g), n = g.filter(x => x >= L.g[0] && x <= L.g[1]).length;
+  return (!s || window.LEVEL_SUBJ[L.id].includes(s)) && n >= R[0] && mn >= R[1] && mn <= R[2];
+};

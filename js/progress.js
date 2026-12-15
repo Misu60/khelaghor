@@ -9,7 +9,7 @@
   function bump() { const d = today(); P.days[d] = (P.days[d] || 0) + 1; }
   function streak() { let n = 0; const d = new Date(); for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (P.days[k]) { n++; d.setDate(d.getDate() - 1); } else if (n === 0 && k === today()) { d.setDate(d.getDate() - 1); } else break; } return n; }
   // আজকের চ্যালেঞ্জ: বাছা স্তরের (ছোটদের/মাধ্যমিক/…) টুল থেকেই, যেন ছোটদের ভাগে কঠিন টুল না আসে
-  const daily = () => { const d = today(); let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; let lv = null; try { lv = JSON.parse(localStorage.getItem('glab_level')); } catch (e) {} const L = (window.LEVELS || []).find(x => x.id === lv), pool = L ? tools.filter(t => (t.grades || []).some(g => g >= L.g[0] && g <= L.g[1])) : tools, list = pool.length ? pool : tools; return list[h % list.length]; };
+  const daily = () => { const d = today(); let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; let lv = null; try { lv = JSON.parse(localStorage.getItem('glab_level')); } catch (e) {} const L = (window.LEVELS || []).find(x => x.id === lv), catOf = t => (Lab.CATS || []).find(c => c.id === t.cat), pool = L ? tools.filter(t => window.levelHas(L, t, catOf)) : tools, list = pool.length ? pool : tools; return list[h % list.length]; };
   // ব্যাজ: [id, ইমোজি, বাংলা, ইংরেজি, শর্ত]
   const BADGES = [
     ['first', '🌱', 'প্রথম পা — প্রথম টুল খুলেছো', 'First step — opened your first tool', () => Object.keys(P.seen).length >= 1],

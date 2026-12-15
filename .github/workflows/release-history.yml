@@ -1,0 +1,27 @@
+# সব ভার্সনের রিলিজ-ইতিহাস: CHANGELOG-এর প্রতিটা ভার্সন GitHub Release হিসেবে থাকে, নতুনটা সবসময় ওপরে।
+# সব ঠিক থাকলে কিছুই করে না। হাতে চালাতে: Actions → এই ওয়ার্কফ্লো → Run workflow।
+name: সব ভার্সনের রিলিজ-ইতিহাস
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-history.yml', '.github/scripts/release_history.py', 'CHANGELOG.md']
+  workflow_run:
+    workflows: ['অটো ভার্সন ও রিলিজ']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: রিলিজ-ইতিহাস মিলিয়ে দেখা ও ঠিক করা
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/release_history.py

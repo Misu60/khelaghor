@@ -22,6 +22,11 @@
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
+### 📌 New: sticky notes & full version history
+- **Sticky notes**: tap 📌 (bottom right) → new note. Write the important thing, drag it anywhere; notes stay in front on every page. Change colour, minimise, resize; stored only on this device.
+- The version label at the bottom fades away 3 seconds after start (no accidental taps).
+- **Full version history**: every version is kept in [Releases](../../releases) with what changed, newest always on top; full list in [CHANGELOG.md](CHANGELOG.md).
+
 ### 🧠 New: smart coach, scan & read aloud, live count, stronger security
 - **Smart coach** (`#smart-coach`): picks a few tools every day for your class, starting with subjects you’ve explored least. A tool counts as done when you win, get 2 answers right or play for 2 minutes — **anything unfinished comes first tomorrow**. Tips (more/fewer tools a day, retry tools you struggle with, subjects to explore, best reminder time), **daily reminders** (notifications in the Android app; on the web while open plus “Add to calendar”), and a **knowledge helper**: type or say “fractions”, “why does light bend” and it opens the right tool. All on-device, rule-based — no external AI.
 - **Scan & read aloud** (`#scan-read`): can’t read something? Point the camera (or pick a photo) — Bangla, English or Arabic text is recognised on the device and read aloud, with matching tools to learn the topic. 🎤 speak to type; save to **My notebook**.
@@ -110,6 +115,11 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি ও ওপেন সোর্স** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ১২১টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
+
+### 📌 নতুন: স্টিকি নোট ও সব ভার্সনের ইতিহাস
+- **স্টিকি নোট**: ডানদিকের নিচের 📌 বোতাম → নতুন নোট। দেওয়ালে কাগজ আটকানোর মতো জরুরি কথা লিখে টেনে যেকোনো জায়গায় রাখো; নোট সবসময় সামনে থাকে, সব পাতায় দেখা যায়। রং বদলানো, গুটিয়ে রাখা, কোণ টেনে বড়-ছোট করা যায়; শুধু এই ডিভাইসে জমা থাকে।
+- নিচের ভার্সন-লেখা চালুর ৩ সেকেন্ড পরে নিজে থেকে মিলিয়ে যায় (ভুল করে চাপ লাগে না)।
+- **সব ভার্সনের ইতিহাস**: প্রতিটা ভার্সন [Releases](../../releases)-এ কী বদলেছে সেই নোটসহ সংরক্ষিত, সবচেয়ে নতুনটা সবসময় ওপরে; পুরো তালিকা [CHANGELOG.md](CHANGELOG.md)-এ।
 
 ### 🧠 নতুন: স্মার্ট কোচ, স্ক্যান করে পড়ে শোনাও, লাইভ কতজন, শক্ত নিরাপত্তা
 - **স্মার্ট কোচ** (`#smart-coach`): তোমার শ্রেণি অনুযায়ী রোজ কয়েকটা টুল বেছে দেয়, কম-ঘোরা বিষয় আগে। জিতলে, ২টা ঠিক উত্তর দিলে বা ২ মিনিট খেললে টুল “শেষ” — **আজ যা বাকি থাকে, কাল সবার আগে আসে**। পরামর্শ (দিনে কটা টুল, কঠিন টুল আবার চেষ্টা, কোন বিষয়ে ঘোরা কম, কখন মনে করাবে), **রোজকার রিমাইন্ডার** (অ্যান্ড্রয়েড অ্যাপে নোটিফিকেশন; ওয়েবে অ্যাপ খোলা থাকলে আর “ক্যালেন্ডারে যোগ করো”), আর **জ্ঞান-সহায়ক** — “ভগ্নাংশ”, “আলো কেন বাঁকে” লিখে বা বলে খোঁজো, ঠিক টুলটা খুলে দেবে। সব হিসাব ফোনের ভেতরে, নিয়ম-ভিত্তিক; বাইরের AI নয়।

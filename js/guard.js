@@ -19,10 +19,10 @@
   try { if (window.opener) window.opener = null; } catch (e) {}
 
   // ৩) জমা ডেটা যাচাই
-  const PLAIN = new Set(['hsk_ver', 'hsk_live', 'hsk_liveUrl', 'hsk_mt', 'glab_live', 'glab_liveUrl', 'glab_mt']);
+  const PLAIN = new Set(['hsk_ver', 'hsk_live', 'hsk_liveUrl', 'hsk_mt', 'glab_live', 'glab_liveUrl', 'glab_mt', 'hsk_stickyHide', 'glab_stickyHide']);
   const PFX = /^(hsk_|glab_)/;
   // যেগুলো তালিকা (array) হওয়ার কথা — অন্য আকারের হলে অ্যাপ ভাঙতে পারে, তাই সরানো হয়
-  const ARR = new Set(['glab_fav', 'glab_recent', 'glab_notes', 'glab_hours', 'hsk_myWords', 'hsk_hours']);
+  const ARR = new Set(['glab_fav', 'glab_recent', 'glab_notes', 'glab_hours', 'hsk_myWords', 'hsk_hours', 'hsk_sticky', 'glab_sticky']);
   const BAD = new Set(['__proto__', 'constructor', 'prototype']);
   const MAX = 4e6; // একটা চাবিতে সর্বোচ্চ ~৪ MB
   function cleanObj(o, depth) {

@@ -6,7 +6,7 @@
 #        অন্য সব (fix:, ঠিক:, docs: …)             → প্যাচ (1.3.0 → 1.3.1)
 #      (version.json-এ নিজে হাতে নতুন নম্বর লিখে দিলে সেটাই ব্যবহার হবে)
 #   ২) CHANGELOG.md-এ নোট যোগ হয়, index.html-এ ভার্সন বসে (ব্রাউজার পুরোনো ফাইল ধরে রাখে না)
-#   ৩) vX.Y.Z ট্যাগ আর GitHub Release (zip সহ) তৈরি হয়
+#   ৩) vX.Y.Z ট্যাগ আর GitHub Release (zip সহ) তৈরি হয় — সব পুরোনো ভার্সনও থাকে, নতুনটা ওপরে (release-history.yml দেখে)
 #   ৪) সব কিছু এক ফাইলে ভরা <নাম>-offline.html বানায় (ফোনে সরাসরি খুললেই চলে)
 #   ৫) GitHub Pages-এর সাইট আপডেট হয়; খোলা অ্যাপে "নতুন ভার্সন এসেছে" বার্তা দেখায়
 name: অটো ভার্সন ও রিলিজ
@@ -82,8 +82,10 @@ jobs:
         run: |
           name=$(basename "$GITHUB_REPOSITORY")
           git archive --format=zip --prefix="$name/" -o "$name-v$V.zip" "v$V"
-          jq -r '.notes[] | "- " + .' version.json > notes.md
-          gh release create "v$V" "$name-v$V.zip" "$name-offline.html" --title "v$V" --notes-file notes.md
+          { echo "**তারিখ · Date:** $(jq -r .date version.json)"; echo; echo "### কী বদলেছে · What changed"; jq -r '.notes[] | "- " + .' version.json; echo; echo "📜 সব ভার্সনের পুরো তালিকা: [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md)"; } > notes.md
+          sub=$(jq -r '.notes[0] // ""' version.json | sed -E 's/^(feat|fix|docs|chore|নতুন|ঠিক)(\([^)]*\))?:[[:space:]]*//')
+          title="v$V"; [ -n "$sub" ] && title="v$V — $(printf '%s' "$sub" | python3 -c 'import sys;s=sys.stdin.read().strip();print(s[:70]+("…" if len(s)>70 else ""))')"
+          gh release create "v$V" "$name-v$V.zip" "$name-offline.html" --title "$title" --notes-file notes.md --latest
 
       - name: অ্যান্ড্রয়েড অ্যাপ বানানো শুরু
         env:

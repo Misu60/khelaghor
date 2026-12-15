@@ -236,3 +236,45 @@ bdi.arIn{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro",
 .liveDlg{border:0;border-radius:22px;padding:20px;max-width:480px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}.liveDlg::backdrop{background:rgba(0,0,0,.45)}
 .liveDlg .sub,.liveDlg .keys{color:var(--mute);font-size:15px}.liveDlg .bar{display:flex;gap:8px;flex-wrap:wrap}
 .liveList{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}.liveList li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 2px}
+/* ===== সূত্রের জগৎ ===== */
+.fwList{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.fwChip{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px;color:var(--ink)}
+.fwChip.on{background:var(--c,#7048e8);border-color:var(--c,#7048e8);color:#fff}
+.fwHead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}.fwHead b{font-size:20px}.fwHead .formula{margin:0;font-size:20px}
+.fwCv,.aiCv{width:100%;max-width:820px;height:auto;display:block;border-radius:16px;border:2px solid var(--line);background:#f8f9fa;margin:6px 0}
+.fwVars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px}.fwOut{margin:8px 0}
+.fwInfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+.fwLife,.fwWhy{padding:12px 14px;border-radius:14px;background:var(--paper);border-left:5px solid #2f9e44}.fwWhy{border-left-color:#f59f00}.fwLife p,.fwWhy p{margin:6px 0 0;line-height:1.6}
+/* ===== সার্কিটে বাইনারি ===== */
+.baW{stroke:#adb5bd;stroke-width:5;fill:none;stroke-linecap:round}
+.baW.on{stroke:#fab005;stroke-dasharray:10 8;animation:baFlow .6s linear infinite}
+@keyframes baFlow{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){.baW.on{animation:none;stroke-dasharray:none}}
+.baNum{display:flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:18px}
+.baBit{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-size:20px;font-weight:800;cursor:pointer;color:var(--ink)}.baBit.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.baAdd{max-width:820px}
+.baBits{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.baCh{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:var(--paper);border:2px solid var(--line);min-width:96px}
+.baCh b{font-size:26px}.baCh small{color:var(--mute);font-size:12px}.baCh code{font-size:14px;letter-spacing:1px}.baCh code i{font-style:normal;color:#e8590c;font-weight:800}.baCh.sp{justify-content:center;align-items:center;min-width:40px;color:var(--mute)}
+/* ===== এআই: শুরু থেকে শেষ ===== */
+.aiNav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.aiTab{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:78px;padding:8px 6px;border-radius:14px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font:inherit;color:var(--ink)}
+.aiTab span{font-size:22px}.aiTab small{font-size:12px;white-space:nowrap}.aiTab.on{border-color:#7048e8;background:#7048e8;color:#fff}
+.aiB h3{margin:12px 0 6px}.aiB h4{margin:14px 0 6px}.aiP p{line-height:1.7;margin:6px 0}
+.aiTL{display:grid;gap:8px;border-left:4px solid #7048e8;padding-left:14px;margin:10px 0}
+.aiEv{display:grid;grid-template-columns:64px 1fr;gap:10px;text-align:left;align-items:start;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font:inherit;color:var(--ink);position:relative;animation:aiIn .5s both}
+.aiEv::before{content:'';position:absolute;left:-23px;top:16px;width:12px;height:12px;border-radius:50%;background:#7048e8;border:3px solid var(--bg)}
+.aiEv b{font-size:18px;color:#7048e8}@keyframes aiIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.aiSl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px}
+.aiIn{width:100%;font-size:18px;min-height:46px;border-radius:12px;border:2px solid var(--line);padding:6px 12px;background:var(--paper);color:var(--ink)}
+.aiToks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.aiTok{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:10px;background:hsl(var(--h) 80% 88%);color:#212529;animation:aiIn .4s both}.aiTok small{font-size:11px;opacity:.7}
+.aiSent{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.aiW{--a:0;position:relative;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;cursor:pointer;background:rgba(112,72,232,calc(var(--a) * .9));color:var(--ink);display:flex;flex-direction:column;align-items:center}
+.aiW small{font-size:11px;font-weight:700}.aiW.on{outline:3px solid #e8590c;outline-offset:2px}
+.aiGen{min-height:56px;padding:12px;border-radius:14px;background:var(--paper);font-size:22px;margin:8px 0}.aiGw{animation:aiIn .3s both}.aiCur{animation:aiBlink 1s infinite;color:#7048e8}@keyframes aiBlink{50%{opacity:0}}
+.aiBars{display:grid;gap:4px;margin:6px 0}.aiBar{display:grid;grid-template-columns:110px 1fr 50px;gap:8px;align-items:center}.aiBar i{display:block;height:20px;border-radius:6px;background:#7048e8;transition:width .3s}.aiBar span{text-align:right}
+.aiPipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.aiSt{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:14px;background:var(--paper);border:2px solid var(--line);animation:aiIn .5s both;animation-delay:calc(var(--i) * 120ms)}.aiSt span{font-size:26px}.aiSt small{color:var(--mute);font-size:13px}
+.aiJInfo{padding:12px 14px;border-radius:14px;background:var(--paper);border-left:5px solid #e8590c;margin:8px 0;min-height:96px}.aiJInfo p{margin:4px 0}.aiJInfo small{color:var(--mute)}
+.aiCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}
+.aiCard{text-align:left;padding:12px 14px;border-radius:14px;background:var(--paper);border:2px solid var(--line);font:inherit;color:var(--ink)}.aiCard p{margin:6px 0 0;line-height:1.6}.aiCard .formula{font-size:15px;margin:6px 0}
+button.aiCard{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.aiEv,.aiTok,.aiSt,.aiGw{animation:none}.aiCur{animation:none}}

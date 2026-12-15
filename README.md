@@ -18,9 +18,15 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **158 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **161 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
+
+### 🧮 New: Formula world, binary inside a circuit, AI from A to Z
+- **Formula world** (`#formula-world`): 42 animated formulas from maths, calculus, physics and chemistry — sliders change the picture and the answer; each has “In real life” and “Why it exists”.
+- **Binary inside a circuit** (`#binary-adder`): transistor switch → AND/OR gates → 4-bit ripple-carry adder with flowing current → any character (Bangla too) as 0s and 1s.
+- **AI from A to Z** (`#ai-a-to-z`): 11 chapters — history, the neuron, learning live (gradient descent), backpropagation, tokens & embeddings, attention, next-word prediction, training, the full journey of a question (phone → undersea cable → data centre → GPU), the maths of AI, safe use.
+- Sticky notes: ✍️ handwriting; the phone keyboard no longer drops.
 
 ### 📌 New: sticky notes & full version history
 - **Sticky notes**: tap 📌 (bottom right) → new note. Write the important thing, drag it anywhere; notes stay in front on every page. Change colour, minimise, resize; stored only on this device.
@@ -51,7 +57,7 @@ An original, levelled section (Class 1–3, 4–6, 7–10, 11–12+) on scholars
 ### 🎯 New: “Why learn this?” for every tool
 Every tool and every subject now ends with two short notes — **why learn it** and **where it’s used in real life** — in Bangla and English.
 
-### What’s inside (158 tools)
+### What’s inside (161 tools)
 
 | Subject | Tools |
 |---|---|
@@ -116,6 +122,12 @@ New tools, translations (especially English text inside older tools via `U.t('�
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
 
+### 🧮 নতুন: সূত্রের জগৎ, সার্কিটে বাইনারি, এআই: শুরু থেকে শেষ
+- **সূত্রের জগৎ** (`#formula-world`): গণিত, ক্যালকুলাস, পদার্থ আর রসায়নের ৪২টা সূত্র চলমান ছবিতে — স্লাইডার নাড়ালে ছবি আর উত্তর বদলায়; প্রতিটায় “বাস্তব জীবনে” আর “কেন এল”।
+- **সার্কিটে বাইনারি যোগ** (`#binary-adder`): ট্রানজিস্টর সুইচ → AND/OR গেট → ক্যারিসহ ৪-বিটের যোগের সার্কিট (তারে বিদ্যুৎ চলা দেখা যায়) → যেকোনো অক্ষর (বাংলাও) কোন ০-১।
+- **এআই: শুরু থেকে শেষ** (`#ai-a-to-z`): ১১ অধ্যায় — ইতিহাস, নিউরন, চোখের সামনে শেখা (গ্র্যাডিয়েন্ট ডিসেন্ট), ব্যাকপ্রপাগেশন, টোকেন ও এমবেডিং, অ্যাটেনশন, পরের শব্দ অনুমান, প্রশিক্ষণ, প্রশ্ন থেকে উত্তরের পুরো যাত্রা (মোবাইল → সাবমেরিন কেবল → ডেটা সেন্টার → GPU), এআই-এর গণিত, নিরাপদ ব্যবহার।
+- স্টিকি নোটে ✍️ হাতে লেখা; ফোনের কি-বোর্ড আর নেমে যায় না।
+
 ### 📌 নতুন: স্টিকি নোট ও সব ভার্সনের ইতিহাস
 - **স্টিকি নোট**: ডানদিকের নিচের 📌 বোতাম → নতুন নোট। দেওয়ালে কাগজ আটকানোর মতো জরুরি কথা লিখে টেনে যেকোনো জায়গায় রাখো; নোট সবসময় সামনে থাকে, সব পাতায় দেখা যায়। রং বদলানো, গুটিয়ে রাখা, কোণ টেনে বড়-ছোট করা যায়; শুধু এই ডিভাইসে জমা থাকে।
 - নিচের ভার্সন-লেখা চালুর ৩ সেকেন্ড পরে নিজে থেকে মিলিয়ে যায় (ভুল করে চাপ লাগে না)।
@@ -148,7 +160,7 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ### 🎯 নতুন: প্রতিটা টুলে “কেন শিখব?”
 প্রতিটা টুল আর প্রতিটা বিষয়ের সাথে এখন দুটো ছোট অংশ — **কেন শিখব** আর **বাস্তব জীবনে কোথায় কাজে লাগে** — বাংলা ও ইংরেজিতে।
 
-### বিষয় ও টুলসমূহ (মোট ১৫৮টি)
+### বিষয় ও টুলসমূহ (মোট ১৬১টি)
 
 #### প্রাথমিক গণিত (শ্রেণি ১–৬) — ৫৯টি
 **নতুন (v1.7):** মৌলিক সংখ্যার ছাঁকনি, উৎপাদক গাছ ও গসাগু-লসাগু, বড় সংখ্যা (লক্ষ-কোটি), ভাগশেষসহ ভাগ, দৌড়ের শুরুর দাগ, চাকা গড়িয়ে π, কোণক বনাম বেলন, কেটে-জুড়ে ক্ষেত্রফল, বহুভুজের কোণ, আবৃত্ত দশমিক, পানির মগের ধাঁধা, স্থানাঙ্কে গুপ্তধন, নিয়ম-রোবট, পরোটা ভাজার অপটিমাইজেশন, কে আগে ২১ বলবে, ঝটপট অঙ্ক ও দুজনের লড়াই, দণ্ড মডেল, ঋণাত্মক সংখ্যার লিফট, চোখের ধাঁধা জাদুঘর, বছর-মাস-দিন। কোন চীনা টুল থেকে কোনটার ধারণা এসেছে, তা আছে `docs/INSPIRATION.md`-এ।

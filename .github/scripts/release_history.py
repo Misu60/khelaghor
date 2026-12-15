@@ -13,8 +13,22 @@ REPO = os.environ['GITHUB_REPOSITORY']
 NAME = REPO.split('/')[1]
 
 def sh(*a, check=True, capture=True):
-    r = subprocess.run(a, check=check, capture_output=capture, text=True)
+    r = subprocess.run(a, capture_output=capture, text=True)
+    if check and r.returncode:
+        print('ব্যর্থ:', ' '.join(a), '\n', (r.stderr or '')[-1500:], file=sys.stderr)
+        raise subprocess.CalledProcessError(r.returncode, a)
     return r.stdout.strip() if capture else ''
+
+def push_tag(tag, sha):
+    """ট্যাগ পুশ। GitHub-এর টোকেন workflow-ফাইল বানানো কমিটে ট্যাগ বসাতে দেয় না —
+    তাই না হলে পরের এমন কমিট বাছা হয় যেটা .github/workflows ছোঁয় না (শুধু-নোট ভার্সনের জন্য এতে সমস্যা নেই)।"""
+    cands = [sha] + [c for c in sh('git', 'log', '--reverse', '--format=%H', 'origin/main').split()
+                     if '.github/workflows' not in sh('git', 'diff-tree', '--no-commit-id', '--name-only', '-r', '--root', c)][:5]
+    for c in cands:
+        sh('git', 'tag', '-f', tag, c)
+        if subprocess.run(['git', 'push', '-f', 'origin', f'refs/tags/{tag}'], capture_output=True, text=True).returncode == 0:
+            return c
+    raise SystemExit(f'ট্যাগ {tag} পুশ করা গেল না')
 
 def vkey(v):
     return tuple(int(x) for x in v.split('.'))
@@ -55,7 +69,7 @@ prerepo = set()
 # আগে থেকে root কমিটে থাকা ট্যাগ, যার version.json-এ ঐ ভার্সন নেই — সেগুলোও শুধু-নোট
 for v in wanted:
     if f'v{v}' in tags:
-        if sh('git', 'rev-list', '-n1', f'v{v}') == root and not sh('git', 'log', '--format=%H', '-S', f'"version": "{v}"', 'origin/main', '--', 'version.json', check=False):
+        if not sh('git', 'log', '--format=%H', '-S', f'"version": "{v}"', 'origin/main', '--', 'version.json', check=False):
             prerepo.add(v)
         continue
     sha = ''
@@ -68,8 +82,7 @@ for v in wanted:
         sha = out.split()[0] if out else ''
     if not sha:
         sha = root; prerepo.add(v)   # রিপোজিটরি তৈরির আগের ভার্সন — কোড আলাদা সংরক্ষিত নেই, শুধু নোট
-    sh('git', 'tag', f'v{v}', sha)
-    sh('git', 'push', 'origin', f'v{v}')
+    sha = push_tag(f'v{v}', sha)
     tags.add(f'v{v}')
     print(f'ট্যাগ v{v} → {sha[:7]}')
 

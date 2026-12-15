@@ -4,11 +4,11 @@
  *  - যে নোটে চাপো সেটা সবার সামনে চলে আসে; রং বদলাও, ছোট করে গুটিয়ে রাখো, কোণ টেনে বড়-ছোট করো।
  *  - সব পাতায় দেখা যায়; চাইলে সব একসাথে লুকিয়ে রাখা যায়।
  *  - শুধু এই ডিভাইসে জমা থাকে (localStorage), কোথাও পাঠানো হয় না। লেখা সবসময় সাধারণ লেখা হিসেবে বসে (HTML নয়), তাই নিরাপদ।
- * ব্যবহার: <script src="js/sticky.js" data-key="hsk_"></script>  (data-key = localStorage-এর আগের অংশ)
+ * জমার চাবি: খেলাঘরে glab_sticky, HSK-এ hsk_sticky (অ্যাপ নিজে চিনে নেয়)
  */
 (function () {
   'use strict';
-  const me = document.currentScript, PFX = (me && me.dataset.key) || 'app_', KEY = PFX + 'sticky', HKEY = PFX + 'stickyHide';
+  const PFX = window.Lab ? 'glab_' : 'hsk_', KEY = PFX + 'sticky', HKEY = PFX + 'stickyHide';
   const MAX = 30, MAXT = 1000;
   const COLORS = ['#fff3a3', '#ffd6e0', '#c9f2d0', '#cfe6ff', '#ffe0b8'];
   const bnLang = () => { try { const v = localStorage.getItem(PFX + 'lang'); return !(v === '"en"' || v === 'en' || window.HSK_LANG === 'en' || (window.Lab && Lab.lang === 'en')); } catch (e) { return true; } };

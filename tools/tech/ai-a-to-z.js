@@ -23,6 +23,7 @@
     ['token', '🔤', 'টোকেন', 'Tokens'], ['attn', '👀', 'অ্যাটেনশন', 'Attention'], ['next', '🎲', 'পরের শব্দ', 'Next word'], ['train', '🏭', 'প্রশিক্ষণ', 'Training'],
     ['journey', '📡', 'প্রশ্ন→উত্তর', 'Question→answer'], ['math', '🧮', 'গণিত', 'Maths'], ['safe', '🛡️', 'নিরাপদ ব্যবহার', 'Safe use']
   ];
+  window.AI_CHAPTERS = CH; // খোঁজার জন্য (js/search.js)
 
   Lab.register({
     id: 'ai-a-to-z', order: 3, name: 'এআই: শুরু থেকে শেষ', en: 'AI from A to Z', zh: '人工智能从头到尾', cat: 'coding', grades: [6, 7, 8, 9, 10, 11, 12],

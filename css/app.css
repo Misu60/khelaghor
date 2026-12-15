@@ -389,3 +389,17 @@ body[data-lv=uni] .meta{font-family:ui-monospace,Consolas,monospace}
 body[data-lv=uni] .subj,body[data-lv=uni] .chips button{border-radius:10px}
 @media(max-width:420px){body[data-lv=uni] .grid{grid-template-columns:1fr}}
 @media(max-width:700px){body:not([data-lv=all]) .heroArt{max-width:250px;margin:0 auto}}
+/* পুরো খেলাঘরে খোঁজা (js/search.js) */
+.gsBox{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;padding:10px}
+.gsBox[hidden]{display:none}
+.gsIn{display:flex;gap:8px;width:100%;max-width:720px;background:var(--bg);border-radius:18px 18px 0 0;padding:10px;border:1px solid var(--line);border-bottom:0}
+.gsIn input{flex:1;min-height:50px;font-size:17px;border-radius:14px;border:2px solid var(--c,#1c7ed6);padding:6px 14px;background:var(--paper);color:var(--ink)}
+.gsRes{width:100%;max-width:720px;max-height:calc(100dvh - 110px);overflow:auto;background:var(--bg);border-radius:0 0 18px 18px;padding:4px 10px 12px;border:1px solid var(--line);border-top:0}
+.gsRes h4{margin:12px 4px 4px;font-size:13px;color:var(--mute)}.gsHint{color:var(--mute);padding:8px 4px}
+.gsItem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 6px;border-radius:12px;cursor:pointer;font:inherit}
+.gsItem:hover,.gsItem:focus-visible{background:var(--paper)}
+.gsIc{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--paper);font-size:22px;overflow:hidden}.gsIc svg{width:36px;height:36px}
+.gsItem b{display:block;font-size:15.5px;line-height:1.35}.gsItem small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+body.gsOpen{overflow:hidden}
+@media(max-width:400px){.top{gap:6px;padding-left:8px;padding-right:8px}.topBtns{gap:4px}.topBtns .iconBtn{width:38px;height:38px;font-size:17px;border-radius:10px}.logo{font-size:19px;gap:6px}.logoMark{width:28px;height:28px}}
+@media(max-width:340px){.logo span:last-child{display:none}}

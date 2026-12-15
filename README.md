@@ -22,6 +22,9 @@
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
+### 🔍 New: search everything
+The 🔍 button at the top (or the `/` key) searches tools, subjects, levels, all 66 formulas, every history-map event (by name or year, e.g. “Plassey” or “1947”) and AI chapters — tap a result to jump straight there.
+
 ### 🎨 New: a look for every level
 Pick a level on the home page — **🧸 Little ones** (class 1–5), **🚀 Explorers** (6–10), **🎯 Go deeper** (11–12) or **🎓 The lab** (university & lifelong learners). Each has its own colours, picture, headline, rotating messages and tile style, shows only the tools for that level, and picks today’s challenge from them. “All levels” shows everything.
 
@@ -130,6 +133,9 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ছুঁয়ে, টেনে, খেলে শেখার একটি **ফ্রি, বিজ্ঞাপনমুক্ত আর সোর্স কোড উন্মুক্ত (অবাণিজ্যিক লাইসেন্স)** ওয়েব অ্যাপ। এতে প্রথম শ্রেণি থেকে উচ্চ মাধ্যমিক পর্যন্ত মোট ১২১টি ইন্টারঅ্যাকটিভ উপকরণ আছে — গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান, প্রযুক্তি-কম্পিউটার-সাইবার নিরাপত্তা, শেখার কৌশল আর নৈতিকতা। প্রতিটিতে সাউন্ড আর অ্যানিমেশন আছে। অ্যাপটা বাংলা ও ইংরেজি দুই ভাষায় চলে।
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
+
+### 🔍 নতুন: সব কিছু খোঁজো
+ওপরের 🔍 বোতাম (বা কি-বোর্ডে `/`) চাপলে টুল, বিষয়, স্তর, ৬৬টা সূত্র, ইতিহাসের মানচিত্রের প্রতিটা ঘটনা (নাম বা সাল দিয়ে, যেমন “পলাশী” বা “১৯৪৭”) আর এআই অধ্যায় — সব একসাথে খোঁজা যায়; চাপলে সরাসরি সেখানে নিয়ে যায়।
 
 ### 🎨 নতুন: প্রতিটা স্তরের নিজের চেহারা
 হোমে স্তর বাছো — **🧸 ছোটদের খেলাঘর** (শ্রেণি ১–৫), **🚀 আবিষ্কারের ঘর** (৬–১০), **🎯 গভীরে যাও** (১১–১২) বা **🎓 গবেষণাগার** (বিশ্ববিদ্যালয় ও সবার জন্য)। প্রতিটার নিজের রং, ছবি, শিরোনাম, ঘুরে ঘুরে আসা বার্তা আর টাইলের ধরন; শুধু সেই স্তরের টুল দেখায়, আজকের চ্যালেঞ্জও সেখান থেকে। “সব স্তর” বাছলে সব দেখায়।

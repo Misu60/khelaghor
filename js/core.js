@@ -20,6 +20,7 @@
     { id: 'energy', bn: 'নবায়নযোগ্য শক্তি', sub: 'সৌরবিদ্যুৎ, বায়ুশক্তি, বিদ্যুৎ সাশ্রয়', en: 'Renewable energy', subEn: 'Solar, wind, saving electricity', c: '#f59f00', icon: '☀️' },
     { id: 'lang', bn: 'ভাষা: বাংলা, ইংরেজি ও আরবি', sub: 'সন্ধি, ইংরেজি ফোনিক্স, আরবি শুরু থেকে উচ্চতর', en: 'Languages: Bangla, English & Arabic', subEn: 'Sandhi, English phonics, Arabic beginner to advanced', c: '#7048e8', icon: 'অ' },
     { id: 'bd', bn: 'আমার বাংলাদেশ', sub: 'ইতিহাস, ভূগোল, জাতীয় প্রতীক', en: 'My Bangladesh', subEn: 'History, geography, national symbols', c: '#2b8a3e', icon: '🇧🇩' },
+    { id: 'world', bn: 'ইতিহাস: ইসলামি ও বিশ্ব', sub: 'চলমান মানচিত্রে সাল ধরে — খিলাফত, দুই বিশ্বযুদ্ধ, উপমহাদেশ', en: 'History: Islamic & world', subEn: 'Year by year on an animated map — the Caliphate, two world wars, the subcontinent', c: '#9c36b5', icon: '🗺️' },
     { id: 'heritage', bn: 'বিজ্ঞানের ইতিহাস', sub: 'জ্ঞানের ঘর ও মুসলিম সভ্যতার বিজ্ঞানীরা', en: 'History of science', subEn: 'House of Wisdom & Muslim-era scientists', c: '#b8860b', icon: '🏛️' },
   ];
   const CATS = [
@@ -64,6 +65,7 @@
     { id: 'arabic', s: 'lang', bn: 'আরবি', en: 'Arabic', c: '#0ca678' },
     { id: 'history', s: 'bd', bn: 'ইতিহাস', en: 'History', c: '#2b8a3e' },
     { id: 'geo', s: 'bd', bn: 'ভূগোল ও প্রতীক', en: 'Geography & symbols', c: '#0ca678' },
+    { id: 'worldhist', s: 'world', bn: 'মানচিত্রে ইতিহাস', en: 'History on the map', c: '#9c36b5' },
     { id: 'heritage', s: 'heritage', bn: 'জ্ঞানের ঘর', en: 'House of Wisdom', c: '#b8860b' }
   ];
   const BANDS = [[T('সব শ্রেণি', 'All classes'), 0, 99], [T('১–৫', '1–5'), 1, 5], [T('৬–৮', '6–8'), 6, 8], [T('৯–১০', '9–10'), 9, 10], [T('১১–১২', '11–12'), 11, 12], [T('বিশ্ববিদ্যালয়+', 'University+'), 13, 20]];

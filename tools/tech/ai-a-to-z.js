@@ -9,9 +9,11 @@
   const PI = Math.PI, sig = z => 1 / (1 + Math.exp(-z)), rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const softmax = (a, T) => { const m = Math.max(...a), e = a.map(x => Math.exp((x - m) / (T || 1))), s = e.reduce((p, c) => p + c, 0); return e.map(x => x / s); };
 
-  function canvas(parent, W, H) { const cv = document.createElement('canvas'); cv.className = 'aiCv'; const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H; parent.appendChild(cv); const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { cv, g, W, H }; }
+  function canvas(parent, W, H) { const box = document.createElement('div'); box.className = 'cvBox'; const cv = document.createElement('canvas'); cv.className = 'aiCv'; const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H; box.appendChild(cv); parent.appendChild(box); const bar = document.createElement('div'); parent.appendChild(bar);
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); cv._v = CvKit.view(cv, W, H, bar, (a, b) => Lab.lang === 'en' ? b : a); cv._d = dpr; cv._W = W; cv._H = H; return { cv, g, W, H }; }
   let FS = 1; // ছোট পর্দায় লেখা বড়
-  const T = (g, s, x, y, o) => { o = o || {}; g.fillStyle = o.c || '#212529'; g.font = `${o.b ? 'bold ' : ''}${Math.round((o.s || 14) * FS)}px system-ui,sans-serif`; g.textAlign = o.a || 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
+  const LB = CvKit.labels(); // লেখা ছবি শেষে সবার ওপরে, কিনারার ভেতরে (cvkit.js)
+  const T = (g, s, x, y, o) => { o = Object.assign({ s: 14 }, o); LB.add(s, x, y, o, FS); };
   const dot = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 2 * PI); g.fill(); };
   const ln = (g, x1, y1, x2, y2, c, w, dash) => { g.strokeStyle = c; g.lineWidth = w || 2; g.setLineDash(dash || []); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); };
   const bg = (g, W, H) => { g.fillStyle = '#f8f9fa'; g.fillRect(0, 0, W, H); };
@@ -237,7 +239,7 @@
         if (i < CH.length - 1) pn.append(U.btn(t(CH[i + 1][2], CH[i + 1][3]) + ' →', () => { go(CH[i + 1][0]); root.scrollIntoView({ behavior: 'smooth' }); }, 'pri'));
         else if (!U.store.get('aiDone', false)) { U.store.set('aiDone', true); U.win(t('এআই-এর পুরো যাত্রা শেষ! 🎓', 'You finished the whole AI journey! 🎓')); }
       }
-      const loop = now => { if (!body.isConnected) return; const c0 = body.querySelector('canvas'); FS = c0 ? Math.min(1.6, Math.max(1, 600 / (c0.clientWidth || 600))) : 1; if (frame) { try { frame((now - t0) / 1000); } catch (e) {} } raf = requestAnimationFrame(loop); };
+      const loop = now => { if (!body.isConnected) return; const c0 = body.querySelector('canvas'); FS = c0 ? Math.min(1.5, Math.max(1, 600 / (c0.clientWidth || 600))) : 1; const g0 = c0 && c0.getContext('2d'); if (g0 && c0._v) c0._v.apply(g0, c0._d); if (frame) { try { frame((now - t0) / 1000); } catch (e) {} } if (g0) LB.flush(g0, c0._W, c0._H); raf = requestAnimationFrame(loop); };
       go(cur); raf = requestAnimationFrame(loop);
       return () => { cancelAnimationFrame(raf); if (cleanup) try { cleanup(); } catch (e) {} };
     }

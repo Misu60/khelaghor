@@ -18,12 +18,18 @@
 
 ## 🇬🇧 English
 
-**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **161 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
+**Khelaghor** (Bangla for *“playhouse”*) is a free, open-source, ad-free educational web app with **163 interactive tools**. Children and students learn by touching, dragging and playing, with sound and animation. It covers class 1 through higher secondary and beyond. The interface works in **Bangla and English** (tap **EN / বাং** at the top).
 
 👉 **Try it:** https://misu60.github.io/khelaghor/. No sign-up needed, and it works offline once opened.
 
-### 🧮 New: Formula world, binary inside a circuit, AI from A to Z
-- **Formula world** (`#formula-world`): 42 animated formulas from maths, calculus, physics and chemistry — sliders change the picture and the answer; each has “In real life” and “Why it exists”.
+### 🗺️ New: History on an animated map (Islamic & world)
+- **The Caliphate & WWI** (`#ww1-islam`): 34 steps from the Hijra (622) to the abolition of the Caliphate (1924) — printing press, Granada, Plassey, Abdul Hamid II, Sarajevo, the seized battleships, the jihad fatwa, Gallipoli, Kut, Sykes–Picot, the Arab Revolt, Balfour, Jerusalem, Damascus, Mudros, Lausanne.
+- **WWII & the subcontinent** (`#ww2-subcontinent`): 24 steps from 1933 to 1962 — Poland, the Lahore Resolution, Dunkirk, the Blitz, Pearl Harbor, Singapore and Burma, Quit India, the 1943 Bengal famine, Imphal–Kohima, the Holocaust, Hiroshima, Partition and independence across the Muslim world.
+- Offline world map (Natural Earth, public domain), year slider, chapters, auto-play with narration, drag/pinch/zoom, layer toggles (territory, troops/naval/air, resources & debt, pacts, humanitarian), before-vs-after comparison, a year-by-year list.
+- Every claim carries a badge: ✅ established, ⚠️ simplified or disputed (with a note on what is certain), ➕ added context. Data format: [`docs/history-data.md`](docs/history-data.md).
+
+### 🧮 Formula world, binary inside a circuit, AI from A to Z
+- **Formula world** (`#formula-world`): 66 animated formulas from maths, calculus, physics, chemistry and **electrical, mechanical and civil engineering**; zoom ➕➖, move ◀▲▼▶ or drag, full screen ⛶ — labels always stay on top and inside the picture — sliders change the picture and the answer; each has “In real life” and “Why it exists”.
 - **Binary inside a circuit** (`#binary-adder`): transistor switch → AND/OR gates → 4-bit ripple-carry adder with flowing current → any character (Bangla too) as 0s and 1s.
 - **AI from A to Z** (`#ai-a-to-z`): 11 chapters — history, the neuron, learning live (gradient descent), backpropagation, tokens & embeddings, attention, next-word prediction, training, the full journey of a question (phone → undersea cable → data centre → GPU), the maths of AI, safe use.
 - Sticky notes: ✍️ handwriting; the phone keyboard no longer drops.
@@ -57,7 +63,7 @@ An original, levelled section (Class 1–3, 4–6, 7–10, 11–12+) on scholars
 ### 🎯 New: “Why learn this?” for every tool
 Every tool and every subject now ends with two short notes — **why learn it** and **where it’s used in real life** — in Bangla and English.
 
-### What’s inside (161 tools)
+### What’s inside (163 tools)
 
 | Subject | Tools |
 |---|---|
@@ -122,8 +128,14 @@ New tools, translations (especially English text inside older tools via `U.t('�
 
 👉 **সরাসরি খেলো:** https://misu60.github.io/khelaghor/
 
-### 🧮 নতুন: সূত্রের জগৎ, সার্কিটে বাইনারি, এআই: শুরু থেকে শেষ
-- **সূত্রের জগৎ** (`#formula-world`): গণিত, ক্যালকুলাস, পদার্থ আর রসায়নের ৪২টা সূত্র চলমান ছবিতে — স্লাইডার নাড়ালে ছবি আর উত্তর বদলায়; প্রতিটায় “বাস্তব জীবনে” আর “কেন এল”।
+### 🗺️ নতুন: মানচিত্রে ইতিহাস (ইসলামি ও বিশ্ব)
+- **খিলাফত ও প্রথম বিশ্বযুদ্ধ** (`#ww1-islam`): হিজরত (৬২২) থেকে খিলাফতের বিলুপ্তি (১৯২৪) পর্যন্ত ৩৪ ধাপ — ছাপাখানা, গ্রানাডা, পলাশী, সুলতান আবদুল হামিদ, সারায়েভো, আটকানো যুদ্ধজাহাজ, জিহাদের ফতোয়া, গ্যালিপলি, কুত, সাইকস-পিকো, আরব বিদ্রোহ, বেলফোর, জেরুজালেম, দামেস্ক, মুদ্রোস, লোজান।
+- **দ্বিতীয় বিশ্বযুদ্ধ ও উপমহাদেশ** (`#ww2-subcontinent`): ১৯৩৩ থেকে ১৯৬২ পর্যন্ত ২৪ ধাপ — পোল্যান্ড, লাহোর প্রস্তাব, ডানকার্ক, ব্লিৎস, পার্ল হারবার, সিঙ্গাপুর-বার্মা, ভারত ছাড়ো, পঞ্চাশের মন্বন্তর, ইমফল-কোহিমা, হলোকাস্ট, হিরোশিমা, দেশভাগ আর মুসলিম বিশ্বের স্বাধীনতা।
+- অফলাইন বিশ্বমানচিত্র (Natural Earth, পাবলিক ডোমেইন), সালের স্লাইডার, অধ্যায়, নিজে নিজে চলা ও পড়ে শোনানো, আঙুলে সরানো-বড় করা, স্তর বাছাই (এলাকা, সেনা/নৌ/বিমান পথ, সম্পদ ও ঋণ, চুক্তি, মানবিক বিপর্যয়), আগে-পরে তুলনা, সাল অনুযায়ী তালিকা।
+- প্রতিটা দাবির পাশে চিহ্ন: ✅ প্রতিষ্ঠিত, ⚠️ সরলীকৃত বা বিতর্কিত (কোনটা নিশ্চিত তার নোটসহ), ➕ প্রেক্ষাপটের জন্য যোগ করা। ডেটার গঠন: [`docs/history-data.md`](docs/history-data.md)।
+
+### 🧮 সূত্রের জগৎ, সার্কিটে বাইনারি, এআই: শুরু থেকে শেষ
+- **সূত্রের জগৎ** (`#formula-world`): গণিত, ক্যালকুলাস, পদার্থ, রসায়ন আর **ইলেকট্রিক্যাল, মেকানিক্যাল ও সিভিল ইঞ্জিনিয়ারিংয়ের** ৬৬টা সূত্র চলমান ছবিতে; ➕➖ দিয়ে বড়-ছোট, ◀▲▼▶ বা আঙুলে টেনে সরানো, ⛶ পুরো পর্দা — ছবির লেখা সবসময় সবার ওপরে আর ছবির ভেতরে থাকে — স্লাইডার নাড়ালে ছবি আর উত্তর বদলায়; প্রতিটায় “বাস্তব জীবনে” আর “কেন এল”।
 - **সার্কিটে বাইনারি যোগ** (`#binary-adder`): ট্রানজিস্টর সুইচ → AND/OR গেট → ক্যারিসহ ৪-বিটের যোগের সার্কিট (তারে বিদ্যুৎ চলা দেখা যায়) → যেকোনো অক্ষর (বাংলাও) কোন ০-১।
 - **এআই: শুরু থেকে শেষ** (`#ai-a-to-z`): ১১ অধ্যায় — ইতিহাস, নিউরন, চোখের সামনে শেখা (গ্র্যাডিয়েন্ট ডিসেন্ট), ব্যাকপ্রপাগেশন, টোকেন ও এমবেডিং, অ্যাটেনশন, পরের শব্দ অনুমান, প্রশিক্ষণ, প্রশ্ন থেকে উত্তরের পুরো যাত্রা (মোবাইল → সাবমেরিন কেবল → ডেটা সেন্টার → GPU), এআই-এর গণিত, নিরাপদ ব্যবহার।
 - স্টিকি নোটে ✍️ হাতে লেখা; ফোনের কি-বোর্ড আর নেমে যায় না।
@@ -160,7 +172,7 @@ New tools, translations (especially English text inside older tools via `U.t('�
 ### 🎯 নতুন: প্রতিটা টুলে “কেন শিখব?”
 প্রতিটা টুল আর প্রতিটা বিষয়ের সাথে এখন দুটো ছোট অংশ — **কেন শিখব** আর **বাস্তব জীবনে কোথায় কাজে লাগে** — বাংলা ও ইংরেজিতে।
 
-### বিষয় ও টুলসমূহ (মোট ১৬১টি)
+### বিষয় ও টুলসমূহ (মোট ১৬৩টি)
 
 #### প্রাথমিক গণিত (শ্রেণি ১–৬) — ৫৯টি
 **নতুন (v1.7):** মৌলিক সংখ্যার ছাঁকনি, উৎপাদক গাছ ও গসাগু-লসাগু, বড় সংখ্যা (লক্ষ-কোটি), ভাগশেষসহ ভাগ, দৌড়ের শুরুর দাগ, চাকা গড়িয়ে π, কোণক বনাম বেলন, কেটে-জুড়ে ক্ষেত্রফল, বহুভুজের কোণ, আবৃত্ত দশমিক, পানির মগের ধাঁধা, স্থানাঙ্কে গুপ্তধন, নিয়ম-রোবট, পরোটা ভাজার অপটিমাইজেশন, কে আগে ২১ বলবে, ঝটপট অঙ্ক ও দুজনের লড়াই, দণ্ড মডেল, ঋণাত্মক সংখ্যার লিফট, চোখের ধাঁধা জাদুঘর, বছর-মাস-দিন। কোন চীনা টুল থেকে কোনটার ধারণা এসেছে, তা আছে `docs/INSPIRATION.md`-এ।

@@ -5,7 +5,7 @@
 <!-- নিরাপত্তা: শুধু অ্যাপের নিজের স্ক্রিপ্ট চলে; eval, প্লাগইন, ফর্ম-জমা নিষেধ; শুধু তালিকাভুক্ত সার্ভারে সংযোগ। বিস্তারিত SECURITY.md -->
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.17.0">
+<meta name="app-version" content="1.17.1">
 <meta name="application-name" content="খেলাঘর">
 <meta name="apple-mobile-web-app-title" content="খেলাঘর">
 <meta name="pwa-site" content="https://misu60.github.io/khelaghor/">
@@ -1430,6 +1430,31 @@ window.LEVELS = [
 ];
 window.LEVEL_ALL = { id: 'all', ic: '🌈', bn: 'সব স্তর', en: 'All levels', sub: 'সব শ্রেণির সব টুল', subEn: 'Every tool for every class' };
 
+/* ---------- কোন টুল কোন স্তরে ----------
+ * নিয়ম: (১) স্তরের জন্য মানানসই বিষয় হতে হবে — যেমন ছোটদের ভাগে পদার্থ-রসায়ন-বিশ্বযুদ্ধ নেই;
+ *        (২) টুলের শ্রেণিগুলোর অন্তত কয়েকটা ওই স্তরে পড়তে হবে;
+ *        (৩) টুল যে শ্রেণি থেকে শুরু, তা ওই স্তরের জন্য খুব নিচু বা খুব উঁচু হবে না
+ *            (ফলে ১ম শ্রেণির খেলা উচ্চ মাধ্যমিকে, বা ৯ম শ্রেণির টুল ছোটদের ভাগে আসে না)।
+ *  এরপর হাতে দেখা কিছু ব্যতিক্রম যোগ/বাদ (LEVEL_ADD / LEVEL_DEL)। “সব স্তর” বাছলে সব টুল একসাথে।
+ */
+window.LEVEL_SUBJ = { kid: ['math', 'learn', 'bio', 'life', 'lang', 'bd', 'tech', 'energy'], mid: ['math', 'hmath', 'physics', 'chem', 'tech', 'learn', 'bio', 'life', 'energy', 'lang', 'bd', 'world', 'heritage'], hsc: ['hmath', 'physics', 'chem', 'tech', 'learn', 'bio', 'energy', 'lang', 'world', 'heritage'], uni: ['hmath', 'physics', 'chem', 'tech', 'learn', 'energy', 'world', 'heritage'] };
+window.LEVEL_RULE = { kid: [2, 1, 5], mid: [2, 3, 9], hsc: [1, 6, 12], uni: [1, 6, 20] }; // [স্তরে কমপক্ষে কয়টা শ্রেণি, শুরুর শ্রেণি সর্বনিম্ন, সর্বোচ্চ]
+window.LEVEL_ADD = {
+  kid: ['circle-area', 'pie-chart', 'phishing-spot'],
+  mid: ['good-choices', 'safety', 'body-organs', 'arabic', 'daily-english', 'my-bangladesh', 'house-of-wisdom', 'memory-doctor', 'scan-read', 'schulte'],
+  hsc: ['feynman', 'forgetting-curve', 'memory-palace', 'study-timer', 'techniques', 'chunking', 'memory-doctor', 'schulte', 'house-of-wisdom', 'arabic', 'daily-english', 'electricity-bill', 'scan-read'],
+  uni: ['feynman', 'forgetting-curve', 'memory-palace', 'study-timer', 'techniques', 'memory-doctor', 'derivative', 'integral', 'formula-world', 'ai-a-to-z', 'binary-adder', 'cipher-lab', 'house-of-wisdom', 'arabic']
+};
+window.LEVEL_DEL = { hsc: ['check-digit'] };
+window.levelHas = function (L, t, catOf) {
+  if (!L || !t) return true;
+  if ((window.LEVEL_DEL[L.id] || []).includes(t.id)) return false;
+  if ((window.LEVEL_ADD[L.id] || []).includes(t.id)) return true;
+  const g = t.grades || []; if (!g.length) return false;
+  const c = catOf ? catOf(t) : null, s = c && c.s, R = window.LEVEL_RULE[L.id], mn = Math.min.apply(null, g), n = g.filter(x => x >= L.g[0] && x <= L.g[1]).length;
+  return (!s || window.LEVEL_SUBJ[L.id].includes(s)) && n >= R[0] && mn >= R[1] && mn <= R[2];
+};
+
 </script>
 <script>/* js/cvkit.js */
 /*
@@ -1902,7 +1927,7 @@ window.WORLD_MAP={AFG:"M2091 526l13 4l6 -3l3 1l3 -4l5 0l6 -9l5 2l0 12l4 4l12 -8l
   function home() {
     renderLevel();
     const L = LV(), fav = store.get('fav', []), recent = store.get('recent', []), [g0, g1] = L ? L.g : BANDS[band].slice(1), useG = L ? 1 : band;
-    const inLv = t => !useG || (t.grades || []).some(g => g >= g0 && g <= g1), lvTools = tools.filter(inLv);
+    const inLv = t => L ? window.levelHas(L, t, catOf) : (!useG || (t.grades || []).some(g => g >= g0 && g <= g1)), lvTools = tools.filter(inLv);
     if (subj !== 'all' && !lvTools.some(t => catOf(t).s === subj)) subj = 'all';
     $('#subjects').innerHTML = [{ id: 'all', bn: 'সব বিষয়', en: 'All subjects', sub: N(lvTools.length), c: '#1d2340', icon: '★' }].concat(SUBJECTS.filter(s => lvTools.some(t => catOf(t).s === s.id))).map(s => { const n = s.id === 'all' ? lvTools.length : lvTools.filter(t => catOf(t).s === s.id).length; return `<button data-s="${s.id}" class="subj ${subj === s.id ? 'on' : ''}" style="--c:${s.c}"><span class="sIc">${s.icon}</span><span><b>${esc(nm(s))}</b><small>${s.id === 'all' ? esc(s.sub) : N(n) + ' · ' + esc(T(s.sub, s.subEn))}</small></span></button>`; }).join('');
     { let w = document.getElementById('subjWhy'); if (!w) { w = document.createElement('div'); w.id = 'subjWhy'; $('#subjects').after(w); } const sw = subj !== 'all' && (window.LAB_WHY_SUBJ || {})[subj], sj = SUBJECTS.find(x => x.id === subj);
@@ -10370,7 +10395,7 @@ Lab.register({
   function bump() { const d = today(); P.days[d] = (P.days[d] || 0) + 1; }
   function streak() { let n = 0; const d = new Date(); for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (P.days[k]) { n++; d.setDate(d.getDate() - 1); } else if (n === 0 && k === today()) { d.setDate(d.getDate() - 1); } else break; } return n; }
   // আজকের চ্যালেঞ্জ: বাছা স্তরের (ছোটদের/মাধ্যমিক/…) টুল থেকেই, যেন ছোটদের ভাগে কঠিন টুল না আসে
-  const daily = () => { const d = today(); let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; let lv = null; try { lv = JSON.parse(localStorage.getItem('glab_level')); } catch (e) {} const L = (window.LEVELS || []).find(x => x.id === lv), pool = L ? tools.filter(t => (t.grades || []).some(g => g >= L.g[0] && g <= L.g[1])) : tools, list = pool.length ? pool : tools; return list[h % list.length]; };
+  const daily = () => { const d = today(); let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0; let lv = null; try { lv = JSON.parse(localStorage.getItem('glab_level')); } catch (e) {} const L = (window.LEVELS || []).find(x => x.id === lv), catOf = t => (Lab.CATS || []).find(c => c.id === t.cat), pool = L ? tools.filter(t => window.levelHas(L, t, catOf)) : tools, list = pool.length ? pool : tools; return list[h % list.length]; };
   // ব্যাজ: [id, ইমোজি, বাংলা, ইংরেজি, শর্ত]
   const BADGES = [
     ['first', '🌱', 'প্রথম পা — প্রথম টুল খুলেছো', 'First step — opened your first tool', () => Object.keys(P.seen).length >= 1],

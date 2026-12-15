@@ -52,14 +52,40 @@ if not order:
     sys.exit('CHANGELOG-এ কোনো ভার্সন পাওয়া যায়নি')
 
 rels = json.loads(sh('gh', 'api', '--paginate', f'repos/{REPO}/releases?per_page=100') or '[]')
+_tags = set(sh('git', 'tag').split())
+def findable(v):
+    if f'v{v}' in _tags:
+        return True
+    for pat in (f'"version": "{v}"', f'"version":"{v}"'):
+        if sh('git', 'log', '--format=%H', '-S', pat, 'origin/main', '--', 'version.json', check=False):
+            return True
+    return bool(sh('git', 'log', '--format=%H', '--grep', f'রিলিজ v{v}', 'origin/main', check=False))
+# রিপোজিটরি তৈরির আগের ভার্সন: আলাদা কোড বা ট্যাগ নেই (GitHub-এর টোকেন পুরোনো কমিটে ট্যাগ বসাতে দেয় না) —
+# তাই এদের নোট প্রথম আসল রিলিজের নোটে “এর আগের ভার্সন” অংশে রাখা হয়, আলাদা রিলিজ নয়।
+early = [v for v in order if not findable(v)]
+order = [v for v in order if v not in early]
+EARLY_MARK = '### এর আগের ভার্সন (রিপোজিটরি তৈরির আগে)'
+def early_block():
+    out = ['', EARLY_MARK, 'ℹ️ এগুলোর কোড আলাদা করে সংরক্ষিত নেই (GitHub-এ তোলার আগের কাজ), তাই শুধু কী বদলেছিল সেই নোট। · These versions predate the repository; only their change notes are kept.']
+    for v in sorted(early, key=vkey, reverse=True):
+        d, it = vers[v]
+        out += ['', f'**v{v}** — {d}'] + [f'- {i}' for i in it]
+    return out
 have = {r['tag_name'][1:]: r for r in rels if r['tag_name'].startswith('v')}
 tags = set(sh('git', 'tag').split())
 by_created = [r['tag_name'][1:] for r in sorted(rels, key=lambda r: r['created_at'])]
 wanted = [v for v in order]
 in_order = [v for v in by_created if v in vers] == [v for v in wanted if v in have]
 missing = [v for v in wanted if v not in have]
+first = order[0]
 if not missing and in_order:
-    print('সব ভার্সনের রিলিজ আছে, ক্রমও ঠিক — কিছু করার নেই।')
+    if early and EARLY_MARK not in (have[first].get('body') or ''):
+        body = (have[first].get('body') or '').rstrip('\n').split('\n') + early_block()
+        pathlib.Path('n.md').write_text('\n'.join(body) + '\n', encoding='utf-8')
+        sh('gh', 'release', 'edit', f'v{first}', '-R', REPO, '--notes-file', 'n.md')
+        print(f'v{first}-এর নোটে আগের ভার্সন যোগ:', early)
+    else:
+        print('সব ভার্সনের রিলিজ আছে, ক্রমও ঠিক — কিছু করার নেই।')
     sys.exit(0)
 print('রিলিজ নেই:', missing, '| ক্রম ঠিক:', in_order)
 
@@ -105,6 +131,9 @@ for v in wanted:
     notes += [f'- {i}' for i in items] or ['- (নোট নেই)']
     notes += ['', f'📜 সব ভার্সনের পুরো তালিকা: [CHANGELOG.md](https://github.com/{REPO}/blob/main/CHANGELOG.md)']
     pathlib.Path('n.md').write_text('\n'.join(notes) + '\n', encoding='utf-8')
+    if v == first and early:
+        notes += early_block()
+        pathlib.Path('n.md').write_text('\n'.join(notes) + '\n', encoding='utf-8')
     if v in prerepo:
         notes += ['', f'ℹ️ এই ভার্সনটা GitHub রিপোজিটরি তৈরির আগের; এর কোড আলাদা করে সংরক্ষিত নেই, তাই শুধু পরিবর্তনের নোট রাখা হলো। সংরক্ষিত প্রথম কোড: পরের ভার্সনগুলোতে।',
                   'ℹ️ This version predates the GitHub repository; its code was not stored separately, so only the change notes are kept.']

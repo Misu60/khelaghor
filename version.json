@@ -1,7 +1,7 @@
 {
-  "version": "1.18.0",
-  "date": "2026-12-15",
+  "version": "1.19.0",
+  "date": "2026-12-18",
   "notes": [
-    "feat: full English mode — no Bangla/English mixing when the language is switched"
+    "feat: mind map tool — build, hide and recall, with a study guide"
   ]
 }

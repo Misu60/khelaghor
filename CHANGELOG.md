@@ -1,5 +1,8 @@
 # পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
+## v1.19.0 — 2026-12-18
+- feat: mind map tool — build, hide and recall, with a study guide
+
 ## v1.18.0 — 2026-12-15
 - feat: full English mode — no Bangla/English mixing when the language is switched
 

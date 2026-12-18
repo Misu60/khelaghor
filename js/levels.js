@@ -40,9 +40,9 @@ window.LEVEL_SUBJ = { kid: ['math', 'learn', 'bio', 'life', 'lang', 'bd', 'tech'
 window.LEVEL_RULE = { kid: [2, 1, 5], mid: [2, 3, 9], hsc: [1, 6, 12], uni: [1, 6, 20] }; // [স্তরে কমপক্ষে কয়টা শ্রেণি, শুরুর শ্রেণি সর্বনিম্ন, সর্বোচ্চ]
 window.LEVEL_ADD = {
   kid: ['circle-area', 'pie-chart', 'phishing-spot'],
-  mid: ['good-choices', 'safety', 'body-organs', 'arabic', 'daily-english', 'my-bangladesh', 'house-of-wisdom', 'memory-doctor', 'scan-read', 'schulte'],
-  hsc: ['feynman', 'forgetting-curve', 'memory-palace', 'study-timer', 'techniques', 'chunking', 'memory-doctor', 'schulte', 'house-of-wisdom', 'arabic', 'daily-english', 'electricity-bill', 'scan-read'],
-  uni: ['feynman', 'forgetting-curve', 'memory-palace', 'study-timer', 'techniques', 'memory-doctor', 'derivative', 'integral', 'formula-world', 'ai-a-to-z', 'binary-adder', 'cipher-lab', 'house-of-wisdom', 'arabic']
+  mid: ['good-choices', 'safety', 'body-organs', 'arabic', 'daily-english', 'my-bangladesh', 'house-of-wisdom', 'memory-doctor', 'mind-map', 'scan-read', 'schulte'],
+  hsc: ['feynman', 'mind-map', 'forgetting-curve', 'memory-palace', 'study-timer', 'techniques', 'chunking', 'memory-doctor', 'schulte', 'house-of-wisdom', 'arabic', 'daily-english', 'electricity-bill', 'scan-read'],
+  uni: ['feynman', 'mind-map', 'forgetting-curve', 'memory-palace', 'study-timer', 'techniques', 'memory-doctor', 'derivative', 'integral', 'formula-world', 'ai-a-to-z', 'binary-adder', 'cipher-lab', 'house-of-wisdom', 'arabic']
 };
 window.LEVEL_DEL = { hsc: ['check-digit'] };
 window.levelHas = function (L, t, catOf) {

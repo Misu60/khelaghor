@@ -38,7 +38,7 @@ Lab.register({
         ['“কেন?” জিজ্ঞেস করো', 'Ask “why?”', 'প্রতিটি তথ্যের পর জিজ্ঞেস করো “কেন সত্যি? কীভাবে?” — উত্তর খোঁজো।', 'After each fact ask “why is it true? how?” and find the answer.', 's', 'techniques'],
         ['হাতে-কলমে দেখো', 'See it hands-on', 'এই অ্যাপের সিমুলেশনে নিজে নেড়েচেড়ে দেখো — তারপর বইয়ের সংজ্ঞা আবার পড়ো।', 'Play with a simulation in this app first, then re-read the textbook definition.', 'g', '']]],
       ['🗺️', 'অনেক অধ্যায় একসাথে গুলিয়ে যায়', 'Many chapters get mixed up', [
-        ['মাইন্ড ম্যাপ', 'Mind map', 'মাঝখানে অধ্যায়ের নাম, শাখায় শাখায় উপবিষয় — রং আর ছোট ছবি দিয়ে।', 'Chapter in the middle, branches for subtopics, with colours and little pictures.', 'g', 'sketch'],
+        ['মাইন্ড ম্যাপ', 'Mind map', 'মাঝখানে অধ্যায়ের নাম, শাখায় শাখায় উপবিষয় — রং আর ছোট ছবি দিয়ে।', 'Chapter in the middle, branches for subtopics, with colours and little pictures.', 'g', 'mind-map'],
         ['মিশিয়ে অনুশীলন', 'Mix your practice', 'এক অধ্যায়ের সব অঙ্ক একটানা না করে বিভিন্ন অধ্যায় মিশিয়ে করো।', 'Mix questions from different chapters instead of one chapter at a time.', 's', ''],
         ['কর্নেল নোট', 'Cornell notes', 'পাতার বাঁ পাশে প্রশ্ন, ডান পাশে নোট, নিচে ২ লাইনের সারাংশ।', 'Questions on the left, notes on the right, a 2-line summary at the bottom.', 'p', '']]],
       ['🌙', 'রাত জেগে পড়ি, সকালে কিছু মনে নেই', 'I study late at night and forget by morning', [
